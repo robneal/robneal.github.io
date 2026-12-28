@@ -117,7 +117,7 @@
 		width: min(560px, 100vw);
 		border-radius: 0;
 		animation: dock .4s $glide;
-		@include phone { right: 0; width: 100%; }
+		@include phone { right: 0; width: 100%; [data-back] { display: none; } }
 		.listen__close { display: block; }
 		.listen__parts { height: 52px; }
 	}

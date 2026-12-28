@@ -66,7 +66,7 @@ $dot  : min(9px, 1.15vh); // one character of the figure. A row is 1.37 of these
 
 	&__name { grid-column: 2; font: 800 30px/1.2 $sans; letter-spacing: -.025em; }
 
-	&__output { grid-column: 2; margin-top: 10px; padding-bottom: 12px; overflow: auto; overscroll-behavior: contain; outline-offset: -3px; }
+	&__output { grid-column: 2; margin-top: 10px; color-scheme: dark; scrollbar-width: thin; scrollbar-color: $rule-on-ink transparent; padding-bottom: 12px; overflow: auto; overscroll-behavior: contain; outline-offset: -3px; }
 	&__say { max-width: 62ch; color: $muted-on-ink; &:empty { display: none; } }
 	&__asked { margin-top: 18px; color: $teal; font-weight: 700; &::before { content: '> '; } }
 

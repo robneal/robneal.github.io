@@ -143,6 +143,11 @@ a:hover > .arrow, a:hover .arrow--follow, a:focus-visible > .arrow {
   background-position-x: 0;
   transition: background-position 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
+@media (prefers-reduced-motion: reduce) {
+  .quiet-link:hover, .quiet-link:focus-visible {
+    transition: none;
+  }
+}
 
 .site-nav {
   display: flex;
@@ -311,6 +316,11 @@ a:hover > .arrow, a:hover .arrow--follow, a:focus-visible > .arrow {
 a:hover .hero__label, a:focus-visible .hero__label {
   background-position-x: 0;
   transition: background-position 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  a:hover .hero__label, a:focus-visible .hero__label {
+    transition: none;
+  }
 }
 .hero__handle {
   display: none;
@@ -919,6 +929,9 @@ a:hover .hero__label, a:focus-visible .hero__label {
     right: 0;
     width: 100%;
   }
+  .listen__player.is-docked [data-back] {
+    display: none;
+  }
 }
 .listen__player.is-docked .listen__close {
   display: block;
@@ -1039,6 +1052,11 @@ a:hover .hero__label, a:focus-visible .hero__label {
 .books__invite:hover b, .books__invite:focus-visible b {
   background-position-x: 0;
   transition: background-position 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .books__invite:hover b, .books__invite:focus-visible b {
+    transition: none;
+  }
 }
 .books__invite:hover .arrow, .books__invite:focus-visible .arrow {
   transform: translate(3px, -3px);
@@ -1389,6 +1407,9 @@ a:hover .hero__label, a:focus-visible .hero__label {
 .console__output {
   grid-column: 2;
   margin-top: 10px;
+  color-scheme: dark;
+  scrollbar-width: thin;
+  scrollbar-color: #5C575E transparent;
   padding-bottom: 12px;
   overflow: auto;
   overscroll-behavior: contain;
@@ -1427,6 +1448,11 @@ a:hover .hero__label, a:focus-visible .hero__label {
 .console__rows a:hover, .console__rows a:focus-visible {
   background-position-x: 0;
   transition: background-position 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .console__rows a:hover, .console__rows a:focus-visible {
+    transition: none;
+  }
 }
 .console__keys {
   grid-column: 2;
