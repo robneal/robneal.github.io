@@ -8,15 +8,15 @@
 	<meta name="description" content="Senior Product Engineer near New York City. TypeScript, React, Node.js and Web3, plus design and marketing strategy. Projects, resume and favorite books.">
 	<link rel="canonical" href="https://www.robneal.me/">
 
-	<!-- Put the contact address here once. It fills in every email link.
-	     While it is empty, "Write to me" goes to LinkedIn. -->
-	<meta name="contact-address" content="">
+	<!-- The contact address. It fills in every email link, and the console.
+	     If it's ever empty, "Write to me" goes to LinkedIn. -->
+	<meta name="contact-address" content="robneal28@gmail.com">
 
 	<!-- What people see when the link is shared -->
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="Robert Neal">
 	<meta property="og:title" content="Robert Neal | Senior Product Engineer">
-	<meta property="og:description" content="I build products, and I know how to sell them. Projects, resume and favorite books.">
+	<meta property="og:description" content="I build products and know how to market them. Projects, resume and favorite books.">
 	<meta property="og:url" content="https://www.robneal.me/">
 	<meta property="og:image" content="https://www.robneal.me/img/share.jpg">
 	<meta property="og:image:type" content="image/jpeg">
@@ -25,7 +25,7 @@
 	<meta property="og:image:alt" content="Robert Neal sitting on a ledge beside two books, Patterns of Marketing and Parables of the Mind">
 	<meta name="twitter:card" content="summary_large_image">
 	<meta name="twitter:title" content="Robert Neal | Senior Product Engineer">
-	<meta name="twitter:description" content="I build products, and I know how to sell them. Projects, resume and favorite books.">
+	<meta name="twitter:description" content="I build products and know how to market them. Projects, resume and favorite books.">
 	<meta name="twitter:image" content="https://www.robneal.me/img/share.jpg">
 	<meta name="twitter:site" content="@robneal28">
 
@@ -99,7 +99,7 @@
 			<div class="hero__inner">
 				<div class="hero__words">
 					<p class="hero__greeting" data-in="rise">Hi, I’m Robert.</p>
-					<h1 class="hero__title" data-in="rise" data-d="1">I build products, and I know how to sell them.</h1>
+					<h1 class="hero__title" data-in="rise" data-d="1">I build products and know how to market them.</h1>
 					<p class="hero__intro" data-in="rise" data-d="2">I’m a senior product engineer near New York City. <span data-years-since="2017-02">9+</span> years of TypeScript, React and Node.js, at Vanguard, at a Web3 startup backed by a16z, and on an app used by 30,000+ gyms.</p>
 					<div class="hero__actions">
 						<a class="btn" data-in="rise" data-d="3" href="Robert_Neal_Resume.pdf" target="_blank" rel="noopener">View my resume<span class="unseen"> (opens in a new tab)</span></a>
@@ -199,53 +199,60 @@
 		<section class="about" id="about">
 			<div class="about__words" data-in="rise">
 				<h2 class="about__title">About me</h2>
-				<p class="about__lead"><span class="said" data-at="0.25" data-part="About me">I studied information technology at Rutgers, with a minor in entrepreneurship.</span> <span class="said" data-at="5.69">I also helped run RISE Weekend there, a 36-hour startup competition.</span></p>
-				<p><span class="said" data-at="11.22">Since then I’ve been an engineer at a medical publisher, a big investment company, a crypto startup and a fitness platform.</span> <span class="said" data-at="19.08">I run my own marketing practice too, because I like knowing why people buy things.</span></p>
-				<p><span class="said" data-at="24.68">Away from work it’s salsa dancing, figure drawing, psychology, teaching and comedy.</span></p>
+				<p class="about__lead"><span class="said" data-at="0.18" data-part="About me">I studied information technology at Rutgers, with a minor in entrepreneurship.</span> <span class="said" data-at="4.92">I also helped run RISE Weekend there, a 36-hour startup competition.</span></p>
+				<p><span class="said" data-at="10.8">Since then I’ve been an engineer at a medical publisher, a big investment company, a crypto startup and a fitness platform.</span> <span class="said" data-at="18.75">I run my own marketing practice too, because I like knowing why people buy things.</span></p>
+				<p><span class="said" data-at="24.33">Away from work it’s salsa dancing, figure drawing, psychology, teaching and comedy.</span></p>
 				<div class="listen">
 					<div class="listen__player" hidden>
-						<div class="listen__rail"><i class="listen__done"></i><input class="listen__seek" type="range" min="0" max="118" step="1" value="0" aria-label="Place in the recording"></div>
+						<div class="listen__rail"><i class="listen__done"></i><input class="listen__seek" type="range" min="0" max="119" step="1" value="0" aria-label="Place in the recording"></div>
 						<img class="listen__rider" src="img/robert-neal-160.webp" width="160" height="323" alt="" loading="lazy">
 						<div class="listen__parts"></div>
-						<div class="listen__row">
-							<button class="listen__play" type="button"><svg class="listen-icon" viewBox="0 0 20 20" aria-hidden="true"><path class="listen-icon__play" d="M5 2.5v15L18 10z"></path><path class="listen-icon__pause" d="M4 3h4.5v14H4zM11.5 3H16v14h-4.5z"></path></svg><span class="unseen">Play</span></button>
-							<p class="listen__what"><b class="listen__part">Listen to this</b><span class="listen__time">2 min, AI voice</span></p>
-							<button class="listen__small" type="button" data-back>−15s<span class="unseen">, go back</span></button>
-							<button class="listen__small" type="button" data-speed>1×<span class="unseen"> speed</span></button>
-							<button class="listen__small listen__close" type="button" data-close><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16"></path></svg><span class="unseen">Stop listening</span></button>
+						<div class="listen__top">
+							<p class="listen__what"><b class="listen__part">Listen along</b><span class="listen__time">2 min listen, 5 parts, read by an AI voice</span></p>
+							<div class="listen__voice" aria-hidden="true"></div>
 						</div>
+						<div class="listen__row">
+							<button class="listen__speed" type="button">1×<span class="unseen"> speed</span></button>
+							<div class="listen__middle">
+								<button class="listen__step" type="button" data-step="-15"><svg class="listen__skip" viewBox="0 0 48 48" aria-hidden="true"><g><path d="M24 9a16 16 0 1 1-13.9 8"></path><path d="M29.5 3.5 23.5 9l6 5.5"></path></g><text x="24" y="30">15</text></svg><span class="unseen">Back 15 seconds</span></button>
+								<button class="listen__play" type="button"><svg class="listen-icon" viewBox="0 0 20 20" aria-hidden="true"><path class="listen-icon__play" d="M5 2.5v15L18 10z"></path><path class="listen-icon__pause" d="M4 3h4.5v14H4zM11.5 3H16v14h-4.5z"></path></svg><span class="unseen">Play</span></button>
+								<button class="listen__step" type="button" data-step="15"><svg class="listen__skip" viewBox="0 0 48 48" aria-hidden="true"><g transform="matrix(-1 0 0 1 48 0)"><path d="M24 9a16 16 0 1 1-13.9 8"></path><path d="M29.5 3.5 23.5 9l6 5.5"></path></g><text x="24" y="30">15</text></svg><span class="unseen">Forward 15 seconds</span></button>
+							</div>
+							<button class="listen__along" type="button" aria-pressed="false">Read along</button>
+						</div>
+						<button class="listen__close" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16"></path></svg><span class="unseen">Stop listening</span></button>
 					</div>
-					<audio class="listen__audio" src="audio/about-me.mp3" data-length="118.28" preload="none" controls></audio>
+					<audio class="listen__audio" src="audio/about-me.mp3" data-length="119.09" data-voice="audio/about-me.json" preload="none" controls></audio>
 				</div>
 			</div>
 			<ul class="about__jobs" data-in="rise" data-d="1">
 				<li class="job">
 					<div class="job__top">
-						<h3 class="job__title"><span class="said" data-at="31.02" data-part="Daxko">Daxko, tech lead for SugarWOD <span class="job__dates">2022 to 2026</span></span></h3>
+						<h3 class="job__title"><span class="said" data-at="30.42" data-part="Daxko">Daxko, tech lead for SugarWOD <span class="job__dates">2022 to 2026</span></span></h3>
 						<button class="job__listen" type="button" data-listen-from hidden><svg class="listen-icon" viewBox="0 0 20 20" aria-hidden="true"><path class="listen-icon__play" d="M5 2.5v15L18 10z"></path><path class="listen-icon__pause" d="M4 3h4.5v14H4zM11.5 3H16v14h-4.5z"></path></svg><span class="unseen">Listen from Daxko</span></button>
 					</div>
-					<p class="job__about"><span class="said" data-at="36.12">Led the web app and Node.js backend for a platform with 1.2M+ registered athletes and 30,000+ gyms.</span> <span class="said" data-at="45.51">Worked with DevOps to move it from Heroku to Kubernetes.</span> <span class="said" data-at="49.68">Mentored two developers, and one is now a senior engineer.</span></p>
+					<p class="job__about"><span class="said" data-at="37.24">Led the web app and Node.js backend for a platform with 1.2M+ registered athletes and 30,000+ gyms.</span> <span class="said" data-at="45.64">Worked with DevOps to move it from Heroku to Kubernetes.</span> <span class="said" data-at="49.55">Mentored two developers, and one is now a senior engineer.</span></p>
 				</li>
 				<li class="job">
 					<div class="job__top">
-						<h3 class="job__title"><span class="said" data-at="54.18" data-part="Mem Protocol">Mem Protocol <span class="job__dates">2021 to 2022</span></span></h3>
+						<h3 class="job__title"><span class="said" data-at="54.68" data-part="Mem Protocol">Mem Protocol <span class="job__dates">2021 to 2022</span></span></h3>
 						<button class="job__listen" type="button" data-listen-from hidden><svg class="listen-icon" viewBox="0 0 20 20" aria-hidden="true"><path class="listen-icon__play" d="M5 2.5v15L18 10z"></path><path class="listen-icon__pause" d="M4 3h4.5v14H4zM11.5 3H16v14h-4.5z"></path></svg><span class="unseen">Listen from Mem Protocol</span></button>
 					</div>
-					<p class="job__about"><span class="said" data-at="57.89">Owned the Next.js and GraphQL front end of a Web3 Q&amp;A app and decentralized identity platform, and worked on its Solidity contracts on Polygon.</span> <span class="said" data-at="68.82">The demos I built helped secure a $3.1M seed round led by a16z.</span></p>
+					<p class="job__about"><span class="said" data-at="59.77">Owned the Next.js and GraphQL front end of a Web3 Q&amp;A app and decentralized identity platform, and worked on its Solidity contracts on Polygon.</span> <span class="said" data-at="71.54">The demos I built helped secure a $3.1M seed round led by a16z.</span></p>
 				</li>
 				<li class="job">
 					<div class="job__top">
-						<h3 class="job__title"><span class="said" data-at="75.85" data-part="Vanguard">Vanguard <span class="job__dates">2019 to 2021</span></span></h3>
+						<h3 class="job__title"><span class="said" data-at="77.98" data-part="Vanguard">Vanguard <span class="job__dates">2019 to 2021</span></span></h3>
 						<button class="job__listen" type="button" data-listen-from hidden><svg class="listen-icon" viewBox="0 0 20 20" aria-hidden="true"><path class="listen-icon__play" d="M5 2.5v15L18 10z"></path><path class="listen-icon__pause" d="M4 3h4.5v14H4zM11.5 3H16v14h-4.5z"></path></svg><span class="unseen">Listen from Vanguard</span></button>
 					</div>
-					<p class="job__about"><span class="said" data-at="79.15">Built the UI and APIs that teams across the company used to launch A/B tests.</span> <span class="said" data-at="84.98">Created Dexter, a command-line tool that handled compliant CI/CD and AWS deployments for 15+ teams.</span> <span class="said" data-at="93.99">Shipped design system components, and UI on Vanguard’s highest-traffic pages.</span></p>
+					<p class="job__about"><span class="said" data-at="81.56">Built the UI and APIs that teams across the company used to launch A/B tests.</span> <span class="said" data-at="87.16">Created Dexter, a command-line tool that handled compliant CI/CD and AWS deployments for 15+ teams.</span> <span class="said" data-at="95.28">Shipped design system components, and UI on Vanguard’s highest-traffic pages.</span></p>
 				</li>
 				<li class="job">
 					<div class="job__top">
-						<h3 class="job__title"><span class="said" data-at="100.05" data-part="Wolters Kluwer">Wolters Kluwer <span class="job__dates">2017 to 2019</span></span></h3>
+						<h3 class="job__title"><span class="said" data-at="101.39" data-part="Wolters Kluwer">Wolters Kluwer <span class="job__dates">2017 to 2019</span></span></h3>
 						<button class="job__listen" type="button" data-listen-from hidden><svg class="listen-icon" viewBox="0 0 20 20" aria-hidden="true"><path class="listen-icon__play" d="M5 2.5v15L18 10z"></path><path class="listen-icon__pause" d="M4 3h4.5v14H4zM11.5 3H16v14h-4.5z"></path></svg><span class="unseen">Listen from Wolters Kluwer</span></button>
 					</div>
-					<p class="job__about"><span class="said" data-at="103.79">Moved NursingCenter.com to a component library with its own style guide, and rewrote the CSS.</span> <span class="said" data-at="110.91">Designed and built the UI components with UX designers, .NET developers and product managers.</span></p>
+					<p class="job__about"><span class="said" data-at="105.43">Moved NursingCenter.com to a component library with its own style guide, and rewrote the CSS.</span> <span class="said" data-at="112.04">Designed and built the UI components with UX designers, .NET developers and product managers.</span></p>
 				</li>
 			</ul>
 		</section>
@@ -298,26 +305,26 @@
 					</a>
 				</li>
 				<li class="spine-slot">
-					<a class="spine spine--mist" data-in="shelf" data-d="3" style="--w: 70; --h: 300; --f: 24" href="https://www.amazon.com/dp/0674272315?tag=patternsofmar-20" target="_blank" rel="sponsored noopener" data-read="https://www.amazon.com/dp/0674272315?tag=patternsofmar-20" data-listen="" data-author="Robert Kegan" data-about="Adults keep growing in stages. Each one is a new balance between belonging and being your own person." data-cover="img/booklist/evolving-self.webp">
-						<span class="spine__title">The Evolving Self</span>
+					<a class="spine spine--mist" data-in="shelf" data-d="3" style="--w: 76; --h: 330; --f: 17.5" href="https://www.amazon.com/dp/0063286343?tag=patternsofmar-20" target="_blank" rel="sponsored noopener" data-read="https://www.amazon.com/dp/0063286343?tag=patternsofmar-20" data-listen="https://www.amazon.com/dp/B0BCC76563?tag=patternsofmar-20" data-author="Max Bennett" data-about="How brains evolved, from the first worms to us, and what that says about AI." data-cover="img/booklist/brief-history-of-intelligence.webp">
+						<span class="spine__title">A Brief History of Intelligence</span>
 						<span class="spine__number">4</span>
 					</a>
 				</li>
 				<li class="spine-slot">
-					<a class="spine" data-in="shelf" data-d="4" style="--w: 76; --h: 330; --f: 17.5" href="https://www.amazon.com/dp/0063286343?tag=patternsofmar-20" target="_blank" rel="sponsored noopener" data-read="https://www.amazon.com/dp/0063286343?tag=patternsofmar-20" data-listen="https://www.amazon.com/dp/B0BCC76563?tag=patternsofmar-20" data-author="Max Bennett" data-about="How brains evolved, from the first worms to us, and what that says about AI." data-cover="img/booklist/brief-history-of-intelligence.webp">
-						<span class="spine__title">A Brief History of Intelligence</span>
+					<a class="spine" data-in="shelf" data-d="4" style="--w: 76; --h: 326; --f: 20" href="https://www.amazon.com/dp/0465028020?tag=patternsofmar-20" target="_blank" rel="sponsored noopener" data-read="https://www.amazon.com/dp/0465028020?tag=patternsofmar-20" data-listen="https://www.amazon.com/dp/B07D5JCWLD?tag=patternsofmar-20" data-author="Jonathan Haidt" data-about="Ten old ideas about happiness, checked against modern psychology." data-cover="img/booklist/happiness-hypothesis.webp">
+						<span class="spine__title">The Happiness Hypothesis</span>
 						<span class="spine__number">5</span>
 					</a>
 				</li>
 				<li class="spine-slot">
-					<a class="spine spine--light" data-in="shelf" data-d="5" style="--w: 76; --h: 326; --f: 20" href="https://www.amazon.com/dp/0465028020?tag=patternsofmar-20" target="_blank" rel="sponsored noopener" data-read="https://www.amazon.com/dp/0465028020?tag=patternsofmar-20" data-listen="https://www.amazon.com/dp/B07D5JCWLD?tag=patternsofmar-20" data-author="Jonathan Haidt" data-about="Ten old ideas about happiness, checked against modern psychology." data-cover="img/booklist/happiness-hypothesis.webp">
-						<span class="spine__title">The Happiness Hypothesis</span>
+					<a class="spine spine--light" data-in="shelf" data-d="5" style="--w: 58; --h: 268; --f: 21" href="https://www.amazon.com/dp/0593854039?tag=patternsofmar-20" target="_blank" rel="sponsored noopener" data-read="https://www.amazon.com/dp/0593854039?tag=patternsofmar-20" data-listen="https://www.amazon.com/dp/B0DNLM1DHD?tag=patternsofmar-20" data-author="Nick Maggiulli" data-about="Six levels of wealth, and why what works on one level stops working on the next." data-cover="img/booklist/wealth-ladder.webp">
+						<span class="spine__title">The Wealth Ladder</span>
 						<span class="spine__number">6</span>
 					</a>
 				</li>
 				<li class="spine-slot">
-					<a class="spine spine--deep" data-in="shelf" data-d="6" style="--w: 58; --h: 268; --f: 21" href="https://www.amazon.com/dp/0593854039?tag=patternsofmar-20" target="_blank" rel="sponsored noopener" data-read="https://www.amazon.com/dp/0593854039?tag=patternsofmar-20" data-listen="https://www.amazon.com/dp/B0DNLM1DHD?tag=patternsofmar-20" data-author="Nick Maggiulli" data-about="Six levels of wealth, and why what works on one level stops working on the next." data-cover="img/booklist/wealth-ladder.webp">
-						<span class="spine__title">The Wealth Ladder</span>
+					<a class="spine spine--deep" data-in="shelf" data-d="6" style="--w: 70; --h: 300; --f: 24" href="https://www.amazon.com/dp/0674272315?tag=patternsofmar-20" target="_blank" rel="sponsored noopener" data-read="https://www.amazon.com/dp/0674272315?tag=patternsofmar-20" data-listen="" data-author="Robert Kegan" data-about="Adults keep growing in stages. Each one is a new balance between belonging and being your own person." data-cover="img/booklist/evolving-self.webp">
+						<span class="spine__title">The Evolving Self</span>
 						<span class="spine__number">7</span>
 					</a>
 				</li>

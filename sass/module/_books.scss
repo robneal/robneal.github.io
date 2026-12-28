@@ -100,13 +100,11 @@
 		border-radius: 8px;
 		font-weight: 700;
 		text-decoration: none;
-		transition: background-color .2s, transform .12s;
-		&:active { transform: translateY(2px); }
 		@include tablet { flex: 1 0 auto; justify-content: center; max-width: 240px; }
 	}
 
-	&__read   { background: $ink; color: $white; &:hover { background: $ink-light; } }
-	&__listen { background: $teal; color: $ink; &:hover { background: $teal-light; } }
+	&__read   { color: $white; @include fills($ink, $teal); }
+	&__listen { color: $ink; @include fills($teal, $mist); }
 
 	&__note { padding-top: 12px; color: $muted; font-size: 15px; line-height: 1.4; }
 }

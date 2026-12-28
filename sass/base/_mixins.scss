@@ -30,6 +30,16 @@
 // The line hugs the words, so give the finger more to aim at than that.
 @mixin reach { position: relative; &::after { content: ''; position: absolute; inset: -10px -6px; } }
 
+// A button fills with its next color from the left, the way a link's line runs.
+// Ink fills with teal, and teal fills with mist.
+@mixin fills($from, $to, $text: $ink) {
+	background: linear-gradient(90deg, $to 50%, $from 50%) 100% 0 / 205% 100% no-repeat;
+	transition: background-position .42s $glide, color .2s, transform .12s;
+	&:hover, &:focus-visible { background-position-x: 0; color: $text; }
+	&:active { transform: translateY(2px); }
+	@media (prefers-reduced-motion: reduce) { transition: none; }
+}
+
 // Menu links have no line until you point at them. It draws in from the left
 // and leaves to the right.
 @mixin line-draws {

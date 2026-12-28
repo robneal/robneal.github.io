@@ -66,6 +66,13 @@
 		resume: new URL('Robert_Neal_Resume.pdf', document.baseURI).href
 	};
 
+	// The email address is set once, near the top of the page.
+	function email() {
+		var setting = document.querySelector('meta[name="contact-address"]');
+		var address = setting && setting.content.trim();
+		return address ? [['Email', address, 'mailto:' + address]] : [];
+	}
+
 	var words = function (el) { return el.textContent.trim().replace(/\s+/g, ' '); };
 
 	// Every command returns what to say, and rows of [name, text, link].
@@ -128,11 +135,7 @@
 		contact: {
 			about: 'how to reach me',
 			run: function () {
-				var setting = document.querySelector('meta[name="contact-address"]');
-				var address = setting && setting.content.trim();
-				var rows = [['LinkedIn', 'robertneal3', LINKS.linkedin]];
-				if (address) rows.unshift(['Email', address, 'mailto:' + address]);
-				return { say: 'Tell me you came in through the console.', rows: rows };
+				return { say: 'Tell me you came in through the console.', rows: email().concat([['LinkedIn', 'robertneal3', LINKS.linkedin]]) };
 			}
 		}
 	};
@@ -152,7 +155,7 @@
 		var styles = [];
 		var text = rows.map(function (row) {
 			styles.push(STYLE.key, STYLE.value);
-			return '%c' + row[0].padEnd(wide) + '%c' + (row[2] || row[1]);
+			return '%c' + row[0].padEnd(wide) + '%c' + (/^http/.test(row[2]) ? row[2] : row[1]);
 		}).join('\n');
 		console.log.apply(console, [text].concat(styles));
 	}
@@ -181,7 +184,7 @@
 		['GitHub', 'robneal', LINKS.github],
 		['This site', 'the source', LINKS.source],
 		['Resume', 'PDF', LINKS.resume]
-	]);
+	].concat(email()));
 	console.log('%cThere’s more. Type %crobert.help()', STYLE.text, STYLE.key);
 
 	// On the page ----------------------------------------------------------- /
@@ -251,7 +254,7 @@
 		output.setAttribute('aria-live', 'polite');
 		output.tabIndex = 0;
 		output.append(make('p', 'console__say', 'You found the console. The same commands work in your browser’s own one, starting with robert.help().'));
-		answerWith({ say: '', rows: [['On-chain', 'robertneal.eth', LINKS.wallet], ['Code', 'github.com/robneal', LINKS.github], ['Resume', 'PDF', LINKS.resume]] });
+		answerWith({ say: '', rows: [['On-chain', 'robertneal.eth', LINKS.wallet], ['Code', 'github.com/robneal', LINKS.github], ['Resume', 'PDF', LINKS.resume]].concat(email()) });
 
 		var keys = make('div', 'console__keys');
 		Object.keys(COMMANDS).forEach(function (name) {

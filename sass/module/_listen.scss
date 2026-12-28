@@ -16,8 +16,10 @@
 
 	&__player { position: relative; border-radius: 0 0 8px 8px; background: $ink; color: $white; }
 
+	// The ledge ------------------------------------------------------------ /
 	&__rail { position: absolute; inset: 0 0 auto; height: 8px; background: $rule-on-ink; }
 	&__done { display: block; width: calc(var(--start) + var(--track) * var(--at, 0)); height: 100%; background: $teal; }
+	&__gap { position: absolute; top: 0; left: calc(var(--start) + var(--track) * var(--at) - 6px); width: 6px; height: 100%; background: $ink; }
 
 	// A real slider sits over the rail, so keys and screen readers work.
 	&__seek {
@@ -52,63 +54,136 @@
 		left: calc(var(--start) + var(--track) * var(--at));
 		top: 8px;
 		height: 44px;
-		padding: 0 0 0 8px;
+		padding: 0;
 		border: 0;
-		border-left: 2px solid $rule-on-ink;
 		background: none;
 		color: $muted-on-ink;
 		font: 500 15px/1 $sans;
 		cursor: pointer;
-		&:hover, &.is-now { color: $white; border-color: $teal; }
+		&:hover, &.is-now { color: $white; }
 	}
 
-	// No room for the names here, so the marks shrink to ticks.
-	@mixin ticks { &__mark { height: 14px; padding: 0; color: transparent !important; pointer-events: none; } }
-	@media (max-width: 640px) { @include ticks; }
-	@media (min-width: 1040px) and (max-width: 1190px) { @include ticks; }
+	// The first one waits beside his feet.
+	&__mark:first-child { left: 78px; }
 
-	&__row { display: flex; align-items: center; gap: 6px; padding: 0 12px 16px 20px; }
+	// No room for the names here. The gaps in the ledge still show the parts.
+	@media (max-width: 640px) { &__mark { display: none; } }
+	@media (min-width: 1040px) and (max-width: 1190px) { &__mark { display: none; } }
 
-	&__play {
+	// What's playing, and the voice ----------------------------------------- /
+	&__top { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0 20px; }
+	&__what { min-width: 0; line-height: 1.3; }
+	&__part { display: block; font-size: 21px; letter-spacing: -.01em; }
+	&__time { display: block; color: $muted-on-ink; font-size: 16px; text-wrap: balance; }
+
+	&__voice {
 		flex: none;
+		display: flex;
+		align-items: center;
+		gap: 3px;
+		height: 38px;
+		i { width: 3px; height: 100%; border-radius: 2px; background: $teal; transform: scaleY(.2); }
+	}
+
+	// The controls ----------------------------------------------------------- /
+	&__row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; padding: 16px 20px 20px; }
+	&__middle { display: flex; align-items: center; gap: 14px; }
+
+	&__play, &__step {
 		display: grid;
 		place-items: center;
-		width: 60px;
-		height: 60px;
-		margin-right: 12px;
+		padding: 0;
 		border: 0;
-		border-radius: 8px;
+		border-radius: 50%;
+		cursor: pointer;
+		transition: background-color .2s, color .2s, transform .12s;
+		&:active { transform: scale(.94); }
+	}
+
+	&__play {
+		width: 68px;
+		height: 68px;
 		background: $teal;
 		color: $ink;
-		cursor: pointer;
-		transition: background-color .2s, transform .12s;
-		.listen-icon { width: 26px; height: 26px; }
-		&:hover { background: $teal-light; }
-		&:active { transform: translateY(2px); }
+		.listen-icon { width: 28px; height: 28px; }
+		&:hover { background: $mist; }
 	}
 
-	&__what { flex: 1; min-width: 0; line-height: 1.3; }
-	&__part { display: block; font-size: 20px; letter-spacing: -.01em; }
-	&__time { display: block; color: $muted-on-ink; font-size: 16px; }
+	&__step { width: 54px; height: 54px; background: none; color: $white; &:hover { background: $ink-light; } }
 
-	&__small {
-		flex: none;
-		min-width: 44px;
+	&__skip {
+		width: 46px;
+		height: 46px;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 3;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		transition: transform .32s $land;
+		text { fill: currentColor; stroke: none; font: 800 14.5px/1 $sans; text-anchor: middle; transform-origin: 24px 25px; transition: transform .32s $land; }
+	}
+	// The arrow winds a little the way it's about to go.
+	&__step:hover &__skip { transform: rotate(var(--wind, -18deg)); text { transform: rotate(calc(-1 * var(--wind, -18deg))); } }
+	&__step[data-step='15'] { --wind: 18deg; }
+
+	&__speed, &__along {
 		height: 44px;
-		padding: 0 6px;
-		border: 0;
-		border-radius: 8px;
-		background: none;
-		color: $muted-on-ink;
+		border-radius: 22px;
 		font: 600 16px/1 $sans;
+		white-space: nowrap;
+		cursor: pointer;
+		transition: background-color .2s, color .2s, border-color .2s;
+	}
+
+	&__speed { justify-self: start; min-width: 64px; padding: 0 14px; border: 0; background: $ink-light; color: $white; &:hover { background: $rule-on-ink; } }
+
+	&__along {
+		justify-self: end;
+		padding: 0 16px;
+		border: 2px solid #8D8890;
+		background: none;
+		color: $white;
+		&:hover { border-color: $teal; }
+		&[aria-pressed='true'] { border-color: $mist; background: $mist; color: $ink; }
+	}
+
+	&__close {
+		display: none;
+		position: absolute;
+		top: 12px;
+		right: 8px;
+		width: 44px;
+		height: 44px;
+		border: 0;
+		border-radius: 50%;
+		background: none;
+		color: $white;
 		cursor: pointer;
 		svg { display: block; width: 18px; height: 18px; margin: 0 auto; fill: none; stroke: currentColor; stroke-width: 2.6; }
-		&:hover { background: $ink-light; color: $white; }
+		&:hover { background: $ink-light; }
 	}
 
-	&__close { display: none; }
+	@include phone {
+		&__row { padding: 14px 14px 18px; gap: 4px; }
+		&__top { padding: 0 16px; }
+		&__middle { gap: 6px; }
+		&__play { width: 62px; height: 62px; }
+		&__step { width: 48px; height: 48px; }
+		&__speed { min-width: 50px; padding: 0 10px; }
+		&__along { padding: 0 11px; font-size: 15px; }
+	}
 
-	// Once you scroll past it, it waits at the bottom of the window.
+	// The narrowest phones.
+	@media (max-width: 384px) {
+		&__row { padding: 14px 10px 18px; gap: 2px; }
+		&__middle { gap: 0; }
+		&__play { width: 58px; height: 58px; }
+		&__step { width: 46px; }
+		&__speed { min-width: 44px; padding: 0 6px; }
+		&__along { padding: 0 8px; font-size: 14px; }
+	}
+
+	// Once you scroll past it, it waits at the bottom of the window ------------ /
 	&__player.is-docked {
 		position: fixed;
 		z-index: 5;
@@ -116,10 +191,12 @@
 		bottom: 0;
 		width: min(560px, 100vw);
 		border-radius: 0;
+		box-shadow: 0 0 0 1px $rule-on-ink;
 		animation: dock .4s $glide;
-		@include phone { right: 0; width: 100%; [data-back] { display: none; } }
 		.listen__close { display: block; }
-		.listen__parts { height: 52px; }
+		.listen__parts { height: 48px; }
+		.listen__mark { display: none; }
+		@include phone { right: 0; width: 100%; }
 	}
 }
 
@@ -142,15 +219,7 @@
 	&.is-now .job__dates { color: $ink; }
 }
 
-.unseen {
-	position: absolute;
-	width: 1px;
-	height: 1px;
-	overflow: hidden;
-	clip-path: inset(50%);
-	white-space: nowrap;
-}
-
 @media (prefers-reduced-motion: reduce) {
 	.listen__player.is-docked { animation: none; }
+	.listen__step:hover .listen__skip, .listen__step:hover .listen__skip text { transform: none; }
 }

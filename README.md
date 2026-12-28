@@ -26,17 +26,17 @@ See the page at http://localhost:8000, link previews included:
 ```bash
     python3 _tools/preview.py
 ```
-Use this one, not `python3 -m http.server`. The share picture comes from www.robneal.me, so before a new picture is live the plain server shows the wrong preview in a text. The plain server also can't skip around in the recording.
+Use this one, not `python3 -m http.server`, which can't skip around in the recording. The share picture comes from www.robneal.me, so before a new picture is live the plain server shows the wrong preview in a text.
 
 ## Things you might want to change
 
 | What | Where |
 | --- | --- |
-| Contact address | `contact-address` near the top of `index.html`. It fills in every email link. While it's empty, "Write to me" goes to LinkedIn. |
+| Contact address | `contact-address` near the top of `index.html`. It fills in every email link and the console. |
 | Years of experience | `data-years-since="2017-02"` in `index.html`. It goes up by one every February. |
 | Resume | Replace `Robert_Neal_Resume.pdf` and keep the name. |
 | Books | The list in the `books` section of `index.html`. The order is the ranking. `data-read` is the book and `data-listen` is the Audible edition, both as `https://www.amazon.com/dp/ID?tag=patternsofmar-20`. Leave one empty and its button goes away. Amazon asks for the "As an Amazon Associate" line to stay near them. |
-| About section | Edit the words in `index.html`, then run `python3 _tools/read_aloud.py` so the recording matches. The top of that file says what it needs. |
+| About section | Edit the words in `index.html`, then run `python3 _tools/read_aloud.py` so the recording matches. To use your own voice, run it with `--from your-recording.m4a`. The top of that file says how. |
 | Console commands | `COMMANDS` in `js/console.js`. Jobs and books are read from the page. |
 | Colors, type, spacing | `sass/base/_variables.scss` |
 | Projects | The `projects__list` section of `index.html`. A fourth one starts a new row. |
@@ -47,6 +47,7 @@ Use this one, not `python3 -m http.server`. The share picture comes from www.rob
 
 - A link to another site gets an arrow and opens in a new tab: `target="_blank" rel="noopener"`. The resume PDF does too.
 - A link in a sentence or a row has a teal line. Use the `line` mixin, and `line-runs` on hover.
+- A button fills with its next color from the left: ink with teal, teal with mist. Use `fills`.
 - A menu link has no line until you point at it. Use `line-draws` and `line-drawn`.
 
 ## Folders
