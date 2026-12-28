@@ -1,6 +1,6 @@
 # The ledge: how this site looks and moves
 
-Version 0.9.0. Read this before you change how anything looks, and update it when a rule changes. The same rules, drawn out, are on the Design system page of the design canvas.
+Version 0.9.1. Read this before you change how anything looks, and update it when a rule changes. The same rules, drawn out, are on the Design system page of the design canvas.
 
 ## The idea
 
