@@ -70,6 +70,7 @@ Everything that moves uses one of these. If a new thing needs to move, pick one 
 | Open | The cover swings to 86 degrees, 600ms | Pointing at that book |
 | Look through | The page scrolls a few screens, then back | Pointing at a project |
 | Run | The line runs out right and in from the left, 600ms | Links |
+| Draw | The line comes in from the left and leaves to the right, 360ms | Menu links |
 | Fill | The next color comes in from the left, 420ms | Buttons |
 | Ride | The bars follow the voice, and the words light up | The player |
 | Come up | The console rises from the footer | Pressing the signature |
@@ -89,9 +90,30 @@ Everything that moves uses one of these. If a new thing needs to move, pick one 
 - `img/favicon-180.png` is the home screen icon. It stays square and full, because a phone cuts the corners itself and fills clear ones with black.
 - `img/share.jpg` is the link preview, 1200 by 630: Robert on the ledge, his two books, Robert Neal, Senior Product Engineer.
 
+## Where each piece lives
+
+| Piece | File |
+| --- | --- |
+| Color, space, curves | `sass/base/_variables.scss` |
+| Link lines, button fill, headings | `sass/base/_mixins.scss` |
+| Portrait and opening | `sass/module/_hero.scss` |
+| Menu | `sass/module/_site-nav.scss` |
+| Button | `sass/module/_btn.scss` |
+| Two books by his knee | `sass/module/_volume.scss` |
+| Projects | `sass/module/_projects.scss` |
+| Three skills | `sass/module/_skills.scss` |
+| Jobs | `sass/module/_about.scss` |
+| Player | `sass/module/_listen.scss`, `js/listen.js` |
+| Favorite books | `sass/module/_books.scss`, `js/main.js` |
+| Footer and signature | `sass/module/_site-footer.scss` |
+| Console | `sass/module/_console.scss`, `js/console.js` |
+
+If something new needs making, see if one of these does it first.
+
 ## Words
 
 - First person, short sentences. If a line could be on anyone's site, cut it.
 - Numbers come from the resume or they don't go in.
 - Links say where they go: "View my resume", never "learn more".
 - He is Robert, not Rob. The work is marketing, not selling.
+- Source Serif is only for words Robert really wrote. Anything an AI says for him is in Schibsted Grotesk, and it calls him Robert.
