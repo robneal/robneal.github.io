@@ -32,10 +32,13 @@ See the page at http://localhost:8000:
 | What | Where |
 | --- | --- |
 | Contact address | `contact-address` near the top of `index.html`. It fills in every email link. While it's empty, "Write to me" goes to LinkedIn. |
+| Years of experience | `data-years-since="2017-02"` in `index.html`. It goes up by one every February. |
 | Resume | Replace `Robert_Neal_Resume.pdf` and keep the name. |
 | Books | The list in the `books` section of `index.html`. The order is the ranking. |
 | Colors, type, spacing | `sass/base/_variables.scss` |
+| Projects | The `projects__list` section of `index.html`. A fourth one starts a new row. |
 | Picture in link previews | `img/share.jpg`, 1200 by 630 |
+| Browser tab and home screen icons | `favicon.ico`, `img/favicon-192.png` and `img/favicon-180.png` |
 
 ## Folders
 

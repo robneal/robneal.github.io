@@ -1,7 +1,8 @@
 /*
-	Three small things happen here, with no libraries:
+	Four small things happen here, with no libraries:
 	sections move in the first time you reach them, picking a book takes it
-	off the shelf, and the email links are filled in from one setting.
+	off the shelf, the email links are filled in from one setting, and the
+	years of experience count themselves.
 */
 (function () {
 	'use strict';
@@ -135,7 +136,19 @@
 		});
 	}
 
+	// <span data-years-since="2017-02">9+</span> becomes 10+ in February 2027, and so on.
+	function countYears(root) {
+		var today = new Date();
+		root.querySelectorAll('[data-years-since]').forEach(function (el) {
+			var start = el.dataset.yearsSince.split('-').map(Number);
+			var years = today.getFullYear() - start[0];
+			if (today.getMonth() + 1 < start[1]) years -= 1;
+			el.textContent = years + '+';
+		});
+	}
+
 	window.siteReady = true;
+	countYears(document);
 	fillContact(document);
 	openBooks(document);
 	moveIn(document);
