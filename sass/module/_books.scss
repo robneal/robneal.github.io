@@ -1,0 +1,156 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+.books {
+	padding-top: $space;
+	background: $white;
+
+	&__top {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: 48px 96px;
+		padding: 0 $gutter;
+		@include tablet { gap: 48px; }
+		@include phone  { grid-template-columns: 1fr; gap: 40px; }
+	}
+
+	&__title { @include heading; }
+	&__intro { max-width: 24em; padding: 16px 0 34px; font-family: $serif; font-size: 23px; line-height: 1.45; text-wrap: pretty; }
+
+	&__invite {
+		display: block;
+		padding: 18px 0 20px;
+		border-top: 2px solid $ink;
+		text-decoration: none;
+		span { display: block; font-family: $serif; font-size: 21px; line-height: 1.35; }
+		b { color: $deep-teal; @include line; }
+		.arrow { display: inline-block; margin-left: 8px; color: $deep-teal; }
+		&:hover, &:focus-visible {
+			b { @include line-runs; }
+			.arrow { transform: translate(3px, -3px); }
+		}
+	}
+
+	// Spines stand on the footer. Each one's width is its share of the shelf.
+	&__shelf {
+		display: flex;
+		align-items: flex-end;
+		gap: 4px;
+		padding: clamp(64px, 6.6vw, 96px) $gutter 0;
+		overflow: auto hidden;
+		scrollbar-width: none;
+		&::-webkit-scrollbar { display: none; }
+	}
+}
+
+// The book in your hand -------------------------------------------------- /
+.open-book {
+	display: grid;
+	grid-template-columns: clamp(170px, 16.4vw, 236px) minmax(0, 1fr);
+	gap: clamp(30px, 3vw, 44px);
+	align-items: center;
+	align-self: end;
+	@include tablet { grid-template-columns: 132px minmax(0, 1fr); gap: 30px; align-self: start; }
+
+	&__stage { perspective: 1300px; }
+
+	&__object {
+		--thick: 40px;
+		position: relative;
+		width: 100%;
+		aspect-ratio: 2 / 3;
+		transform: rotateY(24deg);
+		transform-style: preserve-3d;
+		@include tablet { --thick: 24px; }
+
+		// An Audible course comes in a square case.
+		&--square { --thick: 26px; aspect-ratio: 1; }
+	}
+
+	&__cover, &__spine { position: absolute; top: 0; height: 100%; background: $ink; }
+
+	&__cover { left: 0; width: 100%; object-fit: cover; outline: 1px solid $light; outline-offset: -1px; }
+
+	&__spine {
+		left: calc(-1 * var(--thick));
+		display: grid;
+		place-items: center;
+		width: var(--thick);
+		overflow: hidden;
+		transform: rotateY(-90deg);
+		transform-origin: 100% 50%;
+		span { writing-mode: vertical-rl; font-size: 15px; font-weight: 700; line-height: 1; white-space: nowrap; }
+		@include tablet { span { font-size: 9px; } }
+	}
+
+	&__number { color: $deep-teal; font-size: 21px; font-weight: 800; }
+	&__title { margin: 2px 0 0; font-size: 30px; line-height: 1.12; letter-spacing: -.025em; font-weight: 800; text-wrap: balance; @include tablet { font-size: 24px; } }
+	&__author { padding-top: 6px; color: $muted; }
+	&__about { padding: 14px 0 12px; font-family: $serif; font-size: 20px; line-height: 1.42; text-wrap: pretty; }
+
+	// Read it or listen to it. Both go to Amazon.
+	&__ways { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px; }
+
+	&__way {
+		display: inline-flex;
+		align-items: center;
+		gap: 9px;
+		height: 48px;
+		padding: 0 18px;
+		border-radius: 8px;
+		font-weight: 700;
+		text-decoration: none;
+		@include tablet { flex: 1 0 auto; justify-content: center; max-width: 240px; }
+	}
+
+	&__read   { color: $white; @include fills($ink, $teal); }
+	&__listen { color: $ink; @include fills($teal, $mist); }
+
+	&__note { padding-top: 12px; color: $muted; font-size: 15px; line-height: 1.4; }
+}
+
+// A book on the shelf ---------------------------------------------------- /
+// Each book takes a share of the shelf that matches how thick it is.
+.spine-slot { display: contents; }
+
+.spine {
+	position: relative;
+	flex: var(--w) 1 calc(var(--w) * 1px);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: space-between;
+	min-width: 0;
+	height: calc(var(--h) * 1px);
+	padding: 18px 0 12px;
+	border-radius: 3px 3px 0 0;
+	background: $teal;
+	color: $ink;
+	font-weight: 700;
+	text-decoration: none;
+	cursor: pointer;
+	transition: transform .32s $land, opacity .2s;
+
+	&--light { background: $light; }
+	&--mist  { background: $mist; }
+	&--deep  { background: $deep-teal; color: $white; }
+
+	&__title { writing-mode: vertical-rl; font-size: calc(var(--f, 22) * 1px); line-height: 1; letter-spacing: -.01em; white-space: nowrap; }
+	&__audio { flex: none; width: 24px; height: 24px; margin-bottom: 12px; fill: none; stroke: currentColor; stroke-width: 2; }
+	&--audio { justify-content: flex-start; .spine__number { margin-top: auto; } }
+
+	&__number { padding-top: 10px; font-size: 17px; font-weight: 800; line-height: 1; }
+
+	&:hover, &:focus-visible { transform: translateY(-14px); }
+
+	// The one you picked has left the shelf, so its place is empty.
+	&[aria-pressed='true'] { opacity: .16; transform: none; }
+
+	@include tablet { &__title { font-size: calc(var(--f, 22) * .8px); } }
+
+	@include phone {
+		flex: none;
+		width: calc(var(--w) * .8px);
+		&__title { font-size: calc(var(--f, 22) * .9px); }
+	}
+}

@@ -1,18 +1,9 @@
-// _module.scss
-// ---------------------------------------------------------------------------//
-
-//Core Module Partials
-//@import "module-partial";
-@import "_animations"; 
-@import "_page-section";
-@import "_wrapper"; 
-@import "_btn"; 
-@import "_seperator"; 
-@import "_change-section"; 
-
-@import "_visual-lead";
-@import "_social-icons"; 
-@import "_project"; 
-@import "_my-booklist"; 
-@import "_announcement";
-
+@forward 'btn';
+@forward 'site-nav';
+@forward 'hero';
+@forward 'projects';
+@forward 'skills';
+@forward 'about';
+@forward 'books';
+@forward 'site-footer';
+@forward 'console';

@@ -1,0 +1,22 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+.about {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: 72px 96px;
+	padding: $space $gutter 0;
+	background: $white;
+	@include tablet { grid-template-columns: 1fr; }
+
+	&__words { display: flex; flex-direction: column; gap: 22px; font-family: $serif; font-size: 21px; line-height: 1.5; }
+	&__title { @include heading; font-family: $sans; }
+	&__lead { font-size: 26px; line-height: 1.42; text-wrap: pretty; }
+	&__jobs { display: flex; flex-direction: column; gap: 32px; padding-top: 10px; }
+}
+
+.job {
+	&__title { margin: 0 0 4px; font-size: 21px; line-height: 1.3; font-weight: 700; }
+	&__dates { color: $muted; font-weight: 400; white-space: nowrap; }
+	&__about { color: $muted; text-wrap: pretty; }
+}

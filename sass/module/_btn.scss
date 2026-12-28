@@ -1,51 +1,24 @@
-.btn{
-	background-color:white;
-	color:$portfolio-blue;
-	max-width:480px; 
-	
-	display: block;
-	margin:0 auto;
-	text-decoration: none;
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+.btn {
+	display: inline-block;
+	padding: 0 36px;
+	border-radius: 8px;
+	color: $white;
+	font-size: 20px;
+	font-weight: 700;
+	line-height: 64px;
 	text-align: center;
-	text-transform: uppercase;
-	
+	text-decoration: none;
+	white-space: nowrap;
+	@include fills($ink, $teal);
 
-	padding:.75rem 1.2rem; 
-    border: 2px solid transparent;
-    
-    font-size: 15px;
-    letter-spacing: .14em;
-    font-weight: 700;
-    font-style: normal;
+	&--teal { color: $ink; @include fills($teal, $mist); }
+}
 
-
-    vertical-align: middle;
-    background-image: none;
-    white-space: nowrap;
-
-    cursor: pointer;
-    touch-action: manipulation;
-    -ms-touch-action: manipulation;
-
-    -webkit-transition: color 100ms ease-in, border-color 100ms ease-in;
-    transition: color 100ms ease-in, border-color 100ms ease-in;
-    
-
-	&--large{
-		max-width:100%; 
-	}
-
-	&--brown-text{
-		color:$portfolio-brown;
-		&:hover{
-			color:$portfolio-blue; 
-		}
-	}
-
-	// &--black{
-	// 	background-color: white;
-	// 	color:black;
-	// 	border: 2px solid black;
-	// }
-
+.quiet-link {
+	@include line;
+	@include reach;
+	&:hover, &:focus-visible { @include line-runs; }
 }

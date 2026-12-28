@@ -1,0 +1,102 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+$figure : min(31vw, 460px);
+
+.hero {
+	position: relative;
+	z-index: 1;
+	background: $white;
+
+	&__inner {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) $figure;
+		gap: 48px;
+		align-items: end;
+		padding: 36px $gutter 0;
+		@include tablet { grid-template-columns: minmax(0, 1fr) 38vw; gap: 24px; }
+		@include phone  { display: block; padding-top: 20px; }
+	}
+
+	&__words {
+		align-self: center;
+		display: flex;
+		flex-direction: column;
+		gap: 22px;
+		padding: 28px 0 64px;
+		@include phone { gap: 18px; padding: 16px 0 36px; }
+	}
+
+	&__greeting {
+		font-family: $serif;
+		font-size: clamp(34px, 3.2vw, 46px);
+		line-height: 1.1;
+		letter-spacing: -.02em;
+		@include phone { font-size: min(60px, 15.4vw); line-height: .98; letter-spacing: -.04em; }
+	}
+
+	&__title {
+		margin: 0;
+		font-size: clamp(50px, 6vw, 88px);
+		line-height: .99;
+		letter-spacing: -.035em;
+		font-weight: 800;
+		text-wrap: balance;
+		@include phone { font-size: 30px; line-height: 1.12; letter-spacing: -.025em; }
+	}
+
+	&__intro { max-width: 32em; font-size: 20px; line-height: 1.5; text-wrap: pretty; }
+
+	&__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 14px 30px;
+		padding-top: 8px;
+		@include phone { display: block; .btn { display: block; } }
+	}
+
+	&__links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px 28px;
+
+		a {
+			display: flex;
+			align-items: center;
+			gap: 7px;
+			font-weight: 600;
+			line-height: 44px;
+			text-decoration: none;
+		}
+
+		@include phone {
+			display: block;
+			margin-top: 22px;
+			border-bottom: 1px solid $rule;
+			a { gap: 9px; border-top: 1px solid $rule; line-height: 56px; }
+		}
+	}
+
+	&__label {
+		@include line;
+		@include phone { padding: 0; background: none; font-weight: 700; }
+		a:hover &, a:focus-visible & { @include line-runs; }
+	}
+	&__handle { display: none; @include phone { display: block; margin-left: auto; color: $muted; font-weight: 400; } }
+
+	// He sits where white meets ink: 58.5% of the way down the picture.
+	// The negative margin lets his legs hang over the next section.
+	&__figure {
+		img { width: 100%; height: auto; margin-bottom: -83.8%; }
+
+		@include phone {
+			height: 104vw;
+			margin-bottom: 44px;
+			overflow: hidden;
+			border-radius: 8px;
+			background: $ink;
+			img { width: 122%; margin: 36px -8% 0 -14%; }
+		}
+	}
+}

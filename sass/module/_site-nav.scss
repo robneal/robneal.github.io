@@ -1,0 +1,21 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+.site-nav {
+	display: flex;
+	justify-content: space-between;
+	gap: 24px;
+	align-items: baseline;
+	padding: 33px $gutter 6px;
+	font-weight: 600;
+
+	a {
+		white-space: nowrap;
+		@include line-draws;
+		@include reach;
+		&:hover, &:focus-visible { @include line-drawn; }
+	}
+
+	&__name { font-size: 20px; font-weight: 800; @include phone { display: none; } }
+	&__links { display: flex; gap: 28px; }
+}
