@@ -2,11 +2,12 @@
 @use '../base/mixins' as *;
 
 $figure : min(31vw, 460px);
-$book   : clamp(196px, 16.7vw, 246px);                 // how tall the taller book is
-$beside : calc(100% - #{$book} * 1.42);                 // what's left for the words next to them
+$book   : clamp(172px, 16.7vw, 246px);                 // how tall the taller book is
+$beside : calc(100% - #{$book} * 1.46);                 // what's left for the words next to them
 
-// The books only stand next to him when there's room for the words too.
-@mixin books { @media (min-width: 1240px) { @content; } }
+// On a desktop the books stand between the words and him. On a tablet they stand
+// under the words, and on a phone under his picture.
+@mixin books { @media (min-width: 1040px) { @content; } }
 
 .hero {
 	position: relative;
@@ -29,7 +30,8 @@ $beside : calc(100% - #{$book} * 1.42);                 // what's left for the w
 		flex-direction: column;
 		gap: 22px;
 		padding: 28px 0 64px;
-		@include phone { gap: 18px; padding: 16px 0 36px; }
+		@include tablet { padding-bottom: 268px; }
+		@include phone  { gap: 18px; padding: 16px 0 36px; }
 	}
 
 	&__greeting {
@@ -91,26 +93,18 @@ $beside : calc(100% - #{$book} * 1.42);                 // what's left for the w
 	}
 	&__handle { display: none; @include phone { display: block; margin-left: auto; color: $muted; font-weight: 400; } }
 
-	// Two books on the ledge, next to his knee. On a phone they stand under his picture.
+	// Two books on the ledge. Their labels hang below it, over the next section.
 	&__books {
-		display: none;
+		--tall: #{$book};
+		position: absolute;
+		right: calc(#{$gutter} + #{$figure} - 6px);
+		bottom: 0;
+		display: flex;
 		align-items: flex-end;
 		gap: 22px;
 
-		@include books {
-			--tall: #{$book};
-			display: flex;
-			position: absolute;
-			right: calc(#{$gutter} + #{$figure} - 6px);
-			bottom: 0;
-		}
-
-		@include phone {
-			--tall: 176px;
-			display: flex;
-			justify-content: center;
-			gap: 26px;
-		}
+		@include tablet { --tall: 204px; right: auto; left: $gutter; gap: 34px; }
+		@include phone  { --tall: 176px; position: static; justify-content: center; gap: 38px; }
 	}
 
 	// He sits where white meets ink: 58.5% of the way down the picture.
