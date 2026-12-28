@@ -1,0 +1,75 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+// A book standing on the ledge, turned a little so you can see its spine.
+// Set --tall on whatever holds it.
+.volume {
+	--height: var(--tall, 240px);
+	--thick: calc(var(--height) * .072);
+	display: block;
+	width: calc(var(--height) * .645);
+	height: var(--height);
+	margin-left: calc(var(--thick) * .45);
+	perspective: 1400px;
+	perspective-origin: 50% 100%;
+
+	&__object {
+		position: relative;
+		height: 100%;
+		transform: rotateY(24deg);
+		transform-origin: 50% 100%;
+		transform-style: preserve-3d;
+		transition: transform .42s $land;
+	}
+
+	&__front { width: 100%; height: 100%; outline: 1px solid $rule; outline-offset: -1px; }
+
+	&__spine {
+		position: absolute;
+		top: 0;
+		left: calc(var(--thick) * -1);
+		width: var(--thick);
+		height: 100%;
+		transform: rotateY(-90deg);
+		transform-origin: 100% 50%;
+		filter: brightness(.9);
+	}
+
+	// The arrow every way off this page has.
+	&__out {
+		position: absolute;
+		top: -12px;
+		right: -12px;
+		display: grid;
+		place-items: center;
+		width: 34px;
+		height: 34px;
+		border-radius: 50%;
+		background: $teal;
+		color: $ink;
+		transition: background-color .2s;
+		.arrow { width: 14px; height: 14px; }
+	}
+
+	// This one can be picked up. It leans out three times to say so, then settles.
+	&--link {
+		--height: calc(var(--tall, 240px) * .94);
+		.volume__object { animation: nudge 6.5s 2.6s 3; }
+
+		&:hover, &:focus-visible {
+			.volume__object { animation: none; transform: translateY(-16px) rotateY(4deg); }
+			.volume__out { background: $mist; }
+			.arrow { transform: translate(3px, -3px); }
+		}
+	}
+}
+
+@keyframes nudge {
+	0%   { transform: rotateY(24deg); animation-timing-function: $glide; }
+	6%   { transform: translateY(-14px) rotateY(8deg); animation-timing-function: $land; }
+	14%, 100% { transform: rotateY(24deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.volume--link .volume__object { animation: none; transition: none; }
+}

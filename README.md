@@ -26,7 +26,7 @@ See the page at http://localhost:8000, link previews included:
 ```bash
     python3 _tools/preview.py
 ```
-Use this one, not `python3 -m http.server`. The share picture comes from www.robneal.me, so before a new picture is live the plain server shows the wrong preview in a text.
+Use this one, not `python3 -m http.server`, which can't skip around in the recording. The share picture comes from www.robneal.me, so before a new picture is live the plain server shows the wrong preview in a text.
 
 ## Things you might want to change
 
@@ -36,6 +36,7 @@ Use this one, not `python3 -m http.server`. The share picture comes from www.rob
 | Years of experience | `data-years-since="2017-02"` in `index.html`. It goes up by one every February. |
 | Resume | Replace `Robert_Neal_Resume.pdf` and keep the name. |
 | Books | The list in the `books` section of `index.html`. The order is the ranking. `data-read` is the book and `data-listen` is the Audible edition, both as `https://www.amazon.com/dp/ID?tag=patternsofmar-20`. Leave one empty and its button goes away. Amazon asks for the "As an Amazon Associate" line to stay near them. |
+| About section | Edit the words in `index.html`, then run `python3 _tools/read_aloud.py` so the recording matches. To use your own voice, run it with `--from your-recording.m4a`. The top of that file says how. |
 | Console commands | `COMMANDS` in `js/console.js`. Jobs and books are read from the page. |
 | Colors, type, spacing | `sass/base/_variables.scss` |
 | Projects | The `projects__list` section of `index.html`. A fourth one starts a new row. |
@@ -51,7 +52,7 @@ Use this one, not `python3 -m http.server`. The share picture comes from www.rob
 
 ## Folders
 
-- `js/main.js` moves sections in, opens books, fills in email links and counts years. `js/console.js` is what you see in the browser's console, and when you click the signature.
+- `js/main.js` moves sections in, opens books, fills in email links and counts years. `js/listen.js` is the player. `js/console.js` is what you see in the browser's console, and when you click the signature.
 
 - `_archive/2017-site` is the old page and its images, and `_archive/booklist` has covers no longer on the shelf. GitHub Pages doesn't publish folders that start with an underscore.
 - `fonts` holds Schibsted Grotesk and Source Serif 4, both under the SIL Open Font License.

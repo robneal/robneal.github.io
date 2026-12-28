@@ -16,7 +16,8 @@ $dot  : min(9px, 1.15vh); // one character of the figure. A row is 1.37 of these
 	font: inherit;
 	cursor: pointer;
 
-	// A cursor, waiting for somebody to type.
+	// A cursor, waiting for somebody to type. It blinks so people know there's
+	// something here to press.
 	&::after {
 		content: '';
 		position: absolute;
@@ -25,8 +26,9 @@ $dot  : min(9px, 1.15vh); // one character of the figure. A row is 1.37 of these
 		width: .42em;
 		height: 4px;
 		background: currentColor;
+		animation: cursor 1.1s steps(1) infinite;
 	}
-	&:hover { color: $white; &::after { animation: cursor 1s steps(1) infinite; } }
+	&:hover { color: $white; }
 }
 
 @keyframes cursor { 50% { opacity: 0; } }
@@ -157,5 +159,5 @@ $dot  : min(9px, 1.15vh); // one character of the figure. A row is 1.37 of these
 @keyframes console-dim { from { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
-	.console[open], .console::backdrop, .site-footer__signature button:hover::after { animation: none; }
+	.console[open], .console::backdrop, .site-footer__signature button::after { animation: none; }
 }

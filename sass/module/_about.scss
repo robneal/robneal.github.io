@@ -16,7 +16,28 @@
 }
 
 .job {
-	&__title { margin: 0 0 4px; font-size: 21px; line-height: 1.3; font-weight: 700; }
+	&__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+	&__title { margin: 0; font-size: 21px; line-height: 1.3; font-weight: 700; }
 	&__dates { color: $muted; font-weight: 400; white-space: nowrap; }
 	&__about { color: $muted; text-wrap: pretty; }
+
+	&__listen {
+		flex: none;
+		display: grid;
+		place-items: center;
+		position: relative;
+		width: 36px;
+		height: 36px;
+		margin: -6px 0;
+		border: 0;
+		border-radius: 50%;
+		background: $gray;
+		color: $deep-teal;
+		cursor: pointer;
+		transition: background-color .2s, color .2s;
+		.listen-icon { width: 16px; height: 16px; }
+		&::before { content: ''; position: absolute; inset: -6px; } // easier to tap
+		&:hover { background: $mist; color: $ink; }
+		&.is-playing { background: $teal; color: $ink; }
+	}
 }

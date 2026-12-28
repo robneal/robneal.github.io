@@ -109,6 +109,13 @@
 				};
 			}
 		},
+		listen: {
+			about: 'hear the About section',
+			run: function () {
+				if (window.listenToAbout) window.listenToAbout();
+				return { say: 'Playing. It’s about two minutes.', rows: [], close: true };
+			}
+		},
 		wallet: {
 			about: 'robertneal.eth',
 			run: function () {
@@ -224,7 +231,9 @@
 		if (!command) {
 			output.append(make('p', 'console__say', 'I don’t know that one. Try help.'));
 		} else {
-			answerWith(command.run());
+			var answer = command.run();
+			answerWith(answer);
+			if (answer.close) { panel.close(); return; }
 		}
 		output.scrollTop = asked.offsetTop - output.offsetTop - 8;
 	}
