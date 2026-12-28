@@ -7,13 +7,15 @@ See the site on your computer, link previews included.
 The page tells other apps to fetch its share picture from www.robneal.me. A new
 picture isn't there until the site is live, so a link to localhost shows the
 wrong preview or none. This serves the site as it is, except that those
-addresses point at this computer instead. Nothing on disk changes.
+addresses point at this computer instead. Nothing on disk changes. It also lets
+you skip around in the recording, which python3 -m http.server doesn't.
 
 Only your own computer can open the link, so the preview has to be made there:
 paste it into Messages on a Mac, where the sender's machine builds the preview.
 """
 import http.server
 import os
+import re
 import sys
 
 LIVE = b'https://www.robneal.me/'
@@ -28,6 +30,7 @@ class Preview(http.server.SimpleHTTPRequestHandler):
 
 	def end_headers(self):
 		self.send_header('Cache-Control', 'no-store')
+		self.send_header('Accept-Ranges', 'bytes')
 		super().end_headers()
 
 	def page(self):
@@ -51,9 +54,34 @@ class Preview(http.server.SimpleHTTPRequestHandler):
 			self.wfile.write(body)
 		return True
 
+	def send_part(self):
+		# Browsers ask for part of a file when you skip around in a recording.
+		wanted = re.match(r'bytes=(\d+)-(\d*)$', self.headers.get('Range', ''))
+		path = self.translate_path(self.path)
+		if not wanted or not os.path.isfile(path):
+			return False
+		size = os.path.getsize(path)
+		first = int(wanted[1])
+		last = min(int(wanted[2] or size - 1), size - 1)
+		if first > last:
+			self.send_error(416)
+			return True
+		self.send_response(206)
+		self.send_header('Content-Type', self.guess_type(path))
+		self.send_header('Content-Range', 'bytes %d-%d/%d' % (first, last, size))
+		self.send_header('Content-Length', str(last - first + 1))
+		self.end_headers()
+		with open(path, 'rb') as f:
+			f.seek(first)
+			self.wfile.write(f.read(last - first + 1))
+		return True
+
 	def do_GET(self):
-		if not self.send_page(True):
-			super().do_GET()
+		try:
+			if not self.send_page(True) and not self.send_part():
+				super().do_GET()
+		except (BrokenPipeError, ConnectionResetError):
+			pass # the browser changed its mind
 
 	def do_HEAD(self):
 		if not self.send_page(False):

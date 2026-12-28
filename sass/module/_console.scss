@@ -1,0 +1,161 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+// Click the signature and the console comes up from the bottom of the page.
+// Its top edge is the ledge, and the figure made of dots sits on it.
+$mono : ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+$dot  : min(9px, 1.15vh); // one character of the figure. A row is 1.37 of these, twice as
+                          // tall as it is wide, so the dots land on a square grid
+
+.site-footer__signature button {
+	position: relative;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+
+	// A cursor, waiting for somebody to type.
+	&::after {
+		content: '';
+		position: absolute;
+		left: calc(100% + 10px);
+		bottom: .22em;
+		width: .42em;
+		height: 4px;
+		background: currentColor;
+	}
+	&:hover { color: $white; &::after { animation: cursor 1s steps(1) infinite; } }
+}
+
+@keyframes cursor { 50% { opacity: 0; } }
+
+.console {
+	position: fixed;
+	inset: auto 0 0;
+	width: 100%;
+	max-width: none;
+	height: min(400px, 62vh);
+	max-height: none;
+	margin: 0;
+	padding: 28px $gutter 0;
+	border: 0;
+	border-top: 8px solid $teal;
+	background: $night;
+	color: $white;
+	font: 17px/1.5 $mono;
+	overflow: visible;
+
+	&[open] {
+		display: grid;
+		grid-template: auto minmax(0, 1fr) auto auto / 320px minmax(0, 1fr);
+		column-gap: 48px;
+		animation: console-up .48s $glide;
+	}
+	&::backdrop { background: rgba($ink, .93); animation: console-dim .3s; }
+
+	&__figure {
+		grid-area: 1 / 1 / -1 / 2;
+		align-self: start;
+		margin: calc(-28px - 8px - #{$dot} * 1.37 * 25.7) 0 0;
+		color: $mist;
+		font: #{$dot}/1.37 $mono;
+		pointer-events: none;
+	}
+
+	&__name { grid-column: 2; font: 800 30px/1.2 $sans; letter-spacing: -.025em; }
+
+	&__output { grid-column: 2; margin-top: 10px; padding-bottom: 12px; overflow: auto; overscroll-behavior: contain; outline-offset: -3px; }
+	&__say { max-width: 62ch; color: $muted-on-ink; &:empty { display: none; } }
+	&__asked { margin-top: 18px; color: $teal; font-weight: 700; &::before { content: '> '; } }
+
+	&__rows {
+		display: grid;
+		grid-template-columns: max-content minmax(0, 1fr);
+		gap: 2px 24px;
+		padding-top: 8px;
+		dt { color: $teal; }
+		a { @include line($drop: 3px); &:hover, &:focus-visible { @include line-runs; } }
+	}
+
+	&__keys {
+		grid-column: 2;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px 6px;
+		margin-left: -12px;
+		border-top: 0;
+		button {
+			height: 44px;
+			padding: 0 12px;
+			border: 0;
+			border-radius: 8px;
+			background: none;
+			color: $teal-light;
+			font: inherit;
+			cursor: pointer;
+			&:hover { background: $ink-light; color: $white; }
+		}
+	}
+
+	&__prompt {
+		grid-column: 2;
+		display: flex;
+		align-items: center;
+		border-top: 2px solid $rule-on-ink;
+		&::before { content: '>'; color: $teal; font-weight: 700; }
+		input {
+			flex: 1;
+			min-width: 0;
+			height: 60px;
+			padding: 0 12px;
+			border: 0;
+			outline: 0;
+			background: none;
+			color: $white;
+			font: inherit;
+			caret-color: $teal;
+			caret-shape: block;
+			&::placeholder { color: #A6A1A8; }
+		}
+		&:focus-within { border-color: $teal; }
+	}
+
+	&__close {
+		position: absolute;
+		top: 12px;
+		right: 12px;
+		width: 44px;
+		height: 44px;
+		border: 0;
+		border-radius: 8px;
+		background: none;
+		color: $white;
+		cursor: pointer;
+		svg { display: block; width: 20px; height: 20px; margin: 0 auto; fill: none; stroke: currentColor; stroke-width: 2.6; }
+		&:hover { background: $ink-light; }
+	}
+
+	@include tablet { &[open] { grid-template-columns: 270px minmax(0, 1fr); column-gap: 28px; } }
+
+	// On a phone his legs hang beside the name, and everything else goes underneath.
+	@include phone {
+		$dot: 5px;
+		height: min(520px, 72vh);
+		padding-top: 20px;
+		font-size: 16px;
+		&[open] { grid-template: auto minmax(0, 1fr) auto auto / 150px minmax(0, 1fr); column-gap: 16px; }
+		&__figure { grid-area: 1 / 1 / 2 / 2; margin-top: calc(-28px - #{$dot} * 1.37 * 25.7); font-size: $dot; }
+		&__name { align-self: center; max-width: 5em; font-size: 28px; }
+		&__output, &__keys, &__prompt { grid-column: 1 / -1; }
+		&__keys button { padding: 0 9px; }
+	}
+}
+
+@keyframes console-up { from { transform: translateY(100%); } }
+@keyframes console-dim { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+	.console[open], .console::backdrop, .site-footer__signature button:hover::after { animation: none; }
+}

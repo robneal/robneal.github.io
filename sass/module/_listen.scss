@@ -1,0 +1,156 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+// Listen to the About section. The top edge is the ledge, and he rides along it.
+// The seat is 58.5% of the way down the photo and 62% of the way across.
+.listen {
+	--rider: 58px;                   // his width
+	--start: 40px;                   // room at each end so he never falls off
+	--end: 26px;
+	--track: calc(100% - var(--start) - var(--end));
+	padding-top: 76px;               // the part of him above the ledge
+	font-family: $sans;
+
+	&__audio { width: 100%; }
+	.can-listen & &__audio { display: none; }
+
+	&__player { position: relative; border-radius: 0 0 8px 8px; background: $ink; color: $white; }
+
+	&__rail { position: absolute; inset: 0 0 auto; height: 8px; background: $rule-on-ink; }
+	&__done { display: block; width: calc(var(--start) + var(--track) * var(--at, 0)); height: 100%; background: $teal; }
+
+	// A real slider sits over the rail, so keys and screen readers work.
+	&__seek {
+		position: absolute;
+		z-index: 2;
+		left: calc(var(--start) - 22px);
+		top: -18px;
+		width: calc(var(--track) + 44px);
+		height: 44px;
+		margin: 0;
+		opacity: 0;
+		cursor: pointer;
+		&::-webkit-slider-thumb { width: 44px; height: 44px; }
+		&::-moz-range-thumb { width: 44px; height: 44px; }
+	}
+	&__rail:has(:focus-visible) { outline: 3px solid $teal; outline-offset: 3px; }
+
+	&__rider {
+		position: absolute;
+		z-index: 1;
+		left: calc(var(--start) + var(--track) * var(--at, 0) - var(--rider) * .62);
+		top: calc(var(--rider) * -2.019 * .585);
+		width: var(--rider);
+		height: auto;
+		pointer-events: none;
+	}
+
+	&__parts { position: relative; height: 60px; overflow: hidden; }
+
+	&__mark {
+		position: absolute;
+		left: calc(var(--start) + var(--track) * var(--at));
+		top: 8px;
+		height: 44px;
+		padding: 0 0 0 8px;
+		border: 0;
+		border-left: 2px solid $rule-on-ink;
+		background: none;
+		color: $muted-on-ink;
+		font: 500 15px/1 $sans;
+		cursor: pointer;
+		&:hover, &.is-now { color: $white; border-color: $teal; }
+	}
+
+	// No room for the names here, so the marks shrink to ticks.
+	@mixin ticks { &__mark { height: 14px; padding: 0; color: transparent !important; pointer-events: none; } }
+	@media (max-width: 640px) { @include ticks; }
+	@media (min-width: 1040px) and (max-width: 1190px) { @include ticks; }
+
+	&__row { display: flex; align-items: center; gap: 6px; padding: 0 12px 16px 20px; }
+
+	&__play {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 60px;
+		height: 60px;
+		margin-right: 12px;
+		border: 0;
+		border-radius: 8px;
+		background: $teal;
+		color: $ink;
+		cursor: pointer;
+		transition: background-color .2s, transform .12s;
+		.listen-icon { width: 26px; height: 26px; }
+		&:hover { background: $teal-light; }
+		&:active { transform: translateY(2px); }
+	}
+
+	&__what { flex: 1; min-width: 0; line-height: 1.3; }
+	&__part { display: block; font-size: 20px; letter-spacing: -.01em; }
+	&__time { display: block; color: $muted-on-ink; font-size: 16px; }
+
+	&__small {
+		flex: none;
+		min-width: 44px;
+		height: 44px;
+		padding: 0 6px;
+		border: 0;
+		border-radius: 8px;
+		background: none;
+		color: $muted-on-ink;
+		font: 600 16px/1 $sans;
+		cursor: pointer;
+		svg { display: block; width: 18px; height: 18px; margin: 0 auto; fill: none; stroke: currentColor; stroke-width: 2.6; }
+		&:hover { background: $ink-light; color: $white; }
+	}
+
+	&__close { display: none; }
+
+	// Once you scroll past it, it waits at the bottom of the window.
+	&__player.is-docked {
+		position: fixed;
+		z-index: 5;
+		right: $gutter;
+		bottom: 0;
+		width: min(560px, 100vw);
+		border-radius: 0;
+		animation: dock .4s $glide;
+		@include phone { right: 0; width: 100%; }
+		.listen__close { display: block; }
+		.listen__parts { height: 52px; }
+	}
+}
+
+@keyframes dock { from { transform: translateY(100%); } }
+
+.listen-icon {
+	display: block;
+	fill: currentColor;
+	&__pause { display: none; }
+	.is-playing & { &__play { display: none; } &__pause { display: block; } }
+}
+
+// The sentence being read.
+.said {
+	border-radius: 3px;
+	box-decoration-break: clone;
+	-webkit-box-decoration-break: clone;
+	transition: background-color .25s, box-shadow .25s, color .25s;
+	&.is-now { background: $mist; box-shadow: 0 0 0 4px $mist; color: $ink; }
+	&.is-now .job__dates { color: $ink; }
+}
+
+.unseen {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.listen__player.is-docked { animation: none; }
+}

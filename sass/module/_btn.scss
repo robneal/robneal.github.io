@@ -26,6 +26,7 @@
 }
 
 .quiet-link {
-	line-height: 44px;
-	@include underline;
+	@include line;
+	@include reach;
+	&:hover, &:focus-visible { @include line-runs; }
 }

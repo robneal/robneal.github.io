@@ -5,14 +5,15 @@
 	display: flex;
 	justify-content: space-between;
 	gap: 24px;
-	padding: 24px $gutter 0;
+	align-items: baseline;
+	padding: 33px $gutter 6px;
 	font-weight: 600;
 
 	a {
-		line-height: 44px;
-		text-decoration: none;
 		white-space: nowrap;
-		&:hover { @include underline; }
+		@include line-draws;
+		@include reach;
+		&:hover, &:focus-visible { @include line-drawn; }
 	}
 
 	&__name { font-size: 20px; font-weight: 800; @include phone { display: none; } }
