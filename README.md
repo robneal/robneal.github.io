@@ -22,10 +22,11 @@ or use the live reload:
 ```bash
     npx sass --watch sass/main.scss:css/main.css
 ```
-See the page at http://localhost:8000:
+See the page at http://localhost:8000, link previews included:
 ```bash
-    python3 -m http.server
+    python3 _tools/preview.py
 ```
+Use this one, not `python3 -m http.server`, when you test how a link looks in a text. The share picture comes from www.robneal.me, so before a new picture is live the plain server shows the wrong preview.
 
 ## Things you might want to change
 
