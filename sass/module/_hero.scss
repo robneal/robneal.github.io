@@ -2,6 +2,11 @@
 @use '../base/mixins' as *;
 
 $figure : min(31vw, 460px);
+$book   : clamp(196px, 16.7vw, 246px);                 // how tall the taller book is
+$beside : calc(100% - #{$book} * 1.42);                 // what's left for the words next to them
+
+// The books only stand next to him when there's room for the words too.
+@mixin books { @media (min-width: 1240px) { @content; } }
 
 .hero {
 	position: relative;
@@ -45,7 +50,7 @@ $figure : min(31vw, 460px);
 		@include phone { font-size: 30px; line-height: 1.12; letter-spacing: -.025em; }
 	}
 
-	&__intro { max-width: 32em; font-size: 20px; line-height: 1.5; text-wrap: pretty; }
+	&__intro { max-width: 32em; font-size: 20px; line-height: 1.5; text-wrap: pretty; @include books { max-width: $beside; } }
 
 	&__actions {
 		display: flex;
@@ -53,6 +58,7 @@ $figure : min(31vw, 460px);
 		align-items: center;
 		gap: 14px 30px;
 		padding-top: 8px;
+		@include books { max-width: $beside; }
 		@include phone { display: block; .btn { display: block; } }
 	}
 
@@ -84,6 +90,28 @@ $figure : min(31vw, 460px);
 		a:hover &, a:focus-visible & { @include line-runs; }
 	}
 	&__handle { display: none; @include phone { display: block; margin-left: auto; color: $muted; font-weight: 400; } }
+
+	// Two books on the ledge, next to his knee. On a phone they stand under his picture.
+	&__books {
+		display: none;
+		align-items: flex-end;
+		gap: 22px;
+
+		@include books {
+			--tall: #{$book};
+			display: flex;
+			position: absolute;
+			right: calc(#{$gutter} + #{$figure} - 6px);
+			bottom: 0;
+		}
+
+		@include phone {
+			--tall: 176px;
+			display: flex;
+			justify-content: center;
+			gap: 26px;
+		}
+	}
 
 	// He sits where white meets ink: 58.5% of the way down the picture.
 	// The negative margin lets his legs hang over the next section.
