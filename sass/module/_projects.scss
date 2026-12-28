@@ -1,0 +1,122 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+@use 'hero' as hero;
+
+.projects {
+	padding: 0 $gutter $space;
+	background: $ink;
+	color: $white;
+
+	&__top { display: flex; justify-content: space-between; gap: 24px 48px; }
+	&__words { flex: 1 1 0; min-width: 0; padding-top: clamp(64px, 6vw, 86px); }
+	&__title { @include heading; max-width: 10em; }
+	&__intro { max-width: 28em; padding-top: 18px; color: $muted-on-ink; font-size: 20px; text-wrap: pretty; }
+	&__hint { @include tablet { display: none; } }
+
+	// Holds the space his legs hang into.
+	&__legs {
+		flex: 0 0 hero.$figure;
+		aspect-ratio: 1 / .9;
+		@include tablet { flex-basis: 38vw; }
+		@include phone  { display: none; }
+	}
+
+	&__list {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 48px 32px;
+		padding-top: 32px;
+		@include tablet { grid-template-columns: 1fr; }
+	}
+}
+
+.project {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	text-decoration: none;
+
+	@include tablet {
+		display: grid;
+		grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+		gap: 32px;
+		align-items: center;
+	}
+
+	@include phone { display: flex; align-items: stretch; gap: 18px; }
+
+	&__window { overflow: hidden; border-radius: 8px; background: $white; }
+
+	&__bar {
+		display: flex;
+		height: 46px;
+		background: $gray;
+		color: $ink;
+		transition: background-color .28s $glide;
+	}
+
+	&__dots {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		padding: 0 16px;
+		i { width: 9px; height: 9px; border-radius: 5px; background: #B9B6BA; transition: background-color .28s; }
+	}
+
+	&__address {
+		flex: 1;
+		min-width: 0;
+		align-self: center;
+		overflow: hidden;
+		font-size: 16px;
+		font-weight: 600;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	&__out {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 52px;
+		background: $teal;
+		.arrow { width: 22px; height: 22px; }
+	}
+
+	// Shows the top of the landing page. On hover it scrolls down two or three screens.
+	&__view {
+		container-type: size;
+		aspect-ratio: 980 / 600;
+		overflow: hidden;
+		img { width: 100%; height: auto; transition: transform .9s $glide; }
+	}
+
+	&__name {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		margin: 0;
+		font-size: 26px;
+		line-height: 1.2;
+		letter-spacing: -.015em;
+		font-weight: 700;
+		.arrow { width: 20px; height: 20px; color: $teal; }
+	}
+
+	&__about { padding-top: 8px; color: $muted-on-ink; text-wrap: pretty; }
+
+	&:hover, &:focus-visible {
+		.project__bar { background: $teal; }
+		.project__dots i { background: $deep-teal; }
+		.arrow { transform: translate(3px, -3px); }
+
+		.project__view img {
+			transform: translateY(calc(-100% + 100cqh));
+			transition: transform var(--look, 4s) cubic-bezier(.35, 0, .65, 1) .25s;
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.project:hover .project__view img, .project:focus-visible .project__view img { transform: none; }
+}

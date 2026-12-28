@@ -1,0 +1,59 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+.skills {
+	padding-top: $space;
+	background: $white;
+
+	&__title { @include heading; padding: 0 $gutter clamp(32px, 3.4vw, 48px); }
+
+	&__grid {
+		display: grid;
+		grid-template-columns: 1.55fr 1fr;
+		@include tablet { grid-template-columns: 1fr 1fr; }
+		@include phone  { grid-template-columns: 1fr; }
+	}
+}
+
+.skill {
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+	padding: clamp(36px, 4vw, 56px) clamp(20px, 2.6vw, 40px) clamp(40px, 4.6vw, 64px);
+
+	&--engineering {
+		padding-left: $gutter;
+		background: $ink;
+		color: $white;
+		grid-row: span 2;
+		@include tablet { grid-area: auto / 1 / auto / -1; }
+		@include phone  { grid-area: auto; }
+	}
+
+	&--design, &--marketing { justify-content: center; padding-right: $gutter; }
+	&--design { background: $gray; @include tablet { padding-left: $gutter; } }
+	&--marketing { background: $teal; @include phone { padding-left: $gutter; } }
+
+	&__name {
+		margin: 0;
+		font-size: clamp(32px, 2.9vw, 42px);
+		line-height: 1.02;
+		letter-spacing: -.035em;
+		font-weight: 800;
+		text-wrap: balance;
+	}
+
+	&--engineering &__name { font-size: clamp(36px, 4.2vw, 60px); }
+	&__about { max-width: 30em; font-size: 20px; line-height: 1.45; text-wrap: pretty; }
+	&__tools { padding-top: 4px; font-weight: 600; text-wrap: pretty; }
+
+	&__stack {
+		display: grid;
+		grid-template-columns: 7.2em minmax(0, 1fr);
+		margin-top: 10px;
+		dt, dd { padding: 11px 0; border-top: 1px solid $rule-on-ink; }
+		dt { color: $teal; font-weight: 700; }
+		dd { text-wrap: pretty; }
+		@include phone { grid-template-columns: 5.6em minmax(0, 1fr); }
+	}
+}

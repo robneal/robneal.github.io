@@ -1,11 +1,7 @@
-
 // main.scss
-// ---------------------------------------------------------------------------//
+// Compile with: npx sass sass/main.scss css/main.css
 
-//Core Partials
-@import "base/base";
-@import "module/module";
-@import "shame";
-
-
-
+@use 'base/fonts';
+@use 'base/document';
+@use 'base/base';
+@use 'module/module';

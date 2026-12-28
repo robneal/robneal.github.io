@@ -2,429 +2,319 @@
 <html lang="en">
 <head>
 	<meta charset="utf-8">
-	<meta http-equiv="X-UA-Compatible" content="IE=edge">
-	<meta name ="viewport" content="width = device-width, initial-scale = 1.0">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
 
-	<title>Robert Neal | Software Engineer</title>
-	<meta name="description" content="Portfolio website for Robert Neal a Software Engineer with a love ❤️ for user experience, marketing, education, and entrepreneurship.">
-	
-	<!-- OpenGraph Metadata -->
-	<meta property="og:type" content="website" />
-	<meta property="og:title" content="Robert Neal - Portfolio Website" />
-	<meta property="og:site_name" content="https://www.robneal.me/" />
-	<meta property="og:description" content="Portfolio website for Robert Neal a Software Engineer with a love ❤️ for user experience, marketing, education, and entrepreneurship." />
-	<meta property="og:image" content="https://www.robneal.me/img/robertneal.png" />
-	<meta property="og:url" content="https://www.robneal.me/" />
+	<title>Robert Neal | Senior full-stack engineer</title>
+	<meta name="description" content="Senior full-stack engineer near New York: TypeScript, React, Node.js and Web3, with a background in design and marketing strategy. Projects, resume and favorite books.">
+	<link rel="canonical" href="https://www.robneal.me/">
 
-	<!-- Twitter Metadata -->
-	<meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Robert Neal - Portfolio Website" />
-    <meta name="twitter:description" content="Portfolio website for Robert Neal a Software Engineer with a love ❤️ for user experience, marketing, education, and entrepreneurship." />
-    <meta name="twitter:image" content="https://www.robneal.me/img/robertneal.png" />
-	<meta name="twitter:site" content="@robneal28"/>
-	<!-- <meta name="twitter:creator" content="@robneal28"/> -->
-    
-    <!-- Favicon -->
-    <link rel="shortcut icon" type="image/png" href="img/favicon.png"/>
-    <link rel="shortcut icon" href="favicon.ico"/>  <!--You kinda don't need this link but i kept it anyway : ) -->
+	<!-- Put the contact address here once. It fills in every email link.
+	     While it is empty, "Write to me" goes to LinkedIn. -->
+	<meta name="contact-address" content="">
 
-    <!-- Styles --> 
-	<link rel="stylesheet" type="text/css" href="css/main.css">
+	<!-- What people see when the link is shared -->
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Robert Neal">
+	<meta property="og:title" content="Robert Neal | Senior full-stack engineer">
+	<meta property="og:description" content="I build products, and I know how to sell them. Projects, resume and favorite books.">
+	<meta property="og:url" content="https://www.robneal.me/">
+	<meta property="og:image" content="https://www.robneal.me/img/share.jpg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Robert Neal sitting on a ledge beside two books, Patterns of Marketing and Parables of the Mind">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:site" content="@robneal28">
+
+	<link rel="icon" href="favicon.ico" sizes="any">
+	<link rel="apple-touch-icon" href="img/favicon-180.png">
+	<meta name="theme-color" content="#FFFFFF">
+
+	<link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="stylesheet" href="css/main.css">
+	<script>
+		// Hide what is about to move in, but only if the script that moves it arrives.
+		document.documentElement.classList.add('will-move');
+		setTimeout(function () { if (!window.siteReady) document.documentElement.classList.remove('will-move'); }, 3000);
+	</script>
+	<script src="js/main.js" defer></script>
+	<script type="application/ld+json">
+	{
+	 "@context": "https://schema.org",
+	 "@type": "ProfilePage",
+	 "mainEntity": {
+	  "@type": "Person",
+	  "name": "Robert Neal",
+	  "url": "https://www.robneal.me/",
+	  "image": "https://www.robneal.me/img/share.jpg",
+	  "jobTitle": "Senior Full-Stack Engineer",
+	  "alumniOf": {
+	   "@type": "CollegeOrUniversity",
+	   "name": "Rutgers University"
+	  },
+	  "knowsAbout": [
+	   "TypeScript",
+	   "React",
+	   "Next.js",
+	   "Node.js",
+	   "GraphQL",
+	   "AWS",
+	   "Kubernetes",
+	   "Solidity",
+	   "Web3",
+	   "UI design",
+	   "Design systems",
+	   "Marketing strategy"
+	  ],
+	  "sameAs": [
+	   "https://www.linkedin.com/in/robertneal3/",
+	   "https://github.com/robneal",
+	   "https://www.patternsofmarketing.com/"
+	  ]
+	 }
+	}
+	</script>
 </head>
 
 <body>
-	<section class="announcement">
-		<div class="wrapper">
-			<p class="announcement__text">Welcome! This site is being redesigned 🛠️and will be updated in the near future 🙂!</p>
-		</div>
-	 </section>
-	<section id="visual-lead" class="visual-lead page-section page-section--brown">
-		<div class="wrapper">
-			
-			<div class="visual-lead__heading-group">
-				<h1 class="visual-lead__title">Robert Neal</h1>
-			
-				<h2 class="visual-lead__subtitle">
-					Curious Software Engineer in love with Marketing, Entrepreneurship, Teaching and Life-long Learning.
-				</h2> 
-				
-				<h3 class="visual-lead__typed-js"> I
-					<span id="no-js-typedJS" class="no-js visual-lead__typed-js__text">Build responsive mobile first websites.</span>
-					<span id="typedJS" class="visual-lead__typed-js__text"></span>
-				</h3>
-				
-				<a href="Robert_Neal_Resume.pdf" target="_blank" class="btn btn--large">View My Resume</a>
-				
-				<div class="social-icons">
-					<a href="https://github.com/robneal" class="social-icons__icon-group" target="_blank">
-						<img class="social-icons__icon" src="img/icons/github-logo--white.svg" alt="GitHub logo"/>
-						<p class="social-icons__text">Code</p>
-					</a>
-					<a href="https://www.linkedin.com/in/robertneal3/" class="social-icons__icon-group" target="_blank">
-						<img class="social-icons__icon" src="img/icons/linkedin-logo--white.png" alt="LinkedIn logo"/>
-						<p class="social-icons__text">LinkedIn</p>
-					</a>
-					<a href="mailto:robneal28@gmail.com" class="social-icons__icon-group">
-						<img class="social-icons__icon" src="img/icons/email-icon--white.png" alt="Email icon"/>
-						<p class="social-icons__text">Email</p>
-					</a>
-					<a href= "https://twitter.com/robneal28/" class="social-icons__icon-group" target="_blank">
-						<img class="social-icons__icon" src="img/icons/twiiter-logo--white.svg" alt="Twitter logo"/>
-						<p class="social-icons__text">Twitter</p>
-					</a>												
+	<a class="skip-link" href="#projects">Skip to projects</a>
+	<div class="page">
+		<header class="hero" id="top">
+			<nav class="site-nav" aria-label="Main">
+				<a class="site-nav__name" href="#top">Robert Neal</a>
+				<div class="site-nav__links"><a href="#projects">Projects</a><a href="#about">About</a><a href="#books">Books</a></div>
+			</nav>
+			<div class="hero__inner">
+				<div class="hero__words">
+					<p class="hero__greeting" data-in="rise">Hi, I’m Robert.</p>
+					<h1 class="hero__title" data-in="rise" data-d="1">I build products, and I know how to sell them.</h1>
+					<p class="hero__intro" data-in="rise" data-d="2">I’m a senior full-stack engineer near New York. Nine-plus years of TypeScript, React and Node.js, at Vanguard, at a Web3 startup backed by a16z, and on an app used by 30,000+ gyms.</p>
+					<div class="hero__actions">
+						<a class="btn" data-in="rise" data-d="3" href="Robert_Neal_Resume.pdf">View my resume</a>
+						<div class="hero__links" data-in="rise" data-d="4">
+							<a href="https://www.linkedin.com/in/robertneal3/"><span class="hero__label">LinkedIn</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"></path></svg><span class="hero__handle">robertneal3</span></a>
+							<a href="https://github.com/robneal"><span class="hero__label">GitHub</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"></path></svg><span class="hero__handle">robneal</span></a>
+							<a href="#contact" data-email hidden><span class="hero__label">Email</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"></path></svg><span class="hero__handle" data-email-text></span></a>
+						</div>
+					</div>
 				</div>
+				<div class="hero__figure" data-in="sit" data-d="2"><img src="img/robert-neal-931.webp" srcset="img/robert-neal-560.webp 560w, img/robert-neal-931.webp 931w" sizes="(max-width: 699px) 112vw, (max-width: 1039px) 38vw, min(31vw, 460px)" width="931" height="1880" alt="Robert Neal, smiling, in a white T-shirt and jeans" fetchpriority="high"></div>
 			</div>
+		</header>
 
-			<a href="#my-projects"  class="change-section change-section__down">
-				<span class="change-section__text change-section__text--big change-section__text--white">projects</span>
-				<span class="change-section__arrow change-section__down__animation change-section__arrow--big change-section__arrow__down--white"></span>
-			</a>
-
-		</div>
-	</section>
-
-	<section id="my-projects" class="my-projects page-section">
-		<div class="wrapper">
-			<h2 class="page-section__title">Projects</h2>
-
-			<hr class="seperator__medium seperator__medium--thin">
-
-			<p class="page-section__description">
-				Below is a catalog of some of my favorite projects. To view more of my work checkout
-				my <a href="https://github.com/robneal" target="_blank">GitHub</a> and feel free to
-				fork or suggest edits to my code. 
-			</p>
-			<div class="project__group">
-				
-				<!-- Mike Luzio -->
-				<div class="project">
-					<h3 class="project__title">Mike Luzio</h3>
-					<img class="project__image" src="img/projects/luzio__screenshot.png" alt="Screenshot of the Mike Luzio website" />
-					<p class="project__description">
-						Website I constructed for self-made entrepreneur and multi-millionaire Mike Luzio
-						to showcase his personal brand Luzio Vs Everybody. 
-					</p>
-					<div class="project__stats-group">
-						<img class="project__stats-group__image" src="img/projects/code-file.svg" alt="Code languages icon" />
-						<div class="project__stats-group__text-group">
-							<h4 class="project__stats-group__text-group__title">Languages</h4>
-							<p class="project__stats-group__text-group__description">HTML, CSS , JavaScript</p>
-						</div>
-					</div>
-					<div class="project__stats-group">
-						<img class="project__stats-group__image" src="img/projects/working-tools.svg" alt="Development tools icon" />
-						<div class="project__stats-group__text-group">
-							<h4 class="project__stats-group__text-group__title">Tools</h4>
-							<p class="project__stats-group__text-group__description">Git, SCSS, jQuery</p>
-						</div>
-					</div>
-					<div class="project__stats-group">
-						<img class="project__stats-group__image" src="img/projects/calander.svg" alt="Calendar icon" />
-						<div class="project__stats-group__text-group">
-							<h4 class="project__stats-group__text-group__title">Development Time frame</h4>
-							<p class="project__stats-group__text-group__description">May 2017 - July 2017 ( 2 Weeks + Updates )</p>
-						</div>
-					</div>
-
-					<div class="project__button-group">
-						<a href="https://github.com/robneal/mikeluzio" target="_blank" class="project__button">
-							<img class="project__button__icon" src="img/icons/github-logo--white.svg" alt="GitHub logo" />
-							<span>View Code</span>
-						</a>
-
-						<a href="http://mikeluzio.com/" target="_blank" class="project__button">
-							<img class="project__button__icon" src="img/projects/laptop--black.svg" alt="Laptop icon" />
-							<span>View Website</span>
-						</a>
-					</div>
+		<section class="projects" id="projects">
+			<div class="projects__top">
+				<div class="projects__words">
+					<h2 class="projects__title" data-in="rise">Three things I’m building now</h2>
+					<p class="projects__intro" data-in="rise" data-d="1">I design, build and market all three.<span class="projects__hint"> Hover to look down each page.</span></p>
 				</div>
-
-				<!-- Travel-site -->
-				<div class="project">
-					<h3 class="project__title">Travel-site</h3>
-					<img class="project__image" src="img/projects/travel-site__screenshot.png" alt="Screenshot of the Travel-site project website" />
-					<p class="project__description">
-						Example travel website to demonstrate modern web development
-						methodologies and tools including modular BEM CSS, modular
-						object-oriented JavaScript, Webpack, gulp and npm. 
-					</p>
-					<div class="project__stats-group">
-						<img class="project__stats-group__image" src="img/projects/code-file.svg" alt="Code languages icon" />
-						<div class="project__stats-group__text-group">
-							<h4 class="project__stats-group__text-group__title">Languages</h4>
-							<p class="project__stats-group__text-group__description">HTML, CSS , JavaScript (ES6)</p>
-						</div>
-					</div>
-					<div class="project__stats-group">
-						<img class="project__stats-group__image" src="img/projects/working-tools.svg" alt="Development tools icon" />
-						<div class="project__stats-group__text-group">
-							<h4 class="project__stats-group__text-group__title">Tools</h4>
-							<p class="project__stats-group__text-group__description">Git, Gulp , NPM, Webpack, Babel, PostCss</p>
-						</div>
-					</div>
-					<div class="project__stats-group">
-						<img class="project__stats-group__image" src="img/projects/calander.svg" alt="Calendar icon" />
-						<div class="project__stats-group__text-group">
-							<h4 class="project__stats-group__text-group__title">Development Time frame</h4>
-							<p class="project__stats-group__text-group__description">May 2017 - May 2017 ( 2 Weeks )</p>
-						</div>
-					</div>
-
-					<div class="project__button-group">
-						<a href="https://github.com/robneal/travel-site" target="_blank" class="project__button">
-							<img class="project__button__icon" src="img/icons/github-logo--white.svg" alt="GitHub logo" />
-							<span>View Code</span>
-						</a>
-
-						<a href="http://robneal.github.io/travel-site" target="_blank" class="project__button">
-							<img class="project__button__icon" src="img/projects/laptop--black.svg" alt="Laptop icon" />
-							<span>View Website</span>
-						</a>
-					</div>
-				</div>
-
-				<!-- Dumont OCD -->
-				<div class="project">
-					<h3 class="project__title">Dumont OCD Help</h3>
-					<img class="project__image" src="img/projects/dumont__screenshot.png" alt="Screenshot of the Dumont OCD Help website" />
-					<p class="project__description">
-						Website I designed and built for Dumont OCD Help in Boston. The website
-						was eventually converted into a Wordpress theme as the clients needs evolved. 
-					</p>
-					<div class="project__stats-group">
-						<img class="project__stats-group__image" src="img/projects/code-file.svg" alt="Code languages icon" />
-						<div class="project__stats-group__text-group">
-							<h4 class="project__stats-group__text-group__title">Languages</h4>
-							<p class="project__stats-group__text-group__description">HTML, CSS , JavaScript, PHP</p>
-						</div>
-					</div>
-					<div class="project__stats-group">
-						<img class="project__stats-group__image" src="img/projects/working-tools.svg" alt="Development tools icon" />
-						<div class="project__stats-group__text-group">
-							<h4 class="project__stats-group__text-group__title">Tools</h4>
-							<p class="project__stats-group__text-group__description">Git, SCSS, jQuery, Wordpress</p>
-						</div>
-					</div>
-					<div class="project__stats-group">
-						<img class="project__stats-group__image" src="img/projects/calander.svg" alt="Calendar icon" />
-						<div class="project__stats-group__text-group">
-							<h4 class="project__stats-group__text-group__title">Development Time frame</h4>
-							<p class="project__stats-group__text-group__description">Feb 2017 - May 2017 ( 2.2 Months )</p>
-						</div>
-					</div>
-
-					<div class="project__button-group">
-						<a href="https://github.com/robneal/yourbrainwillsucceed" target="_blank" class="project__button">
-							<img class="project__button__icon" src="img/icons/github-logo--white.svg" alt="GitHub logo" />
-							<span>View Code</span>
-						</a>
-
-						<a href="http://robneal.github.io/yourbrainwillsucceed" target="_blank" class="project__button">
-							<img class="project__button__icon" src="img/projects/laptop--black.svg" alt="Laptop icon" />
-							<span>View Website</span>
-						</a>
-					</div>
-				</div>
-
-				<!-- Rise Weekend -->
-				<div class="project">
-					<h3 class="project__title">Rise Weekend'16</h3>
-					<img class="project__image" src="img/projects/rise-weekend__screenshot.png" alt="Screenshot of the Rise Weekend 2016 website" />
-					<p class="project__description">
-						Website I redesigned and developed for RISE Weekend a 36 hour bi-annual
-						startup competition I helped organize and run while at Rutgers University.
-					</p>
-					<div class="project__stats-group">
-						<img class="project__stats-group__image" src="img/projects/code-file.svg" alt="Code languages icon" />
-						<div class="project__stats-group__text-group">
-							<h4 class="project__stats-group__text-group__title">Languages</h4>
-							<p class="project__stats-group__text-group__description">HTML, CSS , JavaScript</p>
-						</div>
-					</div>
-					<div class="project__stats-group">
-						<img class="project__stats-group__image" src="img/projects/working-tools.svg" alt="Development tools icon" />
-						<div class="project__stats-group__text-group">
-							<h4 class="project__stats-group__text-group__title">Tools</h4>
-							<p class="project__stats-group__text-group__description">Bootstrap, jQuery, Scss</p>
-						</div>
-					</div>
-					<div class="project__stats-group">
-						<img class="project__stats-group__image" src="img/projects/calander.svg" alt="Calendar icon" />
-						<div class="project__stats-group__text-group">
-							<h4 class="project__stats-group__text-group__title">Development Time frame</h4>
-							<p class="project__stats-group__text-group__description">Sept 2016 - Nov 2016 ( 2 Months ) </p>
-						</div>
-					</div>
-
-					<div class="project__button-group">
-						<a href="https://github.com/robneal/riseweekendf16" target="_blank" class="project__button">
-							<img class="project__button__icon" src="img/icons/github-logo--white.svg" alt="GitHub logo" />
-							<span>View Code</span>
-						</a>
-
-						<a href="http://robneal.github.io/riseweekendf16" target="_blank" class="project__button">
-							<img class="project__button__icon" src="img/projects/laptop--black.svg" alt="Laptop icon" />
-							<span>View Website</span>
-						</a>
-					</div>
-				</div>
-
-
+				<div class="projects__legs" aria-hidden="true"></div>
 			</div>
-
-			<a href="#visual-lead" class="change-section change-section__up change-section__up--lowered">
-				<span class="change-section__arrow change-section__arrow--small change-section__arrow__up--blue"></span>
-				<span class="change-section__text change-section__text--small change-section__text--blue">Back To Top</span>
-				<hr class=" seperator__short seperator__short--thin seperator__small-margin seperator__short--gray"/>
-			</a>
-
-
-			<a href="#my-booklist"  class=" change-section change-section__down">
-				<span class="change-section__text change-section__text--big change-section__text--brown">book list</span>
-				<span class="change-section__arrow change-section__down__animation change-section__arrow--big change-section__arrow__down--black"></span>
-			</a>
-
-		</div>	
-	</section>	
-
-
-	<section id="my-booklist" class=" my-booklist page-section page-section--brown">
-		<div class="wrapper">
-			<h2 class="page-section__title">Recommended Books (In Order)</h2>
-
-			<hr class="seperator__short seperator__short--thin seperator__short--white">
-
-			<p class="page-section__description">
-				I live to learn and I devour knowledge. Below are some of the books I would recommend that everyone reads. 
-				<!-- (PS I've added an amazon affiliate link to each book so if you're purchasing I'd appreciate you using my link.)  -->
-			</p>
-
-			<div class="my-booklist__group">
-				
-				<div class="my-booklist__book-item">
-					<div class="my-booklist__book-item__group1">
-						<img src="img/booklist/switch.jpg" class="my-booklist__book-item__image" alt="Cover of Switch: How To Change Things When Change Is Hard by Chip and Dan Heath"/>
-						<p class="my-booklist__book-item__title">
-							#1: Switch: How To Change Things When Change Is Hard by Chip & Dan Heath
-						</p>
+			<div class="projects__list">
+				<a class="project" data-in="rise" data-d="0" href="https://www.patternsofmarketing.com">
+					<div class="project__window">
+						<div class="project__bar">
+							<span class="project__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+							<span class="project__address">patternsofmarketing.com</span>
+							<span class="project__out"><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"></path></svg></span>
+						</div>
+						<div class="project__view"><img src="img/projects/patterns-of-marketing.webp" width="980" height="1430" alt="The Patterns of Marketing landing page" loading="lazy" style="--look: 3.2s"></div>
 					</div>
-					<a target="_blank" href="https://amzn.to/2BETtrw" class="btn btn-large btn--brown-text">Buy On Amazon</a>
-				</div>
-
-				<div class="my-booklist__book-item">
-					<div class="my-booklist__book-item__group1">
-						<img src="img/booklist/the-one-thing.png" class="my-booklist__book-item__image" alt="Cover of The One Thing by Gary Keller"/>
-						<p class="my-booklist__book-item__title">#2: The One Thing by Gary Keller</p>
+					<div>
+						<h3 class="project__name">Patterns of Marketing <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"></path></svg></h3>
+						<p class="project__about">My consulting practice. Eight patterns that help founders find where their marketing is stuck.</p>
 					</div>
-					<a target="_blank" href="https://amzn.to/2CUUrAj" class="btn btn-large btn--brown-text">Buy On Amazon</a>
-				</div>
-
-				<div class="my-booklist__book-item">
-					<div class="my-booklist__book-item__group1">
-						<img src="img/booklist/happiness-hypothesis.jpg" class="my-booklist__book-item__image" alt="Cover of The Happiness Hypothesis by Jonathan Haidt"/>
-						<p class="my-booklist__book-item__title"> #3: The Happiness Hypothesis by Jonathan Haidt</p>
-					</div>
-					<a target="_blank" href="https://amzn.to/2DfjGgE" class="btn btn-large btn--brown-text">Buy On Amazon</a>
-				</div>
-
-				<div class="my-booklist__book-item">
-					<div class="my-booklist__book-item__group1">
-						<img src="img/booklist/on-the-shortness.jpeg" class="my-booklist__book-item__image" alt="Cover of On the Shortness Of Life by Seneca"/>
-						<p class="my-booklist__book-item__title">#4: On the Shortness Of Life by Seneca</p>
-					</div>
-					<a target="_blank" href="https://amzn.to/3f5uDPa" class="btn btn-large btn--brown-text">Buy On Amazon</a>
-				</div>
-
-				<div class="my-booklist__book-item">
-					<div class="my-booklist__book-item__group1">
-						<img src="img/booklist/no-one-understands.jpg" class="my-booklist__book-item__image" alt="Cover of No One Understands You and What to Do About It by Heidi Grant Halvorson"/>
-						<p class="my-booklist__book-item__title"> #5: No One Understands You and What to Do About It by Heidi Grant Halvorson</p>
-					</div>
-					<a target="_blank" href="https://amzn.to/2EnVxVF" class="btn btn-large btn--brown-text">Buy On Amazon</a>
-				</div>
-
-				<div class="my-booklist__book-item">
-					<div class="my-booklist__book-item__group1">
-						<img src="img/booklist/story-of-human-body.jpg" class="my-booklist__book-item__image" alt="Cover of The Story Of The Human Body by Daniel Lieberman"/>
-						<p class="my-booklist__book-item__title"> #6: The Story Of The Human Body by Daniel Lieberman</p>
-					</div>
-					<a target="_blank" href="https://amzn.to/3f8HlfX" class="btn btn-large btn--brown-text">Buy On Amazon</a>
-				</div>
-
-				<div class="my-booklist__book-item">
-					<div class="my-booklist__book-item__group1">
-						<img src="img/booklist/evolution-of-desire.jpg" class="my-booklist__book-item__image" alt="Cover of The Evolution Of Desire by David M. Buss"/>
-						<p class="my-booklist__book-item__title"> #7: The Evolution Of Desire: Strategies Of Human Mating by David M. Buss</p>
-					</div>
-					<a target="_blank" href="https://amzn.to/3fb5qCQ" class="btn btn-large btn--brown-text">Buy On Amazon</a>
-				</div>
-
-				<div class="my-booklist__book-item">
-					<div class="my-booklist__book-item__group1">
-						<img src="img/booklist/riveted.jpg" class="my-booklist__book-item__image" alt="Cover of Riveted by Jim Davies"/>
-						<p class="my-booklist__book-item__title">  #8: Riveted by Jim Davies</p>
-					</div>
-					<a target="_blank" href="https://www.amazon.com/gp/product/113727901X/ref=as_li_qf_sp_asin_il_tl?ie=UTF8&camp=1789&creative=9325&creativeASIN=113727901X&linkCode=as2&tag=tailopez-20&linkId=MP4TVU2XE4QFQ3XQ" class="btn btn-large btn--brown-text">Buy On Amazon</a>
-				</div>
-
-				<div class="my-booklist__book-item">
-					<div class="my-booklist__book-item__group1">
-						<img src="img/booklist/compelling-people.jpg" class="my-booklist__book-item__image" alt="Cover of Compelling People by John Neffinger and Matthew Kohut"/>
-						<p class="my-booklist__book-item__title"> #9: Compelling People: The Hidden Qualities That Make Us Influential by John Neffinger & Matthew Kohut</p>
-					</div>
-					<a target="_blank" href="https://www.amazon.com/gp/product/0142181021/ref=as_li_qf_sp_asin_il_tl?ie=UTF8&camp=1789&creative=9325&creativeASIN=0142181021&linkCode=as2&tag=tailopez-20&linkId=IBU2XCEYJ2MSVUR5" class="btn btn-large btn--brown-text">Buy On Amazon</a>
-				</div>
-
-				<div class="my-booklist__book-item">
-					<div class="my-booklist__book-item__group1">
-						<img src="img/booklist/seven-habits.jpg" class="my-booklist__book-item__image" alt="Cover of The Seven Habits Of Highly Effective People by Stephen R. Covey"/>
-						<p class="my-booklist__book-item__title"> #10: The Seven Habits Of Highly Effective People by Stephen R. Covey</p>
-					</div>
-					<a target="_blank" href="https://www.amazon.com/Habits-Highly-Effective-People-Powerful/dp/1451639619/ref=sr_1_1?s=books&ie=UTF8&qid=1497313598&sr=1-1&keywords=the+7+habits+of+highly+effective+people" class="btn btn-large btn--brown-text">Buy On Amazon</a>
-				</div>
-
-				<div class="my-booklist__book-item">
-					<div class="my-booklist__book-item__group1">
-						<img src="img/booklist/selfmade-effect.jpg" class="my-booklist__book-item__image" alt="Cover of The Self-Made Billionaire Effect by John Sviokla and Mitch Cohen"/>
-						<p class="my-booklist__book-item__title"> #11: The Self-Made Billionaire Effect: How Extreme Producers Create Massive Value by John Sviokla & Mitch Cohen</p>
-					</div>
-					<a target="_blank" class="btn btn-large btn--brown-text" href="https://www.amazon.com/gp/product/159184763X/ref=as_li_qf_sp_asin_il_tl?ie=UTF8&camp=1789&creative=9325&creativeASIN=159184763X&linkCode=as2&tag=tailopez-20&linkId=6MSDKVXGZSBMGNWF">Buy On Amazon</a>
-				</div>
-
-				<div class="my-booklist__book-item">
-					<div class="my-booklist__book-item__group1">
-						<img src="img/booklist/attached.jpg" class="my-booklist__book-item__image" alt="Cover of Attached by Amir Levine and Rachel Heller"/>
-						<p class="my-booklist__book-item__title"> #12: Attached: The New Science of Adult Attachment and How It Can Help You Find - and Keep - Love by Amir Levine and Rachel Heller</p>
-					</div>
-					<a class="btn btn-large btn--brown-text" target="_blank" href="https://www.amazon.com/gp/product/1585429139/ref=as_li_qf_sp_asin_il_tl?ie=UTF8&camp=1789&creative=9325&creativeASIN=1585429139&linkCode=as2&tag=tailopez-20&linkId=LK5TFYI6RX2EZGTS">Buy On Amazon</a>
-				</div>
-			</div>			
-
-			<a href="#visual-lead" class="change-section change-section__up">
-				<span class="change-section__arrow change-section__arrow--small change-section__arrow__up--white"></span>
-				<span class="change-section__text change-section__text--small change-section__text--white">Back To Top</span>
-			</a>
-		
-		</div>
-	</section>	
-
-	<footer class="hide-me page-section page-section--brown">
-		<div class="wrapper">
-			<p class="site-footer__text"> Robert Neal &copy; 202 | 
-				<a class="site-footer__github-logo"  href="https://github.com/robneal/">
-					<!-- <img class="site-footer__github-logo" src="img/icons/github-logo--white.png" /> -->
 				</a>
-			</p>
-		</div>
-	</footer>
-	
+				<a class="project" data-in="rise" data-d="1" href="https://www.frogbudget.com">
+					<div class="project__window">
+						<div class="project__bar">
+							<span class="project__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+							<span class="project__address">frogbudget.com</span>
+							<span class="project__out"><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"></path></svg></span>
+						</div>
+						<div class="project__view"><img src="img/projects/frog-budget.webp" width="980" height="2010" alt="The Frog Budget landing page" loading="lazy" style="--look: 4.6s"></div>
+					</div>
+					<div>
+						<h3 class="project__name">Frog Budget <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"></path></svg></h3>
+						<p class="project__about">A budgeting app that plans your paycheck before you spend it. Free to start.</p>
+					</div>
+				</a>
+				<a class="project" data-in="rise" data-d="2" href="https://www.parablesofthemind.com">
+					<div class="project__window">
+						<div class="project__bar">
+							<span class="project__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+							<span class="project__address">parablesofthemind.com</span>
+							<span class="project__out"><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"></path></svg></span>
+						</div>
+						<div class="project__view"><img src="img/projects/parables-of-the-mind.webp" width="980" height="1260" alt="The Parables of the Mind landing page" loading="lazy" style="--look: 2.8s"></div>
+					</div>
+					<div>
+						<h3 class="project__name">Parables of the Mind <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"></path></svg></h3>
+						<p class="project__about">Short illustrated stories about how we think, feel and relate, to read or listen to.</p>
+					</div>
+				</a>
+			</div>
+		</section>
 
-	
-	<!-- jQuery Google CDN   -->
-	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
- 	<!-- Vendor Javascript -->
-	<script type="text/javascript" src="js/typed.js"></script>
-	 <!-- My Javascript -->
-	<script type="text/javascript" src="js/main.js"></script>
+		<section class="skills" id="skills">
+			<h2 class="skills__title" data-in="rise">What I do</h2>
+			<div class="skills__grid">
+				<div class="skill skill--engineering" data-in="wipe">
+					<h3 class="skill__name">Full-stack engineering</h3>
+					<p class="skill__about">I’ve led a product’s web app and backend, built the tool 15+ teams used to deploy to AWS, and helped write smart contracts on Polygon.</p>
+					<dl class="skill__stack">
+						<dt>Front end</dt><dd>React, Next.js, Angular, RxJS, Tailwind, Sass</dd>
+						<dt>Back end</dt><dd>Node.js, Express, GraphQL, REST, PostgreSQL, MongoDB</dd>
+						<dt>Cloud</dt><dd>AWS, GCP, Docker, Kubernetes, CI/CD, Vercel</dd>
+						<dt>Web3</dt><dd>Solidity, Hardhat, OpenZeppelin, Ethers.js, Polygon</dd>
+						<dt>Testing</dt><dd>Playwright, Cypress, Vitest, Jest</dd>
+						<dt>AI tools</dt><dd>Claude Code, Cursor</dd>
+					</dl>
+				</div>
+				<div class="skill skill--design" data-in="wipe" data-d="1">
+					<h3 class="skill__name">Design</h3>
+					<p class="skill__about">I’ve worked in UI design, so I can take a feature from Figma to production myself.</p>
+					<p class="skill__tools">Figma, UI and UX, design systems, WCAG accessibility, A/B testing</p>
+				</div>
+				<div class="skill skill--marketing" data-in="wipe" data-d="2">
+					<h3 class="skill__name">Marketing strategy</h3>
+					<p class="skill__about">I help founders work out who their customers are, what to offer them and what to charge.</p>
+					<p class="skill__tools">Customer research, positioning, offers, pricing, copywriting</p>
+				</div>
+			</div>
+		</section>
+
+		<section class="about" id="about">
+			<div class="about__words" data-in="rise">
+				<h2 class="about__title">About me</h2>
+				<p class="about__lead">I studied information technology at Rutgers, with a minor in entrepreneurship. I also helped run RISE Weekend there, a 36-hour startup competition.</p>
+				<p>Since then I’ve been an engineer at a medical publisher, a big investment company, a crypto startup and a fitness platform. I run my own marketing practice too, because I like knowing why people buy things.</p>
+				<p>Away from work it’s salsa dancing, figure drawing, psychology, teaching and comedy.</p>
+			</div>
+			<ul class="about__jobs" data-in="rise" data-d="1">
+				<li class="job">
+					<h3 class="job__title">Daxko, tech lead for SugarWOD <span class="job__dates">2022 to 2026</span></h3>
+					<p class="job__about">Led the web app and Node.js backend for a platform with 1.2M+ registered athletes and 30,000+ gyms. Worked with DevOps to move it from Heroku to Kubernetes. Mentored two developers, and one is now a senior engineer.</p>
+				</li>
+				<li class="job">
+					<h3 class="job__title">Mem Protocol <span class="job__dates">2021 to 2022</span></h3>
+					<p class="job__about">Owned the Next.js and GraphQL front end of a Web3 Q&amp;A app and decentralized identity platform, and worked on its Solidity contracts on Polygon. The demos I built helped secure a $3.1M seed round led by a16z.</p>
+				</li>
+				<li class="job">
+					<h3 class="job__title">Vanguard <span class="job__dates">2019 to 2021</span></h3>
+					<p class="job__about">Built the UI and APIs that teams across the company used to launch A/B tests. Created Dexter, a command-line tool that handled compliant CI/CD and AWS deployments for 15+ teams. Shipped design system components, and UI on Vanguard’s highest-traffic pages.</p>
+				</li>
+				<li class="job">
+					<h3 class="job__title">Wolters Kluwer <span class="job__dates">2017 to 2019</span></h3>
+					<p class="job__about">Moved NursingCenter.com to a component library with its own style guide, and rewrote the CSS. Designed and built the UI components with UX designers, .NET developers and product managers.</p>
+				</li>
+			</ul>
+		</section>
+
+		<section class="books" id="books">
+			<div class="books__top">
+				<div data-in="rise">
+					<h2 class="books__title">My favorite books</h2>
+					<p class="books__intro">I live to learn and I devour knowledge. These are the twelve I’d recommend to anybody, in order.</p>
+					<a class="books__invite" href="https://www.patternsofmarketing.com/books"><span>Interested in marketing?</span><b>Explore my recommended marketing books</b><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"></path></svg></a>
+					<a class="books__invite" href="https://www.parablesofthemind.com"><span>Trying to understand your own mind?</span><b>Read Parables of the Mind</b><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"></path></svg></a>
+				</div>
+				<div class="open-book" data-in="rise" data-d="1">
+					<div class="open-book__stage">
+						<div class="open-book__object">
+							<div class="open-book__spine" aria-hidden="true"><span>Switch</span></div>
+							<img class="open-book__cover" src="img/booklist/switch.webp" width="333" height="500" alt="Cover of Switch" loading="lazy">
+						</div>
+					</div>
+					<div aria-live="polite">
+						<p class="open-book__number">1</p>
+						<h3 class="open-book__title">Switch</h3>
+						<p class="open-book__author">Chip Heath and Dan Heath</p>
+						<p class="open-book__about">Why change is hard, and how to make it easier for yourself and for other people.</p>
+						<a class="open-book__link" href="https://amzn.to/2BETtrw"><span>Get the book</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"></path></svg></a>
+					</div>
+				</div>
+			</div>
+			<ol class="books__shelf" data-in-group aria-label="My favorite books, in order">
+				<li class="spine-slot">
+					<a class="spine" data-in="shelf" data-d="0" style="--w: 84; --h: 316; --f: 40" href="https://amzn.to/2BETtrw" data-author="Chip Heath and Dan Heath" data-about="Why change is hard, and how to make it easier for yourself and for other people." data-cover="img/booklist/switch.webp">
+						<span class="spine__title">Switch</span>
+						<span class="spine__number">1</span>
+					</a>
+				</li>
+				<li class="spine-slot">
+					<a class="spine spine--light" data-in="shelf" data-d="1" style="--w: 72; --h: 286; --f: 30" href="https://amzn.to/2CUUrAj" data-author="Gary Keller" data-about="Find the one thing that makes everything else easier, then protect the time for it." data-cover="img/booklist/the-one-thing.webp">
+						<span class="spine__title">The One Thing</span>
+						<span class="spine__number">2</span>
+					</a>
+				</li>
+				<li class="spine-slot">
+					<a class="spine spine--deep" data-in="shelf" data-d="2" style="--w: 78; --h: 332; --f: 20.5" href="https://amzn.to/2DfjGgE" data-author="Jonathan Haidt" data-about="Ten old ideas about happiness, checked against modern psychology." data-cover="img/booklist/happiness-hypothesis.webp">
+						<span class="spine__title">The Happiness Hypothesis</span>
+						<span class="spine__number">3</span>
+					</a>
+				</li>
+				<li class="spine-slot">
+					<a class="spine spine--mist" data-in="shelf" data-d="3" style="--w: 52; --h: 252; --f: 15.5" href="https://amzn.to/3f5uDPa" data-author="Seneca" data-about="A 2,000-year-old essay about wasting time. You can finish it in an afternoon." data-cover="img/booklist/on-the-shortness.webp">
+						<span class="spine__title">On the Shortness of Life</span>
+						<span class="spine__number">4</span>
+					</a>
+				</li>
+				<li class="spine-slot">
+					<a class="spine" data-in="shelf" data-d="4" style="--w: 72; --h: 304; --f: 20" href="https://amzn.to/2EnVxVF" data-author="Heidi Grant Halvorson" data-about="Why people misread you, and how to come across the way you mean to." data-cover="img/booklist/no-one-understands.webp">
+						<span class="spine__title">No One Understands You</span>
+						<span class="spine__number">5</span>
+					</a>
+				</li>
+				<li class="spine-slot">
+					<a class="spine spine--light" data-in="shelf" data-d="5" style="--w: 88; --h: 340; --f: 20" href="https://amzn.to/3f8HlfX" data-author="Daniel Lieberman" data-about="How our bodies evolved, and why modern life keeps making them sick." data-cover="img/booklist/story-of-human-body.webp">
+						<span class="spine__title">The Story of the Human Body</span>
+						<span class="spine__number">6</span>
+					</a>
+				</li>
+				<li class="spine-slot">
+					<a class="spine spine--deep" data-in="shelf" data-d="6" style="--w: 74; --h: 310; --f: 21" href="https://amzn.to/3fb5qCQ" data-author="David M. Buss" data-about="What people look for in a partner, and why, based on research in 37 cultures." data-cover="img/booklist/evolution-of-desire.webp">
+						<span class="spine__title">The Evolution of Desire</span>
+						<span class="spine__number">7</span>
+					</a>
+				</li>
+				<li class="spine-slot">
+					<a class="spine spine--mist" data-in="shelf" data-d="7" style="--w: 64; --h: 274; --f: 34" href="https://www.amazon.com/gp/product/113727901X" data-author="Jim Davies" data-about="Why jokes, stories, art and religion hold on to our attention." data-cover="img/booklist/riveted.webp">
+						<span class="spine__title">Riveted</span>
+						<span class="spine__number">8</span>
+					</a>
+				</li>
+				<li class="spine-slot">
+					<a class="spine" data-in="shelf" data-d="8" style="--w: 76; --h: 322; --f: 28" href="https://www.amazon.com/gp/product/0142181021" data-author="John Neffinger and Matthew Kohut" data-about="How people size you up on strength and warmth, and what to do about it." data-cover="img/booklist/compelling-people.webp">
+						<span class="spine__title">Compelling People</span>
+						<span class="spine__number">9</span>
+					</a>
+				</li>
+				<li class="spine-slot">
+					<a class="spine spine--light" data-in="shelf" data-d="9" style="--w: 84; --h: 348; --f: 14.5" href="https://www.amazon.com/dp/1451639619" data-author="Stephen R. Covey" data-about="The classic on running your own life before you try to lead anybody else." data-cover="img/booklist/seven-habits.webp">
+						<span class="spine__title">The 7 Habits of Highly Effective People</span>
+						<span class="spine__number">10</span>
+					</a>
+				</li>
+				<li class="spine-slot">
+					<a class="spine spine--deep" data-in="shelf" data-d="10" style="--w: 78; --h: 326; --f: 17" href="https://www.amazon.com/gp/product/159184763X" data-author="John Sviokla and Mitch Cohen" data-about="What separates people who create something new from people who run it well." data-cover="img/booklist/selfmade-effect.webp">
+						<span class="spine__title">The Self-Made Billionaire Effect</span>
+						<span class="spine__number">11</span>
+					</a>
+				</li>
+				<li class="spine-slot">
+					<a class="spine spine--mist" data-in="shelf" data-d="11" style="--w: 72; --h: 290; --f: 34" href="https://www.amazon.com/gp/product/1585429139" data-author="Amir Levine and Rachel Heller" data-about="Attachment styles: which one you have, and what it does to your relationships." data-cover="img/booklist/attached.webp">
+						<span class="spine__title">Attached</span>
+						<span class="spine__number">12</span>
+					</a>
+				</li>
+			</ol>
+		</section>
+
+		<footer class="site-footer" id="contact">
+			<p class="site-footer__ask" data-in="rise">If you’re hiring, or there’s something you want built, I’d like to hear about it.</p>
+			<div class="site-footer__actions" data-in="rise" data-d="1"><a class="btn btn--teal" href="Robert_Neal_Resume.pdf">View my resume</a><a class="quiet-link" href="https://www.linkedin.com/in/robertneal3/" data-email>Write to me</a></div>
+			<p class="site-footer__signature" data-in="sign" data-d="2">Robert Neal</p>
+		</footer>
+	</div>
 </body>
 </html>

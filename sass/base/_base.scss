@@ -1,30 +1,47 @@
-// _base.scss
-// ---------------------------------------------------------------------------//
+@use 'variables' as *;
 
-//Core Base Partials
-@import "_normalize";
-@import "_tagPreset";
-@import "_variables";
-@import "_mixins";
-
-body {
- 	background-color:white;
-  	font-family: $main-font;
-  	font-size: $base-font-size;
-  	line-height:$base-line-height;
-	color: $base-text-color;
-	overflow-x: hidden;
+.page {
+	overflow-x: clip;
+	background: $white;
+	color: $ink;
+	font-family: $sans;
+	font-size: 18px;
+	line-height: 1.55;
 	-webkit-font-smoothing: antialiased;
-	text-rendering: optimizeLegibility;
+
+	*, *::before, *::after { box-sizing: border-box; }
+	a:focus-visible, button:focus-visible { outline: 3px solid $teal; outline-offset: 3px; }
+	[hidden] { display: none; }
 }
 
-a{
-	color:$base-link-color;
-	text-decoration: none;
-	cursor: pointer;
-   	touch-action: manipulation;
-   	-ms-touch-action: manipulation;
-	&:hover{
-		color:$base-hover-color;  
-	}
+// :where() keeps these weak, so any class can override them.
+:where(.page) {
+	:where(a) { color: inherit; }
+	:where(p, ol, ul, dl, dd) { margin: 0; padding: 0; }
+	:where(ol, ul) { list-style: none; }
+	:where(img) { display: block; max-width: none; }
+}
+
+// Arrows point the way you are going: up and out means another site.
+.arrow {
+	flex: none;
+	width: 15px;
+	height: 15px;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2.6;
+	transition: transform .2s $glide;
+}
+
+a:hover > .arrow, a:hover .arrow--follow, a:focus-visible > .arrow { transform: translate(3px, -3px); }
+
+.skip-link {
+	position: absolute;
+	left: 16px;
+	top: -80px;
+	z-index: 10;
+	padding: 12px 18px;
+	background: $ink;
+	color: $white;
+	&:focus { top: 16px; }
 }

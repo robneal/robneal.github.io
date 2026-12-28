@@ -1,36 +1,31 @@
-// _variables.scss
+// Colors ------------------------------------------------------------------- /
+// Teal on white is only 2.4:1, so teal is never text on a light background.
+// That is what $deep-teal is for.
+$ink        : #312D32;
+$ink-light  : #4A454B;
+$white      : #FFFFFF;
+$gray       : #EFEFEF;
+$light      : #E2E2E2;
+$teal       : #7EB0AF;
+$teal-light : #A3C8C7;
+$mist       : #C4DAD9;
+$deep-teal  : #3B6E6D;
 
-// ---------------------------------------------------------------------------//
+$muted        : #5F5B60; // quiet text on white
+$muted-on-ink : #C9C6CA; // quiet text on ink
+$rule         : #C9C6CA;
+$rule-on-ink  : #5C575E;
 
-@import "https://fonts.googleapis.com/css?family=Roboto:100,300i,400,400i,700";
+// Type --------------------------------------------------------------------- /
+$sans  : 'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif; // the work
+$serif : 'Source Serif 4', Georgia, serif;                         // Robert talking
 
-// Main Colors ---------------- / 
-$portfolio-brown	: #312D32;
-$portfolio-blue		: #7EB0AF;
+// Motion ------------------------------------------------------------------- /
+$glide : cubic-bezier(.2, .8, .2, 1);    // fast start, slow finish
+$land  : cubic-bezier(.3, 1.35, .5, 1);  // a touch past, then settles
 
-$levelup-blue  		: #579BCE;
-$levelup-brown		: #3D3B3B;
-$levelup-gray		: #E2E2E2;
-
-// Secondary Colors ---------- / 
-$light-gray        	: #EFEFEF;
-$warning-red		: #790000; 
-$ltBlack			: #3a3a3a;
-$warning-yellow		: #fff554;
-
-
-// Base Styles
-$main-font : 'Roboto', sans-serif;
-$base-font-size 	: 16px; 
-$base-line-height	: 1.6; 
-$base-text-color	: black;
-$base-link-color	: $portfolio-blue; 
-$base-hover-color	: black;
-
-
-// Breakpoints --------------- / 
-$xsm-breakpoint   			: 320px;
-$sm-breakpoint				: 480px; 
-$md-breakpoint				: 760px; 
-$lg-breakpoint				: 960px; 
-$sm-laptop-breakpoint		: 1024px; 
+// Layout ------------------------------------------------------------------- /
+$tablet : 1039px;
+$phone  : 699px;
+$gutter : max(clamp(20px, 5.6vw, 80px), calc((100vw - 1280px) / 2));
+$space  : clamp(72px, 7.2vw, 104px);

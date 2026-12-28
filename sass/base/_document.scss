@@ -1,0 +1,14 @@
+@use 'variables' as *;
+
+// The only rules that touch the document itself.
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: $ink; }
+
+// Hide things that are about to move in. The class is only there when scripts run.
+@media (prefers-reduced-motion: no-preference) {
+	.will-move [data-in] { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html { scroll-behavior: auto; }
+}

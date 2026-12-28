@@ -1,0 +1,20 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+.site-nav {
+	display: flex;
+	justify-content: space-between;
+	gap: 24px;
+	padding: 24px $gutter 0;
+	font-weight: 600;
+
+	a {
+		line-height: 44px;
+		text-decoration: none;
+		white-space: nowrap;
+		&:hover { @include underline; }
+	}
+
+	&__name { font-size: 20px; font-weight: 800; @include phone { display: none; } }
+	&__links { display: flex; gap: 28px; }
+}
