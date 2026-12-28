@@ -37,12 +37,11 @@ STEP = .08    # seconds between loudness readings
 
 # The page is written to be scanned. This is the same thing the way you'd say it,
 # keyed by how each sentence on the page starts. No match, and it's read as is.
-# Some names are spelled the way they sound.
 SAY = [
 	('I studied information technology at Rutgers, with a minor in entrepreneurship.',
 		'I studied information technology at Rutgers, with a minor in entrepreneurship.'),
 	('I also helped run RISE',
-		'I also helped run Rise Weekend there, which was a thirty-six hour startup competition.'),
+		'I also helped run RISE Weekend there, which was a thirty-six hour startup competition.'),
 	('Since then',
 		'Since then, I’ve been an engineer at a medical publisher, a big investment company, a crypto startup, and a fitness platform.'),
 	('I run my own marketing',
@@ -50,7 +49,7 @@ SAY = [
 	('Away from work',
 		'Away from work, it’s salsa dancing, figure drawing, psychology, teaching, and comedy.'),
 	('Daxko',
-		'Most recently, I was the tech lead for Sugar Wahd, at Dax co, from twenty twenty-two to twenty twenty-six.'),
+		'Most recently, I was the tech lead for SugarWOD, at Daxko, from twenty twenty-two to twenty twenty-six.'),
 	('Led the web app',
 		'I led the web app and the Node backend, for a platform with over one point two million athletes, and more than thirty thousand gyms.'),
 	('Worked with DevOps',
@@ -60,23 +59,37 @@ SAY = [
 	('Mem Protocol',
 		'Before that, I was at Mem Protocol, from twenty twenty-one to twenty twenty-two.'),
 	('Owned the Next.js',
-		'I owned the Next Jay Ess and GraphQL front end of a Web Three question and answer app, and decentralized identity platform. I also worked on its Solidity contracts, on Polygon.'),
+		'I owned the Next.js and GraphQL front end of a Web3 question and answer app, and decentralized identity platform. I also worked on its Solidity contracts, on Polygon.'),
 	('The demos',
-		'The demos I built helped secure a three point one million dollar seed round, led by A sixteen Z.'),
+		'The demos I built helped secure a three point one million dollar seed round, led by a16z.'),
 	('Vanguard',
 		'From twenty nineteen to twenty twenty-one, I was at Vanguard.'),
 	('Built the UI',
-		'I built the interface and the APIs that teams across the company used to launch A-B tests.'),
+		'I built the interface and the APIs that teams across the company used to launch A/B tests.'),
 	('Created Dexter',
 		'I created Dexter, a command line tool that handled compliant deployments to AWS, for more than fifteen teams.'),
 	('Shipped design',
 		'And I shipped design system components, and pages that get some of Vanguard’s highest traffic.'),
 	('Wolters Kluwer',
-		'And from twenty seventeen to twenty nineteen, I was at Wolters Clewer.'),
+		'And from twenty seventeen to twenty nineteen, I was at Wolters Kluwer.'),
 	('Moved Nursing',
-		'I moved Nursing Center dot com to a component library, with its own style guide, and rewrote the CSS.'),
+		'I moved NursingCenter.com to a component library, with its own style guide, and rewrote the CSS.'),
 	('Designed and built',
-		'And I designed and built the components, working with designers, dot net developers, and product managers.'),
+		'And I designed and built the components, working with designers, .NET developers, and product managers.'),
+]
+
+# How the AI voice needs some names spelled to say them right.
+SOUNDS = [
+	('RISE Weekend', 'Rise Weekend'),
+	('SugarWOD', 'Sugar Wahd'),
+	('Daxko', 'Dax co'),
+	('Next.js', 'Next Jay Ess'),
+	('Web3', 'Web Three'),
+	('a16z', 'A sixteen Z'),
+	('A/B tests', 'A-B tests'),
+	('Wolters Kluwer', 'Wolters Clewer'),
+	('NursingCenter.com', 'Nursing Center dot com'),
+	('.NET', 'dot net'),
 ]
 
 
@@ -109,6 +122,12 @@ def spoken(text):
 	for start, said in SAY:
 		if text.startswith(start):
 			return said
+	return text
+
+
+def sounds(text):
+	for written, said in SOUNDS:
+		text = text.replace(written, said)
 	return text
 
 
@@ -178,7 +197,7 @@ def speak(found):
 	for part, text, opens in found:
 		if opens:
 			takes.append((part, []))
-		takes[-1][1].append(spoken(text))
+		takes[-1][1].append(sounds(spoken(text)))
 
 	sound, times = [np.zeros(int(.2 * rate))], []
 	for n, (part, lines) in enumerate(takes):
