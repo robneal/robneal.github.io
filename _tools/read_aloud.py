@@ -251,8 +251,10 @@ def main():
 	length = len(sound) / rate
 	level = loudness(sound, rate, STEP)
 	level = np.clip(level / np.percentile(level, 97), 0, 1) ** .7
-	with open(OUT + '.json', 'w') as f:
+	with open(OUT + '.js', 'w') as f:
+		f.write('window.aboutMeVoice = ')
 		json.dump({'every': STEP, 'levels': ''.join('%x' % round(v * 15) for v in level)}, f)
+		f.write(';\n')
 
 	at = iter(times)
 	page = re.sub(r'data-at="[^"]*"', lambda m: 'data-at="%.2f"' % max(0, next(at) - .05), page)

@@ -77,10 +77,8 @@
 	}
 
 	function getVoice() {
-		if (voice || !audio.dataset.voice) return;
-		var from = audio.dataset.voice;
-		audio.dataset.voice = '';
-		fetch(from).then(function (answer) { return answer.json(); }).then(function (found) { voice = found; }).catch(function () {});
+		// Loaded as a script so the bars still move when the page is opened as a file.
+		if (!voice) voice = window.aboutMeVoice || null;
 	}
 
 	// Playing -------------------------------------------------------------- /
