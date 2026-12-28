@@ -35,13 +35,18 @@ Use this one, not `python3 -m http.server`, which can't skip around in the recor
 | Contact address | `contact-address` near the top of `index.html`. It fills in every email link and the console. |
 | Years of experience | `data-years-since="2017-02"` in `index.html`. It goes up by one every February. |
 | Resume | Replace `Robert_Neal_Resume.pdf` and keep the name. |
-| Books | The list in the `books` section of `index.html`. The order is the ranking. `data-read` is the book and `data-listen` is the Audible edition, both as `https://www.amazon.com/dp/ID?tag=patternsofmar-20`. Leave one empty and its button goes away. Amazon asks for the "As an Amazon Associate" line to stay near them. |
+| Books | The list in the `books` section of `index.html`. The order is the ranking. `data-read` is the book and `data-listen` is the audio edition. Use your own Amazon and Audible affiliate links. Leave one empty and its button goes away. Amazon asks for the "As an Amazon Associate" line to stay near them. |
 | About section | Edit the words in `index.html`, then run `python3 _tools/read_aloud.py` so the recording matches. To use your own voice, run it with `--from your-recording.m4a`. The top of that file says how. |
 | Console commands | `COMMANDS` in `js/console.js`. Jobs and books are read from the page. |
 | Colors, type, spacing | `sass/base/_variables.scss` |
 | Projects | The `projects__list` section of `index.html`. A fourth one starts a new row. |
 | Picture in link previews | `img/share.jpg`, 1200 by 630 |
-| Browser tab and home screen icons | `favicon.ico`, `img/favicon-192.png` and `img/favicon-180.png` |
+| The two books by your knee | `hero__books` in `index.html`. A plain `volume` says "Coming soon" and stays still. A `volume--open` link says "Available now" and opens. |
+| Browser tab and home screen icons | `favicon.ico` and `img/favicon-192.png` are round. `img/favicon-180.png` stays square, because phones round it themselves. |
+
+## Design rules
+
+Read `_design/design-system.md` before you change how anything looks or moves. It covers color, type, space, books, links, motion and words.
 
 ## Links
 
