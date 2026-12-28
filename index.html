@@ -8,15 +8,15 @@
 	<meta name="description" content="Senior Product Engineer near New York City. TypeScript, React, Node.js and Web3, plus design and marketing strategy. Projects, resume and favorite books.">
 	<link rel="canonical" href="https://www.robneal.me/">
 
-	<!-- Put the contact address here once. It fills in every email link.
-	     While it is empty, "Write to me" goes to LinkedIn. -->
+	<!-- The contact address. It fills in every email link, and the console.
+	     If it's ever empty, "Write to me" goes to LinkedIn. -->
 	<meta name="contact-address" content="robneal28@gmail.com">
 
 	<!-- What people see when the link is shared -->
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="Robert Neal">
 	<meta property="og:title" content="Robert Neal | Senior Product Engineer">
-	<meta property="og:description" content="I build products, and I know how to sell them. Projects, resume and favorite books.">
+	<meta property="og:description" content="I build products and know how to market them. Projects, resume and favorite books.">
 	<meta property="og:url" content="https://www.robneal.me/">
 	<meta property="og:image" content="https://www.robneal.me/img/share.jpg">
 	<meta property="og:image:type" content="image/jpeg">
@@ -25,7 +25,7 @@
 	<meta property="og:image:alt" content="Robert Neal sitting on a ledge beside two books, Patterns of Marketing and Parables of the Mind">
 	<meta name="twitter:card" content="summary_large_image">
 	<meta name="twitter:title" content="Robert Neal | Senior Product Engineer">
-	<meta name="twitter:description" content="I build products, and I know how to sell them. Projects, resume and favorite books.">
+	<meta name="twitter:description" content="I build products and know how to market them. Projects, resume and favorite books.">
 	<meta name="twitter:image" content="https://www.robneal.me/img/share.jpg">
 	<meta name="twitter:site" content="@robneal28">
 
@@ -43,6 +43,7 @@
 		setTimeout(function () { if (!window.siteReady) document.documentElement.classList.remove('will-move'); }, 3000);
 	</script>
 	<script src="js/main.js" defer></script>
+	<script src="js/console.js" defer></script>
 	<script type="application/ld+json">
 	{
 	 "@context": "https://schema.org",
@@ -97,14 +98,14 @@
 			<div class="hero__inner">
 				<div class="hero__words">
 					<p class="hero__greeting" data-in="rise">Hi, I’m Robert.</p>
-					<h1 class="hero__title" data-in="rise" data-d="1">I build products, and I know how to sell them.</h1>
+					<h1 class="hero__title" data-in="rise" data-d="1">I build products and know how to market them.</h1>
 					<p class="hero__intro" data-in="rise" data-d="2">I’m a senior product engineer near New York City. <span data-years-since="2017-02">9+</span> years of TypeScript, React and Node.js, at Vanguard, at a Web3 startup backed by a16z, and on an app used by 30,000+ gyms.</p>
 					<div class="hero__actions">
-						<a class="btn" data-in="rise" data-d="3" href="Robert_Neal_Resume.pdf">View my resume</a>
+						<a class="btn" data-in="rise" data-d="3" href="Robert_Neal_Resume.pdf" target="_blank" rel="noopener">View my resume<span class="unseen"> (opens in a new tab)</span></a>
 						<div class="hero__links" data-in="rise" data-d="4">
-							<a href="https://www.linkedin.com/in/robertneal3/"><span class="hero__label">LinkedIn</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"></path></svg><span class="hero__handle">robertneal3</span></a>
-							<a href="https://github.com/robneal"><span class="hero__label">GitHub</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"></path></svg><span class="hero__handle">robneal</span></a>
-							<a href="#contact" data-email hidden><span class="hero__label">Email</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"></path></svg><span class="hero__handle" data-email-text></span></a>
+							<a href="https://www.linkedin.com/in/robertneal3/" target="_blank" rel="noopener"><span class="hero__label">LinkedIn</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"></path></svg><span class="unseen"> (opens in a new tab)</span><span class="hero__handle">robertneal3</span></a>
+							<a href="https://github.com/robneal" target="_blank" rel="noopener"><span class="hero__label">GitHub</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"></path></svg><span class="unseen"> (opens in a new tab)</span><span class="hero__handle">robneal</span></a>
+							<a href="#contact" data-email hidden><span class="hero__label">Email</span><span class="hero__handle" data-email-text></span></a>
 						</div>
 					</div>
 				</div>
@@ -121,7 +122,7 @@
 				<div class="projects__legs" aria-hidden="true"></div>
 			</div>
 			<div class="projects__list">
-				<a class="project" data-in="rise" data-d="0" href="https://www.patternsofmarketing.com">
+				<a class="project" data-in="rise" data-d="0" href="https://www.patternsofmarketing.com" target="_blank" rel="noopener">
 					<div class="project__window">
 						<div class="project__bar">
 							<span class="project__dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -131,11 +132,11 @@
 						<div class="project__view"><img src="img/projects/patterns-of-marketing.webp" width="980" height="1430" alt="The Patterns of Marketing landing page" loading="lazy" style="--look: 3.2s"></div>
 					</div>
 					<div>
-						<h3 class="project__name">Patterns of Marketing <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"></path></svg></h3>
+						<h3 class="project__name">Patterns of Marketing <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"></path></svg><span class="unseen"> (opens in a new tab)</span></h3>
 						<p class="project__about">My consulting practice. Eight patterns that help founders find where their marketing is stuck.</p>
 					</div>
 				</a>
-				<a class="project" data-in="rise" data-d="1" href="https://www.frogbudget.com">
+				<a class="project" data-in="rise" data-d="1" href="https://www.frogbudget.com" target="_blank" rel="noopener">
 					<div class="project__window">
 						<div class="project__bar">
 							<span class="project__dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -145,11 +146,11 @@
 						<div class="project__view"><img src="img/projects/frog-budget.webp" width="980" height="2010" alt="The Frog Budget landing page" loading="lazy" style="--look: 4.6s"></div>
 					</div>
 					<div>
-						<h3 class="project__name">Frog Budget <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"></path></svg></h3>
+						<h3 class="project__name">Frog Budget <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"></path></svg><span class="unseen"> (opens in a new tab)</span></h3>
 						<p class="project__about">A budgeting app that plans your paycheck before you spend it. Free to start.</p>
 					</div>
 				</a>
-				<a class="project" data-in="rise" data-d="2" href="https://www.parablesofthemind.com">
+				<a class="project" data-in="rise" data-d="2" href="https://www.parablesofthemind.com" target="_blank" rel="noopener">
 					<div class="project__window">
 						<div class="project__bar">
 							<span class="project__dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -159,7 +160,7 @@
 						<div class="project__view"><img src="img/projects/parables-of-the-mind.webp" width="980" height="1260" alt="The Parables of the Mind landing page" loading="lazy" style="--look: 2.8s"></div>
 					</div>
 					<div>
-						<h3 class="project__name">Parables of the Mind <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"></path></svg></h3>
+						<h3 class="project__name">Parables of the Mind <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"></path></svg><span class="unseen"> (opens in a new tab)</span></h3>
 						<p class="project__about">Short illustrated stories about how we think, feel and relate, to read or listen to.</p>
 					</div>
 				</a>
@@ -225,9 +226,9 @@
 			<div class="books__top">
 				<div data-in="rise">
 					<h2 class="books__title">My favorite books</h2>
-					<p class="books__intro">I live to learn and I devour knowledge. These are the twelve I’d recommend to anybody, in order.</p>
-					<a class="books__invite" href="https://www.patternsofmarketing.com/books"><span>Interested in marketing?</span><b>Explore my recommended marketing books</b><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"></path></svg></a>
-					<a class="books__invite" href="https://www.parablesofthemind.com"><span>Trying to understand your own mind?</span><b>Read Parables of the Mind</b><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"></path></svg></a>
+					<p class="books__intro">I live to learn and I devour knowledge. These are my twelve favorites right now, in order.</p>
+					<a class="books__invite" href="https://www.patternsofmarketing.com/books" target="_blank" rel="noopener"><span>Interested in marketing specifically?</span><b>Explore my recommended marketing books</b><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"></path></svg><span class="unseen"> (opens in a new tab)</span></a>
+					<a class="books__invite" href="https://www.parablesofthemind.com" target="_blank" rel="noopener"><span>Trying to understand your own mind?</span><b>Read Parables of the Mind</b><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"></path></svg><span class="unseen"> (opens in a new tab)</span></a>
 				</div>
 				<div class="open-book" data-in="rise" data-d="1">
 					<div class="open-book__stage">
@@ -241,80 +242,84 @@
 						<h3 class="open-book__title">Switch</h3>
 						<p class="open-book__author">Chip Heath and Dan Heath</p>
 						<p class="open-book__about">Why change is hard, and how to make it easier for yourself and for other people.</p>
-						<a class="open-book__link" href="https://amzn.to/2BETtrw"><span>Get the book</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"></path></svg></a>
+						<div class="open-book__ways">
+							<a class="open-book__way open-book__read" href="https://www.amazon.com/dp/0385528752?tag=patternsofmar-20" target="_blank" rel="sponsored noopener">Read <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"></path></svg><span class="unseen"> (opens in a new tab)</span></a>
+							<a class="open-book__way open-book__listen" href="https://www.amazon.com/dp/B0038NLX9S?tag=patternsofmar-20" target="_blank" rel="sponsored noopener">Listen <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"></path></svg><span class="unseen"> (opens in a new tab)</span></a>
+						</div>
+						<p class="open-book__note">As an Amazon Associate I earn from qualifying purchases.</p>
 					</div>
 				</div>
 			</div>
 			<ol class="books__shelf" data-in-group aria-label="My favorite books, in order">
 				<li class="spine-slot">
-					<a class="spine" data-in="shelf" data-d="0" style="--w: 84; --h: 316; --f: 40" href="https://amzn.to/2BETtrw" data-author="Chip Heath and Dan Heath" data-about="Why change is hard, and how to make it easier for yourself and for other people." data-cover="img/booklist/switch.webp">
+					<a class="spine" data-in="shelf" data-d="0" style="--w: 84; --h: 316; --f: 40" href="https://www.amazon.com/dp/0385528752?tag=patternsofmar-20" target="_blank" rel="sponsored noopener" data-read="https://www.amazon.com/dp/0385528752?tag=patternsofmar-20" data-listen="https://www.amazon.com/dp/B0038NLX9S?tag=patternsofmar-20" data-author="Chip Heath and Dan Heath" data-about="Why change is hard, and how to make it easier for yourself and for other people." data-cover="img/booklist/switch.webp">
 						<span class="spine__title">Switch</span>
 						<span class="spine__number">1</span>
 					</a>
 				</li>
 				<li class="spine-slot">
-					<a class="spine spine--light" data-in="shelf" data-d="1" style="--w: 72; --h: 286; --f: 30" href="https://amzn.to/2CUUrAj" data-author="Gary Keller" data-about="Find the one thing that makes everything else easier, then protect the time for it." data-cover="img/booklist/the-one-thing.webp">
+					<a class="spine spine--light" data-in="shelf" data-d="1" style="--w: 72; --h: 286; --f: 30" href="https://www.amazon.com/dp/1885167776?tag=patternsofmar-20" target="_blank" rel="sponsored noopener" data-read="https://www.amazon.com/dp/1885167776?tag=patternsofmar-20" data-listen="https://www.amazon.com/dp/B00FPVS27W?tag=patternsofmar-20" data-author="Gary Keller and Jay Papasan" data-about="Find the one thing that makes everything else easier, then protect the time for it." data-cover="img/booklist/the-one-thing.webp">
 						<span class="spine__title">The One Thing</span>
 						<span class="spine__number">2</span>
 					</a>
 				</li>
 				<li class="spine-slot">
-					<a class="spine spine--deep" data-in="shelf" data-d="2" style="--w: 78; --h: 332; --f: 20.5" href="https://amzn.to/2DfjGgE" data-author="Jonathan Haidt" data-about="Ten old ideas about happiness, checked against modern psychology." data-cover="img/booklist/happiness-hypothesis.webp">
-						<span class="spine__title">The Happiness Hypothesis</span>
+					<a class="spine spine--deep" data-in="shelf" data-d="2" style="--w: 98; --h: 344; --f: 44" href="https://www.amazon.com/dp/1633884031?tag=patternsofmar-20" target="_blank" rel="sponsored noopener" data-read="https://www.amazon.com/dp/1633884031?tag=patternsofmar-20" data-listen="" data-author="James E. Alcock" data-about="How your mind builds what it believes, and why a belief can feel true when it isn’t." data-cover="img/booklist/belief.webp">
+						<span class="spine__title">Belief</span>
 						<span class="spine__number">3</span>
 					</a>
 				</li>
 				<li class="spine-slot">
-					<a class="spine spine--mist" data-in="shelf" data-d="3" style="--w: 52; --h: 252; --f: 15.5" href="https://amzn.to/3f5uDPa" data-author="Seneca" data-about="A 2,000-year-old essay about wasting time. You can finish it in an afternoon." data-cover="img/booklist/on-the-shortness.webp">
-						<span class="spine__title">On the Shortness of Life</span>
+					<a class="spine spine--mist" data-in="shelf" data-d="3" style="--w: 76; --h: 330; --f: 17.5" href="https://www.amazon.com/dp/0063286343?tag=patternsofmar-20" target="_blank" rel="sponsored noopener" data-read="https://www.amazon.com/dp/0063286343?tag=patternsofmar-20" data-listen="https://www.amazon.com/dp/B0BCC76563?tag=patternsofmar-20" data-author="Max Bennett" data-about="How brains evolved, from the first worms to us, and what that says about AI." data-cover="img/booklist/brief-history-of-intelligence.webp">
+						<span class="spine__title">A Brief History of Intelligence</span>
 						<span class="spine__number">4</span>
 					</a>
 				</li>
 				<li class="spine-slot">
-					<a class="spine" data-in="shelf" data-d="4" style="--w: 72; --h: 304; --f: 20" href="https://amzn.to/2EnVxVF" data-author="Heidi Grant Halvorson" data-about="Why people misread you, and how to come across the way you mean to." data-cover="img/booklist/no-one-understands.webp">
-						<span class="spine__title">No One Understands You</span>
+					<a class="spine" data-in="shelf" data-d="4" style="--w: 76; --h: 326; --f: 20" href="https://www.amazon.com/dp/0465028020?tag=patternsofmar-20" target="_blank" rel="sponsored noopener" data-read="https://www.amazon.com/dp/0465028020?tag=patternsofmar-20" data-listen="https://www.amazon.com/dp/B07D5JCWLD?tag=patternsofmar-20" data-author="Jonathan Haidt" data-about="Ten old ideas about happiness, checked against modern psychology." data-cover="img/booklist/happiness-hypothesis.webp">
+						<span class="spine__title">The Happiness Hypothesis</span>
 						<span class="spine__number">5</span>
 					</a>
 				</li>
 				<li class="spine-slot">
-					<a class="spine spine--light" data-in="shelf" data-d="5" style="--w: 88; --h: 340; --f: 20" href="https://amzn.to/3f8HlfX" data-author="Daniel Lieberman" data-about="How our bodies evolved, and why modern life keeps making them sick." data-cover="img/booklist/story-of-human-body.webp">
-						<span class="spine__title">The Story of the Human Body</span>
+					<a class="spine spine--light" data-in="shelf" data-d="5" style="--w: 58; --h: 268; --f: 21" href="https://www.amazon.com/dp/0593854039?tag=patternsofmar-20" target="_blank" rel="sponsored noopener" data-read="https://www.amazon.com/dp/0593854039?tag=patternsofmar-20" data-listen="https://www.amazon.com/dp/B0DNLM1DHD?tag=patternsofmar-20" data-author="Nick Maggiulli" data-about="Six levels of wealth, and why what works on one level stops working on the next." data-cover="img/booklist/wealth-ladder.webp">
+						<span class="spine__title">The Wealth Ladder</span>
 						<span class="spine__number">6</span>
 					</a>
 				</li>
 				<li class="spine-slot">
-					<a class="spine spine--deep" data-in="shelf" data-d="6" style="--w: 74; --h: 310; --f: 21" href="https://amzn.to/3fb5qCQ" data-author="David M. Buss" data-about="What people look for in a partner, and why, based on research in 37 cultures." data-cover="img/booklist/evolution-of-desire.webp">
-						<span class="spine__title">The Evolution of Desire</span>
+					<a class="spine spine--deep" data-in="shelf" data-d="6" style="--w: 70; --h: 300; --f: 24" href="https://www.amazon.com/dp/0674272315?tag=patternsofmar-20" target="_blank" rel="sponsored noopener" data-read="https://www.amazon.com/dp/0674272315?tag=patternsofmar-20" data-listen="" data-author="Robert Kegan" data-about="Adults keep growing in stages. Each one is a new balance between belonging and being your own person." data-cover="img/booklist/evolving-self.webp">
+						<span class="spine__title">The Evolving Self</span>
 						<span class="spine__number">7</span>
 					</a>
 				</li>
 				<li class="spine-slot">
-					<a class="spine spine--mist" data-in="shelf" data-d="7" style="--w: 64; --h: 274; --f: 34" href="https://www.amazon.com/gp/product/113727901X" data-author="Jim Davies" data-about="Why jokes, stories, art and religion hold on to our attention." data-cover="img/booklist/riveted.webp">
-						<span class="spine__title">Riveted</span>
+					<a class="spine spine--mist" data-in="shelf" data-d="7" style="--w: 74; --h: 306; --f: 18.5" href="https://www.amazon.com/dp/189200528X?tag=patternsofmar-20" target="_blank" rel="sponsored noopener" data-read="https://www.amazon.com/dp/189200528X?tag=patternsofmar-20" data-listen="https://www.amazon.com/dp/B00TKMBJKE?tag=patternsofmar-20" data-author="Marshall B. Rosenberg" data-about="How to say what you feel and need without blaming anybody, and hear the same from them." data-cover="img/booklist/nonviolent-communication.webp">
+						<span class="spine__title">Nonviolent Communication</span>
 						<span class="spine__number">8</span>
 					</a>
 				</li>
 				<li class="spine-slot">
-					<a class="spine" data-in="shelf" data-d="8" style="--w: 76; --h: 322; --f: 28" href="https://www.amazon.com/gp/product/0142181021" data-author="John Neffinger and Matthew Kohut" data-about="How people size you up on strength and warmth, and what to do about it." data-cover="img/booklist/compelling-people.webp">
-						<span class="spine__title">Compelling People</span>
+					<a class="spine" data-in="shelf" data-d="8" style="--w: 60; --h: 300; --f: 14.5" href="https://www.amazon.com/dp/B0D66H733H?tag=patternsofmar-20" target="_blank" rel="sponsored noopener" data-read="https://www.amazon.com/dp/B0D66H733H?tag=patternsofmar-20" data-listen="https://www.amazon.com/dp/B0DB2LX6QB?tag=patternsofmar-20" data-author="Billy Broas with Tiago Forte" data-about="The one question to answer to win customers, without gimmicks or hype." data-cover="img/booklist/simple-marketing.webp">
+						<span class="spine__title">Simple Marketing for Smart People</span>
 						<span class="spine__number">9</span>
 					</a>
 				</li>
 				<li class="spine-slot">
-					<a class="spine spine--light" data-in="shelf" data-d="9" style="--w: 84; --h: 348; --f: 14.5" href="https://www.amazon.com/dp/1451639619" data-author="Stephen R. Covey" data-about="The classic on running your own life before you try to lead anybody else." data-cover="img/booklist/seven-habits.webp">
-						<span class="spine__title">The 7 Habits of Highly Effective People</span>
+					<a class="spine spine--light" data-in="shelf" data-d="9" style="--w: 74; --h: 314; --f: 27" href="https://www.amazon.com/dp/0470182024?tag=patternsofmar-20" target="_blank" rel="sponsored noopener" data-read="https://www.amazon.com/dp/0470182024?tag=patternsofmar-20" data-listen="https://www.amazon.com/dp/B0014WYZYA?tag=patternsofmar-20" data-author="Michael Masterson" data-about="The four stages a business goes through on the way to $100 million, and what to do in each." data-cover="img/booklist/ready-fire-aim.webp">
+						<span class="spine__title">Ready, Fire, Aim</span>
 						<span class="spine__number">10</span>
 					</a>
 				</li>
 				<li class="spine-slot">
-					<a class="spine spine--deep" data-in="shelf" data-d="10" style="--w: 78; --h: 326; --f: 17" href="https://www.amazon.com/gp/product/159184763X" data-author="John Sviokla and Mitch Cohen" data-about="What separates people who create something new from people who run it well." data-cover="img/booklist/selfmade-effect.webp">
-						<span class="spine__title">The Self-Made Billionaire Effect</span>
+					<a class="spine spine--deep spine--audio" data-in="shelf" data-d="10" style="--w: 58; --h: 262; --f: 16" href="https://www.amazon.com/dp/B00DTO5626?tag=patternsofmar-20" target="_blank" rel="sponsored noopener" data-read="" data-listen="https://www.amazon.com/dp/B00DTO5626?tag=patternsofmar-20" data-author="Roberta H. Anding" data-about="A 36-lecture Great Courses class on what food does in your body, and how to spot health scams." data-cover="img/booklist/nutrition-made-clear.webp">
+						<svg class="spine__audio" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 12.5V10a7 7 0 0 1 14 0v2.5"></path><path d="M3 11.5h3v5.5H4.5A1.5 1.5 0 0 1 3 15.5zM17 11.5h-3v5.5h1.5a1.5 1.5 0 0 0 1.5-1.5z" fill="currentColor"></path></svg><span class="spine__title">Nutrition Made Clear</span>
 						<span class="spine__number">11</span>
 					</a>
 				</li>
 				<li class="spine-slot">
-					<a class="spine spine--mist" data-in="shelf" data-d="11" style="--w: 72; --h: 290; --f: 34" href="https://www.amazon.com/gp/product/1585429139" data-author="Amir Levine and Rachel Heller" data-about="Attachment styles: which one you have, and what it does to your relationships." data-cover="img/booklist/attached.webp">
-						<span class="spine__title">Attached</span>
+					<a class="spine spine--mist" data-in="shelf" data-d="11" style="--w: 84; --h: 348; --f: 14.5" href="https://www.amazon.com/dp/1451639619?tag=patternsofmar-20" target="_blank" rel="sponsored noopener" data-read="https://www.amazon.com/dp/1451639619?tag=patternsofmar-20" data-listen="https://www.amazon.com/dp/B086DD5KSJ?tag=patternsofmar-20" data-author="Stephen R. Covey" data-about="The classic on running your own life before you try to lead anybody else." data-cover="img/booklist/seven-habits.webp">
+						<span class="spine__title">The 7 Habits of Highly Effective People</span>
 						<span class="spine__number">12</span>
 					</a>
 				</li>
@@ -323,7 +328,7 @@
 
 		<footer class="site-footer" id="contact">
 			<p class="site-footer__ask" data-in="rise">If you’re hiring, or there’s something you want built, I’d like to hear about it.</p>
-			<div class="site-footer__actions" data-in="rise" data-d="1"><a class="btn btn--teal" href="Robert_Neal_Resume.pdf">View my resume</a><a class="quiet-link" href="https://www.linkedin.com/in/robertneal3/" data-email>Write to me</a></div>
+			<div class="site-footer__actions" data-in="rise" data-d="1"><a class="btn btn--teal" href="Robert_Neal_Resume.pdf" target="_blank" rel="noopener">View my resume<span class="unseen"> (opens in a new tab)</span></a><a class="quiet-link" href="https://www.linkedin.com/in/robertneal3/" target="_blank" rel="noopener" data-email>Write to me<span class="unseen"> (opens in a new tab)</span></a></div>
 			<p class="site-footer__signature" data-in="sign" data-d="2">Robert Neal</p>
 		</footer>
 	</div>

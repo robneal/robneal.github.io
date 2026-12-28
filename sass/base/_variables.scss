@@ -3,6 +3,7 @@
 // That is what $deep-teal is for.
 $ink        : #312D32;
 $ink-light  : #4A454B;
+$night      : #231F24; // the console, so it stands apart from the ink footer
 $white      : #FFFFFF;
 $gray       : #EFEFEF;
 $light      : #E2E2E2;
@@ -28,4 +29,4 @@ $land  : cubic-bezier(.3, 1.35, .5, 1);  // a touch past, then settles
 $tablet : 1039px;
 $phone  : 699px;
 $gutter : max(clamp(20px, 5.6vw, 80px), calc((100vw - 1280px) / 2));
-$space  : clamp(72px, 7.2vw, 104px);
+$space  : clamp(88px, 10.6vw, 152px); // between sections

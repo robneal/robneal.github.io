@@ -67,6 +67,33 @@
 		var picked = -1;
 		var wait;
 
+		function describe(index) {
+			var spine = spines[index];
+			part('number').textContent = index + 1;
+			part('title').textContent = spine.querySelector('.spine__title').textContent;
+			part('author').textContent = spine.dataset.author;
+			part('about').textContent = spine.dataset.about;
+			// Some only come one way: two have no audiobook, and one is an Audible course.
+			['read', 'listen'].forEach(function (way) {
+				part(way).hidden = !spine.dataset[way];
+				if (spine.dataset[way]) part(way).href = spine.dataset[way];
+			});
+		}
+
+		// Leave room for the longest description, or the shelf would jump
+		// out from under the pointer.
+		function steady() {
+			var room = 0;
+			var panel = root.querySelector('.open-book');
+			panel.style.minHeight = '';
+			spines.forEach(function (spine, index) {
+				describe(index);
+				room = Math.max(room, panel.offsetHeight);
+			});
+			panel.style.minHeight = room + 'px';
+			describe(picked);
+		}
+
 		function pick(index) {
 			if (index === picked) return;
 			var first = picked === -1;
@@ -76,11 +103,8 @@
 			picked = index;
 			spines.forEach(function (el, i) { el.setAttribute('aria-pressed', String(i === index)); });
 
-			part('number').textContent = index + 1;
-			part('title').textContent = title;
-			part('author').textContent = spine.dataset.author;
-			part('about').textContent = spine.dataset.about;
-			part('link').href = spine.href;
+			describe(index);
+			object.classList.toggle('open-book__object--square', !spine.dataset.read);
 			part('cover').src = spine.dataset.cover;
 			part('cover').alt = 'Cover of ' + title;
 			part('spine').firstElementChild.textContent = title;
@@ -121,6 +145,14 @@
 		});
 
 		pick(0);
+		steady();
+		if (document.fonts) document.fonts.ready.then(steady);
+		var width = window.innerWidth;
+		window.addEventListener('resize', function () {
+			if (window.innerWidth === width) return;
+			width = window.innerWidth;
+			steady();
+		});
 	}
 
 	// One setting in the page head fills in every email link.
@@ -131,6 +163,9 @@
 		root.querySelectorAll('[data-email]').forEach(function (link) {
 			link.href = 'mailto:' + address;
 			link.hidden = false;
+			link.removeAttribute('target');
+			var note = link.querySelector('.unseen');
+			if (note) note.remove();
 			var text = link.querySelector('[data-email-text]');
 			if (text) text.textContent = address;
 		});

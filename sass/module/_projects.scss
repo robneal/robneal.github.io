@@ -8,7 +8,7 @@
 	color: $white;
 
 	&__top { display: flex; justify-content: space-between; gap: 24px 48px; }
-	&__words { flex: 1 1 0; min-width: 0; padding-top: clamp(64px, 6vw, 86px); }
+	&__words { flex: 1 1 0; min-width: 0; padding-top: clamp(80px, 8.6vw, 124px); }
 	&__title { @include heading; max-width: 10em; }
 	&__intro { max-width: 28em; padding-top: 18px; color: $muted-on-ink; font-size: 20px; text-wrap: pretty; }
 	&__hint { @include tablet { display: none; } }
@@ -25,7 +25,7 @@
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: 48px 32px;
-		padding-top: 32px;
+		padding-top: clamp(40px, 4vw, 56px);
 		@include tablet { grid-template-columns: 1fr; }
 	}
 }

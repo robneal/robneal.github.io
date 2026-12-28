@@ -5,7 +5,6 @@
 	display: inline-block;
 	padding: 0 36px;
 	border-radius: 8px;
-	background: $ink;
 	color: $white;
 	font-size: 20px;
 	font-weight: 700;
@@ -13,19 +12,13 @@
 	text-align: center;
 	text-decoration: none;
 	white-space: nowrap;
-	transition: background-color .2s, transform .12s;
+	@include fills($ink, $teal);
 
-	&:hover  { background: $ink-light; }
-	&:active { transform: translateY(2px); }
-
-	&--teal {
-		background: $teal;
-		color: $ink;
-		&:hover { background: $teal-light; }
-	}
+	&--teal { color: $ink; @include fills($teal, $mist); }
 }
 
 .quiet-link {
-	line-height: 44px;
-	@include underline;
+	@include line;
+	@include reach;
+	&:hover, &:focus-visible { @include line-runs; }
 }
