@@ -1,0 +1,43 @@
+# Robert Neal
+
+> I design, build and market digital products and experiences. Senior Product Engineer working in TypeScript, React, Node.js and Web3. Projects, resume and books.
+
+I’m a Senior Product Engineer with over 9+ years of TypeScript, React and Node.js experience. I’ve worked at companies like Vanguard, Daxko, Wolters Kluwer and a Web3 startup backed by a16z.
+
+What I do:
+
+- **Full-stack software engineering.** I’ve led a product’s web app and backend, built the tool 15+ teams used to deploy to AWS, and helped write smart contracts on Polygon. Front end: React, Next.js, Angular, RxJS, Tailwind, Sass. Back end: Python, Node.js, Express, GraphQL, REST, PostgreSQL, MongoDB. Cloud: AWS, GCP, Docker, Kubernetes, CI/CD, Vercel. Web3: Solidity, Hardhat, OpenZeppelin, Ethers.js, Polygon. Testing: Playwright, Cypress, Vitest, Jest. AI tools: Claude Code, Cursor (Grok Build).
+- **Design.** I’ve worked in UI design, so I can take a feature from Figma to production myself. Figma, UI and UX, design systems, WCAG accessibility, A/B testing.
+- **Marketing strategy.** I help founders work out who their customers are, what to offer them and what to charge. Customer research, positioning, offers, pricing, copywriting.
+
+Where I’ve worked:
+
+- **Daxko**, Tech Lead for SugarWOD, 2022 to 2026. Led the web app and Node.js backend for a platform with 1.2M+ registered athletes and 30,000+ gyms. Worked with DevOps to move it from Heroku to Kubernetes. Mentored two developers, and one is now a senior engineer.
+- **Mem Protocol**, Senior Front-End Engineer, 2021 to 2022. Owned the Next.js and GraphQL front end of a Web3 Q&A app and decentralized identity platform, and worked on its Solidity contracts on Polygon. The demos I built helped secure a $3.1M seed round led by a16z.
+- **Vanguard**, Software Engineer, 2019 to 2021. Built the UI and APIs that teams across the company used to launch A/B tests. Created Dexter, a command-line tool that handled compliant CI/CD and AWS deployments for 15+ teams. Shipped design system components, and UI on Vanguard’s highest-traffic pages.
+- **Wolters Kluwer**, Front-End Web Developer, 2017 to 2019. Moved NursingCenter.com to a component library with its own style guide, and rewrote the CSS. Designed and built the UI components with UX designers, .NET developers and product managers.
+
+About me:
+
+I studied information technology at Rutgers, with a minor in entrepreneurship, where I helped run RISE Weekend, a 36-hour startup competition.
+
+After graduation I worked as an engineer at a medical publisher, a big investment company, a crypto startup and a fitness platform. I also run my own marketing consultancy, to help others solve the right problem.
+
+Outside of work I enjoy salsa dancing, figure drawing, painting, psychology, teaching, volunteering and comedy (standup and improv).
+
+## Projects
+
+- [Patterns of Marketing](https://www.patternsofmarketing.com): My consulting practice. Eight patterns that help founders find where their marketing is stuck.
+- [Frog Budget](https://www.frogbudget.com): A budgeting app that plans your paycheck before you spend it. Give it a try, it’s free to use, no payment method or bank login required.
+- [Parables of the Mind](https://www.parablesofthemind.com): Short, illustrated stories about our patterns of thinking, feeling, being, and relating, made for the inner child in all of us.
+
+## Hire me or write to me
+
+- [Resume](https://www.robneal.me/Robert_Neal_Resume.pdf): As a PDF.
+- [Email](mailto:robneal28@gmail.com): robneal28@gmail.com, the best way to reach me.
+- [LinkedIn](https://www.linkedin.com/in/robertneal3/): Work history and messages.
+- [GitHub](https://github.com/robneal): Code, including this site.
+
+## Books
+
+- [My recommended books](https://www.robneal.me/#books): I love to learn and practically devour knowledge. These are some books I’d recommend everyone read (in order). Here they are: Switch (Chip Heath and Dan Heath), The One Thing (Gary Keller and Jay Papasan), Belief (James E. Alcock), A Brief History of Intelligence (Max Bennett), The Happiness Hypothesis (Jonathan Haidt), The Wealth Ladder (Nick Maggiulli), The Evolving Self (Robert Kegan), Nonviolent Communication (Marshall B. Rosenberg), Simple Marketing for Smart People (Billy Broas with Tiago Forte), Ready, Fire, Aim (Michael Masterson), Nutrition Made Clear (Roberta H. Anding), The 7 Habits of Highly Effective People (Stephen R. Covey), The Mom Test (Rob Fitzpatrick), Stress and Your Body (Robert Sapolsky), All About Love (bell hooks), Tao Te Ching (Lao Tzu, translated by Stephen Mitchell).

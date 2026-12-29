@@ -93,18 +93,18 @@
 					say: 'Newest first.',
 					rows: Array.from(document.querySelectorAll('.job')).map(function (job) {
 						var dates = words(job.querySelector('.job__dates'));
-						return [dates, words(job.querySelector('.job__title')).replace(dates, '').trim()];
+						return [dates, words(job.querySelector('.job__title')) + ', ' + words(job.querySelector('.job__role')).replace(dates, '').replace(/[,\s]+$/, '')];
 					})
 				};
 			}
 		},
 		books: {
-			about: 'my twelve favorites, in order',
+			about: 'the ones I’d recommend, in order',
 			run: function () {
 				return {
 					say: 'Start with number one.',
 					rows: Array.from(document.querySelectorAll('.spine')).map(function (spine, i) {
-						return [String(i + 1), words(spine.querySelector('.spine__title')) + ', by ' + spine.dataset.author];
+						return [String(i + 1), words(spine.querySelector('.spine__title')) + ', by ' + words(spine.parentNode.querySelector('.book-facts__author'))];
 					})
 				};
 			}
@@ -267,10 +267,12 @@
 		var form = make('form', 'console__prompt');
 		input = make('input');
 		input.type = 'text';
-		input.setAttribute('aria-label', 'Type a command');
+		input.id = 'console-command';
+		var label = make('label', 'unseen', 'Type a command');
+		label.htmlFor = input.id;
 		input.placeholder = 'type help, or pick one above';
 		['autocomplete', 'autocapitalize', 'spellcheck'].forEach(function (name) { input.setAttribute(name, name === 'spellcheck' ? 'false' : 'off'); });
-		form.append(input);
+		form.append(label, input);
 		form.addEventListener('submit', function (event) { event.preventDefault(); run(input.value); input.value = ''; });
 
 		panel.append(figure, make('p', 'console__name', 'Hi, I’m Robert.'), output, keys, form, close);

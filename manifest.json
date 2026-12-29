@@ -1,0 +1,15 @@
+{
+	"name": "Robert Neal",
+	"short_name": "Robert Neal",
+	"description": "I design, build and market digital products and experiences.",
+	"start_url": "/",
+	"scope": "/",
+	"display": "browser",
+	"background_color": "#FFFFFF",
+	"theme_color": "#FFFFFF",
+	"icons": [
+		{ "src": "/img/favicon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+		{ "src": "/img/favicon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+		{ "src": "/img/favicon-512-square.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+	]
+}

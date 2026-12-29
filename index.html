@@ -5,18 +5,17 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 
 	<title>Robert Neal | Senior Product Engineer</title>
-	<meta name="description" content="Senior Product Engineer. TypeScript, React, Node.js and Web3, plus design and marketing strategy. Projects, resume and favorite books.">
+	<meta name="description" content="I design, build and market digital products and experiences. Senior Product Engineer working in TypeScript, React, Node.js and Web3. Projects, resume and books.">
 	<link rel="canonical" href="https://www.robneal.me/">
 
-	<!-- The contact address. It fills in every email link, and the console.
-	     If it's ever empty, "Send me a message" goes to LinkedIn. -->
+	<!-- The contact address. Change it here, then run _tools/build.py, which writes it into every email link. -->
 	<meta name="contact-address" content="robneal28@gmail.com">
 
 	<!-- What people see when the link is shared -->
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="Robert Neal">
 	<meta property="og:title" content="Robert Neal | Senior Product Engineer">
-	<meta property="og:description" content="I build products and know how to market them. Projects, resume and favorite books.">
+	<meta property="og:description" content="I design, build and market digital products and experiences. Projects, resume and recommended books.">
 	<meta property="og:url" content="https://www.robneal.me/">
 	<meta property="og:image" content="https://www.robneal.me/img/share.jpg">
 	<meta property="og:image:type" content="image/jpeg">
@@ -25,20 +24,22 @@
 	<meta property="og:image:alt" content="Robert Neal sitting on a ledge beside two books, Patterns of Marketing and Parables of the Mind">
 	<meta name="twitter:card" content="summary_large_image">
 	<meta name="twitter:title" content="Robert Neal | Senior Product Engineer">
-	<meta name="twitter:description" content="I build products and know how to market them. Projects, resume and favorite books.">
+	<meta name="twitter:description" content="I design, build and market digital products and experiences. Projects, resume and recommended books.">
 	<meta name="twitter:image" content="https://www.robneal.me/img/share.jpg">
 	<meta name="twitter:site" content="@robneal28">
 
 	<link rel="icon" href="favicon.ico" sizes="32x32">
 	<link rel="icon" href="img/favicon-192.png" type="image/png" sizes="192x192">
 	<link rel="apple-touch-icon" href="img/favicon-180.png">
+	<link rel="manifest" href="manifest.json">
 	<meta name="apple-mobile-web-app-title" content="Robert Neal">
 	<meta name="theme-color" content="#FFFFFF">
 
 	<link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 	<link rel="stylesheet" href="css/main.css">
 	<script>
-		// Hide what is about to move in, but only if the script that moves it arrives.
+		// Hide the opening until it moves in, but only if the script that moves it arrives.
+		// Nothing below the opening is ever hidden this way: see moveIn() in js/main.js.
 		document.documentElement.classList.add('will-move');
 		setTimeout(function () { if (!window.siteReady) document.documentElement.classList.remove('will-move'); }, 3000);
 	</script>
@@ -46,81 +47,55 @@
 	<script src="audio/about-me.js" defer></script>
 	<script src="js/listen.js" defer></script>
 	<script src="js/console.js" defer></script>
-	<script type="application/ld+json">
-	{
-	 "@context": "https://schema.org",
-	 "@type": "ProfilePage",
-	 "isPartOf": {
-	  "@type": "WebSite",
-	  "name": "Robert Neal",
-	  "url": "https://www.robneal.me/"
-	 },
-	 "mainEntity": {
-	  "@type": "Person",
-	  "name": "Robert Neal",
-	  "url": "https://www.robneal.me/",
-	  "image": "https://www.robneal.me/img/share.jpg",
-	  "jobTitle": "Senior Product Engineer",
-	  "alumniOf": {
-	   "@type": "CollegeOrUniversity",
-	   "name": "Rutgers University"
-	  },
-	  "knowsAbout": [
-	   "TypeScript",
-	   "React",
-	   "Next.js",
-	   "Node.js",
-	   "GraphQL",
-	   "AWS",
-	   "Kubernetes",
-	   "Solidity",
-	   "Web3",
-	   "UI design",
-	   "Design systems",
-	   "Marketing strategy"
-	  ],
-	  "sameAs": [
-	   "https://www.linkedin.com/in/robertneal3/",
-	   "https://github.com/robneal",
-	   "https://www.patternsofmarketing.com/"
-	  ]
-	 }
-	}
-	</script>
+	<!-- facts for search engines: written by _tools/build.py from the words on this page. Don't edit it here. -->
+	<script type="application/ld+json" id="facts">{"@context": "https://schema.org", "@graph": [
+		{"@type": "WebSite", "@id": "https://www.robneal.me/#site", "url": "https://www.robneal.me/", "name": "Robert Neal", "description": "I design, build and market digital products and experiences. Senior Product Engineer working in TypeScript, React, Node.js and Web3. Projects, resume and books.", "inLanguage": "en", "publisher": {"@id": "https://www.robneal.me/#robert"}},
+		{"@type": "ProfilePage", "@id": "https://www.robneal.me/#page", "url": "https://www.robneal.me/", "name": "Robert Neal | Senior Product Engineer", "isPartOf": {"@id": "https://www.robneal.me/#site"}, "mainEntity": {"@id": "https://www.robneal.me/#robert"}},
+		{"@type": "Person", "@id": "https://www.robneal.me/#robert", "name": "Robert Neal", "jobTitle": "Senior Product Engineer", "description": "I’m a Senior Product Engineer with over 9+ years of TypeScript, React and Node.js experience. I’ve worked at companies like Vanguard, Daxko, Wolters Kluwer and a Web3 startup backed by a16z.", "url": "https://www.robneal.me/", "image": "https://www.robneal.me/img/share.jpg", "email": "mailto:robneal28@gmail.com", "sameAs": ["https://www.linkedin.com/in/robertneal3/", "https://github.com/robneal"], "alumniOf": {"@type": "CollegeOrUniversity", "name": "Rutgers"}, "knowsAbout": ["Full-stack software engineering", "Design", "Marketing strategy", "React", "Next.js", "Angular", "RxJS", "Tailwind", "Sass", "Python", "Node.js", "Express", "GraphQL", "REST", "PostgreSQL", "MongoDB", "AWS", "GCP", "Docker", "Kubernetes", "CI/CD", "Vercel", "Solidity", "Hardhat", "OpenZeppelin", "Ethers.js", "Polygon", "Playwright", "Cypress", "Vitest", "Jest", "Claude Code", "Cursor (Grok Build)", "Figma", "UI and UX", "design systems", "WCAG accessibility", "A/B testing", "Customer research", "positioning", "offers", "pricing", "copywriting"]},
+		{"@type": "ItemList", "name": "Projects by Robert Neal", "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "WebSite", "name": "Patterns of Marketing", "url": "https://www.patternsofmarketing.com", "description": "My consulting practice. Eight patterns that help founders find where their marketing is stuck.", "creator": {"@id": "https://www.robneal.me/#robert"}}}, {"@type": "ListItem", "position": 2, "item": {"@type": "WebSite", "name": "Frog Budget", "url": "https://www.frogbudget.com", "description": "A budgeting app that plans your paycheck before you spend it. Give it a try, it’s free to use, no payment method or bank login required.", "creator": {"@id": "https://www.robneal.me/#robert"}}}, {"@type": "ListItem", "position": 3, "item": {"@type": "WebSite", "name": "Parables of the Mind", "url": "https://www.parablesofthemind.com", "description": "Short, illustrated stories about our patterns of thinking, feeling, being, and relating, made for the inner child in all of us.", "creator": {"@id": "https://www.robneal.me/#robert"}}}]},
+		{"@type": "ItemList", "name": "Books Robert Neal recommends", "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "Book", "name": "Switch", "author": [{"@type": "Person", "name": "Chip Heath"}, {"@type": "Person", "name": "Dan Heath"}]}}, {"@type": "ListItem", "position": 2, "item": {"@type": "Book", "name": "The One Thing", "author": [{"@type": "Person", "name": "Gary Keller"}, {"@type": "Person", "name": "Jay Papasan"}]}}, {"@type": "ListItem", "position": 3, "item": {"@type": "Book", "name": "Belief", "author": [{"@type": "Person", "name": "James E. Alcock"}]}}, {"@type": "ListItem", "position": 4, "item": {"@type": "Book", "name": "A Brief History of Intelligence", "author": [{"@type": "Person", "name": "Max Bennett"}]}}, {"@type": "ListItem", "position": 5, "item": {"@type": "Book", "name": "The Happiness Hypothesis", "author": [{"@type": "Person", "name": "Jonathan Haidt"}]}}, {"@type": "ListItem", "position": 6, "item": {"@type": "Book", "name": "The Wealth Ladder", "author": [{"@type": "Person", "name": "Nick Maggiulli"}]}}, {"@type": "ListItem", "position": 7, "item": {"@type": "Book", "name": "The Evolving Self", "author": [{"@type": "Person", "name": "Robert Kegan"}]}}, {"@type": "ListItem", "position": 8, "item": {"@type": "Book", "name": "Nonviolent Communication", "author": [{"@type": "Person", "name": "Marshall B. Rosenberg"}]}}, {"@type": "ListItem", "position": 9, "item": {"@type": "Book", "name": "Simple Marketing for Smart People", "author": [{"@type": "Person", "name": "Billy Broas"}, {"@type": "Person", "name": "Tiago Forte"}]}}, {"@type": "ListItem", "position": 10, "item": {"@type": "Book", "name": "Ready, Fire, Aim", "author": [{"@type": "Person", "name": "Michael Masterson"}]}}, {"@type": "ListItem", "position": 11, "item": {"@type": "Audiobook", "name": "Nutrition Made Clear", "author": [{"@type": "Person", "name": "Roberta H. Anding"}]}}, {"@type": "ListItem", "position": 12, "item": {"@type": "Book", "name": "The 7 Habits of Highly Effective People", "author": [{"@type": "Person", "name": "Stephen R. Covey"}]}}, {"@type": "ListItem", "position": 13, "item": {"@type": "Book", "name": "The Mom Test", "author": [{"@type": "Person", "name": "Rob Fitzpatrick"}]}}, {"@type": "ListItem", "position": 14, "item": {"@type": "Audiobook", "name": "Stress and Your Body", "author": [{"@type": "Person", "name": "Robert Sapolsky"}]}}, {"@type": "ListItem", "position": 15, "item": {"@type": "Book", "name": "All About Love", "author": [{"@type": "Person", "name": "bell hooks"}]}}, {"@type": "ListItem", "position": 16, "item": {"@type": "Book", "name": "Tao Te Ching", "author": [{"@type": "Person", "name": "Lao Tzu"}]}}]}
+	]}</script>
 </head>
 
 <body>
-	<a class="skip-link" href="#projects">Skip to projects</a>
-	<div class="page">
-		<header class="hero" id="top">
+	<a class="skip-link" href="#main">Skip to content</a>
+	<div class="page" id="top">
+		<header class="site-header">
+			<a class="site-header__name" href="#top" aria-label="Robert Neal, back to the top"><img src="img/face-80.webp" width="80" height="80" alt=""><span>Robert Neal</span></a>
 			<nav class="site-nav" aria-label="Main">
-				<a class="site-nav__name" href="#top">Robert Neal</a>
-				<div class="site-nav__links"><a href="#projects">Projects</a><a href="#about">About</a><a href="#books">Books</a></div>
+				<a href="#projects">Projects</a>
+				<a href="#about">About</a>
+				<a href="#books">Books</a>
+				<a class="site-nav__resume" href="Robert_Neal_Resume.pdf" target="_blank" rel="noopener">Resume<span class="unseen"> (opens in a new tab)</span></a>
 			</nav>
+		</header>
+
+		<main id="main" tabindex="-1">
+		<section class="hero" aria-labelledby="hero-title">
 			<div class="hero__inner">
 				<div class="hero__words">
 					<p class="hero__greeting" data-in="rise">Hi, I’m Robert.</p>
-					<h1 class="hero__title" data-in="rise" data-d="1">I build products and know how to market them.</h1>
-					<p class="hero__intro" data-in="rise" data-d="2">I’m a senior Product Engineer with over <span data-years-since="2017-02">9+</span> years of TypeScript, React and Node.js experience. I’ve worked at companies like Vanguard, Daxko, Wolters Kluwer and a Web3 startup backed by a16z.</p>
+					<h1 class="hero__title" id="hero-title" data-in="rise" data-d="1">I design, build and market digital products and experiences.</h1>
+					<p class="hero__intro" data-in="rise" data-d="2">I’m a <span data-fact="role">Senior Product Engineer</span> with over <span data-years-since="2017-02">9+</span> years of TypeScript, React and Node.js experience. I’ve worked at companies like Vanguard, Daxko, Wolters Kluwer and a Web3 startup backed by a16z.</p>
 					<div class="hero__actions">
 						<a class="btn" data-in="rise" data-d="3" href="Robert_Neal_Resume.pdf" target="_blank" rel="noopener">View my resume<span class="unseen"> (opens in a new tab)</span></a>
 						<div class="hero__links" data-in="rise" data-d="4">
 							<a href="https://www.linkedin.com/in/robertneal3/" target="_blank" rel="noopener"><span class="hero__label">LinkedIn</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"></path></svg><span class="unseen"> (opens in a new tab)</span><span class="hero__handle">robertneal3</span></a>
 							<a href="https://github.com/robneal" target="_blank" rel="noopener"><span class="hero__label">GitHub</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"></path></svg><span class="unseen"> (opens in a new tab)</span><span class="hero__handle">robneal</span></a>
-							<a href="#contact" data-email hidden><span class="hero__label">Email</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"></path></svg><span class="hero__handle" data-email-text></span></a>
+							<a href="mailto:robneal28@gmail.com" data-email><span class="hero__label">Email</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"></path></svg><span class="hero__handle" data-email-text>robneal28@gmail.com</span></a>
 						</div>
 					</div>
 				</div>
 				<div class="hero__figure" data-in="sit" data-d="2"><img src="img/robert-neal-931.webp" srcset="img/robert-neal-560.webp 560w, img/robert-neal-931.webp 931w" sizes="(max-width: 699px) 112vw, (max-width: 1039px) 38vw, min(31vw, 460px)" width="931" height="1880" alt="Robert Neal, smiling, in a white T-shirt and jeans" fetchpriority="high"></div>
 			</div>
-			<div class="hero__books" data-in="sit" data-d="4">
-				<div class="volume">
+			<section class="hero__books" data-in="sit" data-d="4">
+				<figure class="volume">
 					<div class="volume__object">
 						<img class="volume__spine" src="img/hero-books/patterns-of-marketing-spine.webp" width="15" height="560" alt="">
 						<img class="volume__cover" src="img/hero-books/patterns-of-marketing.webp" width="361" height="560" alt="Patterns of Marketing, a book by Robert Neal">
 					</div>
 					<p class="volume__label">Coming soon</p>
-				</div>
+				</figure>
 				<!-- When Patterns of Marketing is out, give it a link and the same three parts as this one. -->
 				<a class="volume volume--open" href="https://www.parablesofthemind.com/stories/the-river-and-the-ridge" target="_blank" rel="noopener">
 					<div class="volume__object">
@@ -130,65 +105,59 @@
 					</div>
 					<p class="volume__label"><span>Available now</span><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"></path></svg><span class="unseen"> (opens in a new tab)</span></p>
 				</a>
-			</div>
-		</header>
+			</section>
+		</section>
 
-		<section class="projects" id="projects">
+		<section class="projects" id="projects" aria-labelledby="projects-title">
 			<div class="projects__top">
 				<div class="projects__words">
-					<h2 class="projects__title" data-in="rise">Some things I’m building right now</h2>
-					<p class="projects__intro" data-in="rise" data-d="1">I design, build and market all of them.<span class="projects__hint"> Explore each project to learn more.</span></p>
+					<h2 class="projects__title" id="projects-title" data-in="rise">Some things I’m building right now</h2>
+					<p class="projects__intro" data-in="rise" data-d="1">I design, build and market all of them. Explore each project to learn more.</p>
 				</div>
 				<div class="projects__legs" aria-hidden="true"></div>
 			</div>
-			<div class="projects__list">
-				<a class="project" data-in="rise" data-d="0" href="https://www.patternsofmarketing.com" target="_blank" rel="noopener">
+			<section class="projects__list">
+				<article class="project" data-in="rise" data-d="0">
 					<div class="project__window">
-						<div class="project__bar">
-							<span class="project__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+						<div class="project__bar" aria-hidden="true">
+							<span class="project__dots"><i></i><i></i><i></i></span>
 							<span class="project__address">patternsofmarketing.com</span>
 							<span class="project__out"><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"></path></svg></span>
 						</div>
 						<div class="project__view"><img src="img/projects/patterns-of-marketing.webp" width="980" height="1430" alt="The Patterns of Marketing landing page" loading="lazy" style="--look: 3.2s"></div>
 					</div>
-					<div>
-						<h3 class="project__name">Patterns of Marketing <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"></path></svg><span class="unseen"> (opens in a new tab)</span></h3>
-						<p class="project__about">My consulting practice. Eight patterns that help founders find where their marketing is stuck.</p>
-					</div>
-				</a>
-				<a class="project" data-in="rise" data-d="1" href="https://www.frogbudget.com" target="_blank" rel="noopener">
+					<h3 class="project__name"><a class="project__link" href="https://www.patternsofmarketing.com" target="_blank" rel="noopener">Patterns of Marketing <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"></path></svg><span class="unseen"> (opens in a new tab)</span></a></h3>
+					<p class="project__about">My consulting practice. Eight patterns that help founders find where their marketing is stuck.</p>
+				</article>
+				<article class="project" data-in="rise" data-d="1">
 					<div class="project__window">
-						<div class="project__bar">
-							<span class="project__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+						<div class="project__bar" aria-hidden="true">
+							<span class="project__dots"><i></i><i></i><i></i></span>
 							<span class="project__address">frogbudget.com</span>
 							<span class="project__out"><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"></path></svg></span>
 						</div>
 						<div class="project__view"><img src="img/projects/frog-budget.webp" width="980" height="2010" alt="The Frog Budget landing page" loading="lazy" style="--look: 4.6s"></div>
 					</div>
-					<div>
-						<h3 class="project__name">Frog Budget <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"></path></svg><span class="unseen"> (opens in a new tab)</span></h3>
-						<p class="project__about">A budgeting app that plans your paycheck before you spend it. Give it a try, it's free to use, no payment method or bank login required.</p>
-					</div>
-				</a>
-				<a class="project" data-in="rise" data-d="2" href="https://www.parablesofthemind.com" target="_blank" rel="noopener">
+					<h3 class="project__name"><a class="project__link" href="https://www.frogbudget.com" target="_blank" rel="noopener">Frog Budget <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"></path></svg><span class="unseen"> (opens in a new tab)</span></a></h3>
+					<p class="project__about">A budgeting app that plans your paycheck before you spend it. Give it a try, it’s free to use, no payment method or bank login required.</p>
+				</article>
+				<article class="project" data-in="rise" data-d="2">
 					<div class="project__window">
-						<div class="project__bar">
-							<span class="project__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+						<div class="project__bar" aria-hidden="true">
+							<span class="project__dots"><i></i><i></i><i></i></span>
 							<span class="project__address">parablesofthemind.com</span>
 							<span class="project__out"><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"></path></svg></span>
 						</div>
 						<div class="project__view"><img src="img/projects/parables-of-the-mind.webp" width="980" height="1260" alt="The Parables of the Mind landing page" loading="lazy" style="--look: 2.8s"></div>
 					</div>
-					<div>
-						<h3 class="project__name">Parables of the Mind <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"></path></svg><span class="unseen"> (opens in a new tab)</span></h3>
-						<p class="project__about">Short, illustrated stories about our patterns of thinking, feeling, being, and relating, made for the inner child in all of us.</p>
-					</div>
-				</a>
-			</div>
+					<h3 class="project__name"><a class="project__link" href="https://www.parablesofthemind.com" target="_blank" rel="noopener">Parables of the Mind <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"></path></svg><span class="unseen"> (opens in a new tab)</span></a></h3>
+					<p class="project__about">Short, illustrated stories about our patterns of thinking, feeling, being, and relating, made for the inner child in all of us.</p>
+				</article>
+			</section>
 		</section>
 
-		<section class="skills" id="skills">
-			<h2 class="skills__title" data-in="rise">What I do</h2>
+		<section class="skills" id="skills" aria-labelledby="skills-title">
+			<h2 class="skills__title" id="skills-title" data-in="rise">What I do</h2>
 			<div class="skills__grid">
 				<div class="skill skill--engineering" data-in="wipe">
 					<h3 class="skill__name">Full-stack software engineering</h3>
@@ -215,19 +184,22 @@
 			</div>
 		</section>
 
-		<section class="about" id="about">
+		<section class="about" id="about" aria-labelledby="about-title">
 			<div class="about__words" data-in="rise">
-				<h2 class="about__title">About me</h2>
-				<p class="about__lead"><span class="said" data-at="0.18" data-part="About me">I studied information technology at Rutgers, with a minor in entrepreneurship, where I helped run RISE Weekend, a 36-hour startup competition.</span></p>
+				<header class="about__top">
+					<h2 class="about__title" id="about-title">About me</h2>
+					<button class="about__listen" type="button" hidden><span class="about__play"><svg class="listen-icon" viewBox="0 0 20 20" aria-hidden="true"><path class="listen-icon__play" d="M5 2.5v15L18 10z"></path><path class="listen-icon__pause" d="M4 3h4.5v14H4zM11.5 3H16v14h-4.5z"></path></svg></span><span class="about__verb">Listen</span><span class="unseen"> to About me</span><span class="about__length">2 min</span></button>
+				</header>
+				<p class="about__lead"><span class="said" data-at="0.18" data-part="About me">I studied information technology at <span data-fact="school">Rutgers</span>, with a minor in entrepreneurship, where I helped run RISE Weekend, a 36-hour startup competition.</span></p>
 				<p><span class="said" data-at="9.61">After graduation I worked as an engineer at a medical publisher, a big investment company, a crypto startup and a fitness platform.</span> <span class="said" data-at="17.66">I also run my own marketing consultancy, to help others solve the right problem.</span></p>
 				<p><span class="said" data-at="23.29">Outside of work I enjoy salsa dancing, figure drawing, painting, psychology, teaching, volunteering and comedy (standup and improv).</span></p>
 				<div class="listen">
 					<div class="listen__player" hidden>
-						<div class="listen__rail"><i class="listen__done"></i><input class="listen__seek" type="range" min="0" max="122" step="1" value="0" aria-label="Place in the recording"></div>
+						<div class="listen__rail"><i class="listen__done"></i><label class="unseen" for="listen-seek">Place in the recording</label><input class="listen__seek" id="listen-seek" type="range" min="0" max="122" step="1" value="0" autocomplete="off"></div>
 						<img class="listen__rider" src="img/robert-neal-160.webp" width="160" height="323" alt="" loading="lazy">
 						<div class="listen__parts"></div>
 						<div class="listen__top">
-							<p class="listen__what"><b class="listen__part">Listen along</b><span class="listen__time">2 min listen, 5 parts, read by an AI voice</span></p>
+							<p class="listen__what"><b class="listen__part">Listen along</b><span class="listen__time">2 min, in an AI voice</span></p>
 							<div class="listen__voice" aria-hidden="true"></div>
 						</div>
 						<div class="listen__row">
@@ -244,31 +216,31 @@
 					<audio class="listen__audio" src="audio/about-me.mp3" data-length="121.90" preload="none" controls></audio>
 				</div>
 			</div>
-			<ul class="about__jobs" data-in="rise" data-d="1">
+			<ul class="about__jobs" role="list" data-in="rise" data-d="1">
 				<li class="job">
 					<div class="job__top">
-						<h3 class="job__title"><span class="said" data-at="32.83" data-part="Daxko">Daxko, tech lead for SugarWOD <span class="job__dates">2022 to 2026</span></span></h3>
+						<div class="job__head said" data-at="32.83" data-part="Daxko"><h3 class="job__title">Daxko</h3><p class="job__role">Tech Lead for SugarWOD, <span class="job__dates">2022 to 2026</span></p></div>
 						<button class="job__listen" type="button" data-listen-from hidden><svg class="listen-icon" viewBox="0 0 20 20" aria-hidden="true"><path class="listen-icon__play" d="M5 2.5v15L18 10z"></path><path class="listen-icon__pause" d="M4 3h4.5v14H4zM11.5 3H16v14h-4.5z"></path></svg><span class="unseen">Listen from Daxko</span></button>
 					</div>
 					<p class="job__about"><span class="said" data-at="39.75">Led the web app and Node.js backend for a platform with 1.2M+ registered athletes and 30,000+ gyms.</span> <span class="said" data-at="47.97">Worked with DevOps to move it from Heroku to Kubernetes.</span> <span class="said" data-at="52.13">Mentored two developers, and one is now a senior engineer.</span></p>
 				</li>
 				<li class="job">
 					<div class="job__top">
-						<h3 class="job__title"><span class="said" data-at="57.21" data-part="Mem Protocol">Mem Protocol <span class="job__dates">2021 to 2022</span></span></h3>
+						<div class="job__head said" data-at="57.21" data-part="Mem Protocol"><h3 class="job__title">Mem Protocol</h3><p class="job__role">Senior Front-End Engineer, <span class="job__dates">2021 to 2022</span></p></div>
 						<button class="job__listen" type="button" data-listen-from hidden><svg class="listen-icon" viewBox="0 0 20 20" aria-hidden="true"><path class="listen-icon__play" d="M5 2.5v15L18 10z"></path><path class="listen-icon__pause" d="M4 3h4.5v14H4zM11.5 3H16v14h-4.5z"></path></svg><span class="unseen">Listen from Mem Protocol</span></button>
 					</div>
 					<p class="job__about"><span class="said" data-at="61.80">Owned the Next.js and GraphQL front end of a Web3 Q&amp;A app and decentralized identity platform, and worked on its Solidity contracts on Polygon.</span> <span class="said" data-at="74.08">The demos I built helped secure a $3.1M seed round led by a16z.</span></p>
 				</li>
 				<li class="job">
 					<div class="job__top">
-						<h3 class="job__title"><span class="said" data-at="80.74" data-part="Vanguard">Vanguard <span class="job__dates">2019 to 2021</span></span></h3>
+						<div class="job__head said" data-at="80.74" data-part="Vanguard"><h3 class="job__title">Vanguard</h3><p class="job__role">Software Engineer, <span class="job__dates">2019 to 2021</span></p></div>
 						<button class="job__listen" type="button" data-listen-from hidden><svg class="listen-icon" viewBox="0 0 20 20" aria-hidden="true"><path class="listen-icon__play" d="M5 2.5v15L18 10z"></path><path class="listen-icon__pause" d="M4 3h4.5v14H4zM11.5 3H16v14h-4.5z"></path></svg><span class="unseen">Listen from Vanguard</span></button>
 					</div>
 					<p class="job__about"><span class="said" data-at="84.50">Built the UI and APIs that teams across the company used to launch A/B tests.</span> <span class="said" data-at="89.88">Created Dexter, a command-line tool that handled compliant CI/CD and AWS deployments for 15+ teams.</span> <span class="said" data-at="97.90">Shipped design system components, and UI on Vanguard’s highest-traffic pages.</span></p>
 				</li>
 				<li class="job">
 					<div class="job__top">
-						<h3 class="job__title"><span class="said" data-at="104.16" data-part="Wolters Kluwer">Wolters Kluwer <span class="job__dates">2017 to 2019</span></span></h3>
+						<div class="job__head said" data-at="104.16" data-part="Wolters Kluwer"><h3 class="job__title">Wolters Kluwer</h3><p class="job__role">Front-End Web Developer, <span class="job__dates">2017 to 2019</span></p></div>
 						<button class="job__listen" type="button" data-listen-from hidden><svg class="listen-icon" viewBox="0 0 20 20" aria-hidden="true"><path class="listen-icon__play" d="M5 2.5v15L18 10z"></path><path class="listen-icon__pause" d="M4 3h4.5v14H4zM11.5 3H16v14h-4.5z"></path></svg><span class="unseen">Listen from Wolters Kluwer</span></button>
 					</div>
 					<p class="job__about"><span class="said" data-at="108.25">Moved NursingCenter.com to a component library with its own style guide, and rewrote the CSS.</span> <span class="said" data-at="115.01">Designed and built the UI components with UX designers, .NET developers and product managers.</span></p>
@@ -276,14 +248,14 @@
 			</ul>
 		</section>
 
-		<section class="books" id="books">
-			<div class="books__top">
-				<div data-in="rise">
-					<h2 class="books__title">My favorite books</h2>
-					<p class="books__intro">I love to learn and practically devour knowledge. These are the twelve books I feel have had the most impact on my life.</p>
+		<section class="books" id="books" aria-labelledby="books-title">
+			<section class="books__top">
+				<header class="books__words" data-in="rise">
+					<h2 class="books__title" id="books-title">My recommended books</h2>
+					<p class="books__intro">I love to learn and practically devour knowledge. These are some books I’d recommend everyone read (in order).</p>
 					<a class="books__invite" href="https://www.patternsofmarketing.com/books" target="_blank" rel="noopener"><span>Interested in marketing specifically?</span><b>Explore my recommended marketing books</b><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"></path></svg><span class="unseen"> (opens in a new tab)</span></a>
 					<a class="books__invite" href="https://www.parablesofthemind.com" target="_blank" rel="noopener"><span>Trying to understand your own mind?</span><b>Read Parables of the Mind</b><svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6 4h10v10"></path></svg><span class="unseen"> (opens in a new tab)</span></a>
-				</div>
+				</header>
 				<div class="open-book" data-in="rise" data-d="1">
 					<div class="open-book__stage">
 						<div class="open-book__object">
@@ -291,7 +263,7 @@
 							<img class="open-book__cover" src="img/booklist/switch.webp" width="333" height="500" alt="Cover of Switch" loading="lazy">
 						</div>
 					</div>
-					<div aria-live="polite">
+					<div class="open-book__words">
 						<p class="open-book__number">1</p>
 						<h3 class="open-book__title">Switch</h3>
 						<p class="open-book__author">Chip Heath and Dan Heath</p>
@@ -303,87 +275,163 @@
 						<p class="open-book__note">As an Amazon Associate I earn from qualifying purchases.</p>
 					</div>
 				</div>
-			</div>
-			<ol class="books__shelf" data-in-group aria-label="My favorite books, in order">
-				<li class="spine-slot">
-					<a class="spine" data-in="shelf" data-d="0" style="--w: 84; --h: 316; --f: 40" href="https://link.amazon/B0hPSMnpO" target="_blank" rel="sponsored noopener" data-read="https://link.amazon/B0hPSMnpO" data-listen="https://www.audible.com/pd/Switch-Audiobook/B0035C6SMO?source_code=ASSGB149080119000H&amp;share_location=pdp" data-author="Chip Heath and Dan Heath" data-about="Why change is hard, and how to make it easier for yourself and for other people." data-cover="img/booklist/switch.webp">
+			</section>
+			<ol class="books__shelf" role="list" data-in-group aria-label="My recommended books, in order">
+				<li class="spine-slot" style="--w: 84; --h: 316; --f: 40">
+					<button class="spine" type="button" data-in="shelf" data-d="0" data-cover="img/booklist/switch.webp">
 						<span class="spine__title">Switch</span>
-						<span class="spine__number">1</span>
-					</a>
+						<span class="spine__number" aria-hidden="true">1</span>
+					</button>
+					<p class="book-facts">Switch, by <span class="book-facts__author">Chip Heath and Dan Heath</span>.</p>
+					<p class="book-facts book-facts__about">Why change is hard, and how to make it easier for yourself and for other people.</p>
+					<p class="book-facts"><a data-way="read" href="https://link.amazon/B0hPSMnpO" target="_blank" rel="sponsored noopener">Read Switch (opens in a new tab)</a> <a data-way="listen" href="https://www.audible.com/pd/Switch-Audiobook/B0035C6SMO?source_code=ASSGB149080119000H&amp;share_location=pdp" target="_blank" rel="sponsored noopener">Listen to Switch (opens in a new tab)</a></p>
 				</li>
-				<li class="spine-slot">
-					<a class="spine spine--light" data-in="shelf" data-d="1" style="--w: 72; --h: 286; --f: 30" href="https://link.amazon/B04lRuKAv" target="_blank" rel="sponsored noopener" data-read="https://link.amazon/B04lRuKAv" data-listen="https://www.audible.com/pd/The-ONE-Thing-Audiobook/B00FPMTFRM?source_code=ASSGB149080119000H&amp;share_location=pdp" data-author="Gary Keller and Jay Papasan" data-about="Find the one thing that makes everything else easier, then protect the time for it." data-cover="img/booklist/the-one-thing.webp">
+				<li class="spine-slot" style="--w: 72; --h: 286; --f: 30">
+					<button class="spine spine--light" type="button" data-in="shelf" data-d="1" data-cover="img/booklist/the-one-thing.webp">
 						<span class="spine__title">The One Thing</span>
-						<span class="spine__number">2</span>
-					</a>
+						<span class="spine__number" aria-hidden="true">2</span>
+					</button>
+					<p class="book-facts">The One Thing, by <span class="book-facts__author">Gary Keller and Jay Papasan</span>.</p>
+					<p class="book-facts book-facts__about">Find the one thing that makes everything else easier, then protect the time for it.</p>
+					<p class="book-facts"><a data-way="read" href="https://link.amazon/B04lRuKAv" target="_blank" rel="sponsored noopener">Read The One Thing (opens in a new tab)</a> <a data-way="listen" href="https://www.audible.com/pd/The-ONE-Thing-Audiobook/B00FPMTFRM?source_code=ASSGB149080119000H&amp;share_location=pdp" target="_blank" rel="sponsored noopener">Listen to The One Thing (opens in a new tab)</a></p>
 				</li>
-				<li class="spine-slot">
-					<a class="spine spine--deep" data-in="shelf" data-d="2" style="--w: 98; --h: 344; --f: 44" href="https://link.amazon/B0iRzItuZ" target="_blank" rel="sponsored noopener" data-read="https://link.amazon/B0iRzItuZ" data-listen="" data-author="James E. Alcock" data-about="How your mind builds what it believes, and why a belief can feel true when it isn’t." data-cover="img/booklist/belief.webp">
+				<li class="spine-slot" style="--w: 98; --h: 344; --f: 44">
+					<button class="spine spine--deep" type="button" data-in="shelf" data-d="2" data-cover="img/booklist/belief.webp">
 						<span class="spine__title">Belief</span>
-						<span class="spine__number">3</span>
-					</a>
+						<span class="spine__number" aria-hidden="true">3</span>
+					</button>
+					<p class="book-facts">Belief, by <span class="book-facts__author">James E. Alcock</span>.</p>
+					<p class="book-facts book-facts__about">How your mind builds what it believes, and why a belief can feel true when it isn’t.</p>
+					<p class="book-facts"><a data-way="read" href="https://link.amazon/B0iRzItuZ" target="_blank" rel="sponsored noopener">Read Belief (opens in a new tab)</a></p>
 				</li>
-				<li class="spine-slot">
-					<a class="spine spine--mist" data-in="shelf" data-d="3" style="--w: 76; --h: 330; --f: 17.5" href="https://link.amazon/B01rTkV6d" target="_blank" rel="sponsored noopener" data-read="https://link.amazon/B01rTkV6d" data-listen="https://www.audible.com/pd/A-Brief-History-of-Intelligence-Audiobook/B0BCC513XT?source_code=ASSGB149080119000H&amp;share_location=pdp" data-author="Max Bennett" data-about="How brains evolved, from the first worms to us, and what that says about AI." data-cover="img/booklist/brief-history-of-intelligence.webp">
+				<li class="spine-slot" style="--w: 76; --h: 330; --f: 17.5">
+					<button class="spine spine--mist" type="button" data-in="shelf" data-d="3" data-cover="img/booklist/brief-history-of-intelligence.webp">
 						<span class="spine__title">A Brief History of Intelligence</span>
-						<span class="spine__number">4</span>
-					</a>
+						<span class="spine__number" aria-hidden="true">4</span>
+					</button>
+					<p class="book-facts">A Brief History of Intelligence, by <span class="book-facts__author">Max Bennett</span>.</p>
+					<p class="book-facts book-facts__about">How brains evolved, from the first worms to us, and what that says about AI.</p>
+					<p class="book-facts"><a data-way="read" href="https://link.amazon/B01rTkV6d" target="_blank" rel="sponsored noopener">Read A Brief History of Intelligence (opens in a new tab)</a> <a data-way="listen" href="https://www.audible.com/pd/A-Brief-History-of-Intelligence-Audiobook/B0BCC513XT?source_code=ASSGB149080119000H&amp;share_location=pdp" target="_blank" rel="sponsored noopener">Listen to A Brief History of Intelligence (opens in a new tab)</a></p>
 				</li>
-				<li class="spine-slot">
-					<a class="spine" data-in="shelf" data-d="4" style="--w: 76; --h: 326; --f: 20" href="https://link.amazon/B005wE0j6" target="_blank" rel="sponsored noopener" data-read="https://link.amazon/B005wE0j6" data-listen="https://www.audible.com/pd/The-Happiness-Hypothesis-Audiobook/B0GL9B8GS2?source_code=ASSGB149080119000H&amp;share_location=pdp" data-author="Jonathan Haidt" data-about="Ten old ideas about happiness, checked against modern psychology." data-cover="img/booklist/happiness-hypothesis.webp">
+				<li class="spine-slot" style="--w: 76; --h: 326; --f: 20">
+					<button class="spine" type="button" data-in="shelf" data-d="4" data-cover="img/booklist/happiness-hypothesis.webp">
 						<span class="spine__title">The Happiness Hypothesis</span>
-						<span class="spine__number">5</span>
-					</a>
+						<span class="spine__number" aria-hidden="true">5</span>
+					</button>
+					<p class="book-facts">The Happiness Hypothesis, by <span class="book-facts__author">Jonathan Haidt</span>.</p>
+					<p class="book-facts book-facts__about">Ten old ideas about happiness, checked against modern psychology.</p>
+					<p class="book-facts"><a data-way="read" href="https://link.amazon/B005wE0j6" target="_blank" rel="sponsored noopener">Read The Happiness Hypothesis (opens in a new tab)</a> <a data-way="listen" href="https://www.audible.com/pd/The-Happiness-Hypothesis-Audiobook/B0GL9B8GS2?source_code=ASSGB149080119000H&amp;share_location=pdp" target="_blank" rel="sponsored noopener">Listen to The Happiness Hypothesis (opens in a new tab)</a></p>
 				</li>
-				<li class="spine-slot">
-					<a class="spine spine--light" data-in="shelf" data-d="5" style="--w: 58; --h: 268; --f: 21" href="https://www.amazon.com/dp/0593854039?tag=patternsofmar-20" target="_blank" rel="sponsored noopener" data-read="https://www.amazon.com/dp/0593854039?tag=patternsofmar-20" data-listen="https://www.amazon.com/dp/B0DNLM1DHD?tag=patternsofmar-20" data-author="Nick Maggiulli" data-about="Six levels of wealth, and why what works on one level stops working on the next." data-cover="img/booklist/wealth-ladder.webp">
+				<li class="spine-slot" style="--w: 58; --h: 268; --f: 21">
+					<button class="spine spine--light" type="button" data-in="shelf" data-d="5" data-cover="img/booklist/wealth-ladder.webp">
 						<span class="spine__title">The Wealth Ladder</span>
-						<span class="spine__number">6</span>
-					</a>
+						<span class="spine__number" aria-hidden="true">6</span>
+					</button>
+					<p class="book-facts">The Wealth Ladder, by <span class="book-facts__author">Nick Maggiulli</span>.</p>
+					<p class="book-facts book-facts__about">Six levels of wealth, and why what works on one level stops working on the next.</p>
+					<p class="book-facts"><a data-way="read" href="https://www.amazon.com/dp/0593854039?tag=patternsofmar-20" target="_blank" rel="sponsored noopener">Read The Wealth Ladder (opens in a new tab)</a> <a data-way="listen" href="https://www.amazon.com/dp/B0DNLM1DHD?tag=patternsofmar-20" target="_blank" rel="sponsored noopener">Listen to The Wealth Ladder (opens in a new tab)</a></p>
 				</li>
-				<li class="spine-slot">
-					<a class="spine spine--deep" data-in="shelf" data-d="6" style="--w: 70; --h: 300; --f: 24" href="https://www.amazon.com/dp/0674272315?tag=patternsofmar-20" target="_blank" rel="sponsored noopener" data-read="https://www.amazon.com/dp/0674272315?tag=patternsofmar-20" data-listen="" data-author="Robert Kegan" data-about="Adults keep growing in stages. Each one is a new balance between belonging and being your own person." data-cover="img/booklist/evolving-self.webp">
+				<li class="spine-slot" style="--w: 70; --h: 300; --f: 24">
+					<button class="spine spine--deep" type="button" data-in="shelf" data-d="6" data-cover="img/booklist/evolving-self.webp">
 						<span class="spine__title">The Evolving Self</span>
-						<span class="spine__number">7</span>
-					</a>
+						<span class="spine__number" aria-hidden="true">7</span>
+					</button>
+					<p class="book-facts">The Evolving Self, by <span class="book-facts__author">Robert Kegan</span>.</p>
+					<p class="book-facts book-facts__about">Adults keep growing in stages. Each one is a new balance between belonging and being your own person.</p>
+					<p class="book-facts"><a data-way="read" href="https://www.amazon.com/dp/0674272315?tag=patternsofmar-20" target="_blank" rel="sponsored noopener">Read The Evolving Self (opens in a new tab)</a></p>
 				</li>
-				<li class="spine-slot">
-					<a class="spine spine--mist" data-in="shelf" data-d="7" style="--w: 74; --h: 306; --f: 18.5" href="https://www.amazon.com/dp/189200528X?tag=patternsofmar-20" target="_blank" rel="sponsored noopener" data-read="https://www.amazon.com/dp/189200528X?tag=patternsofmar-20" data-listen="https://www.amazon.com/dp/B00TKMBJKE?tag=patternsofmar-20" data-author="Marshall B. Rosenberg" data-about="How to say what you feel and need without blaming anybody, and hear the same from them." data-cover="img/booklist/nonviolent-communication.webp">
+				<li class="spine-slot" style="--w: 74; --h: 306; --f: 18.5">
+					<button class="spine spine--mist" type="button" data-in="shelf" data-d="7" data-cover="img/booklist/nonviolent-communication.webp">
 						<span class="spine__title">Nonviolent Communication</span>
-						<span class="spine__number">8</span>
-					</a>
+						<span class="spine__number" aria-hidden="true">8</span>
+					</button>
+					<p class="book-facts">Nonviolent Communication, by <span class="book-facts__author">Marshall B. Rosenberg</span>.</p>
+					<p class="book-facts book-facts__about">How to say what you feel and need without blaming anybody, and hear the same from them.</p>
+					<p class="book-facts"><a data-way="read" href="https://www.amazon.com/dp/189200528X?tag=patternsofmar-20" target="_blank" rel="sponsored noopener">Read Nonviolent Communication (opens in a new tab)</a> <a data-way="listen" href="https://www.amazon.com/dp/B00TKMBJKE?tag=patternsofmar-20" target="_blank" rel="sponsored noopener">Listen to Nonviolent Communication (opens in a new tab)</a></p>
 				</li>
-				<li class="spine-slot">
-					<a class="spine" data-in="shelf" data-d="8" style="--w: 60; --h: 300; --f: 14.5" href="https://www.amazon.com/dp/B0D66H733H?tag=patternsofmar-20" target="_blank" rel="sponsored noopener" data-read="https://www.amazon.com/dp/B0D66H733H?tag=patternsofmar-20" data-listen="https://www.amazon.com/dp/B0DB2LX6QB?tag=patternsofmar-20" data-author="Billy Broas with Tiago Forte" data-about="The one question to answer to win customers, without gimmicks or hype." data-cover="img/booklist/simple-marketing.webp">
+				<li class="spine-slot" style="--w: 60; --h: 300; --f: 14.5">
+					<button class="spine" type="button" data-in="shelf" data-d="8" data-cover="img/booklist/simple-marketing.webp">
 						<span class="spine__title">Simple Marketing for Smart People</span>
-						<span class="spine__number">9</span>
-					</a>
+						<span class="spine__number" aria-hidden="true">9</span>
+					</button>
+					<p class="book-facts">Simple Marketing for Smart People, by <span class="book-facts__author">Billy Broas with Tiago Forte</span>.</p>
+					<p class="book-facts book-facts__about">The one question to answer to win customers, without gimmicks or hype.</p>
+					<p class="book-facts"><a data-way="read" href="https://www.amazon.com/dp/B0D66H733H?tag=patternsofmar-20" target="_blank" rel="sponsored noopener">Read Simple Marketing for Smart People (opens in a new tab)</a> <a data-way="listen" href="https://www.amazon.com/dp/B0DB2LX6QB?tag=patternsofmar-20" target="_blank" rel="sponsored noopener">Listen to Simple Marketing for Smart People (opens in a new tab)</a></p>
 				</li>
-				<li class="spine-slot">
-					<a class="spine spine--light" data-in="shelf" data-d="9" style="--w: 74; --h: 314; --f: 27" href="https://www.amazon.com/dp/0470182024?tag=patternsofmar-20" target="_blank" rel="sponsored noopener" data-read="https://www.amazon.com/dp/0470182024?tag=patternsofmar-20" data-listen="https://www.amazon.com/dp/B0014WYZYA?tag=patternsofmar-20" data-author="Michael Masterson" data-about="The four stages a business goes through on the way to $100 million, and what to do in each." data-cover="img/booklist/ready-fire-aim.webp">
+				<li class="spine-slot" style="--w: 74; --h: 314; --f: 27">
+					<button class="spine spine--light" type="button" data-in="shelf" data-d="9" data-cover="img/booklist/ready-fire-aim.webp">
 						<span class="spine__title">Ready, Fire, Aim</span>
-						<span class="spine__number">10</span>
-					</a>
+						<span class="spine__number" aria-hidden="true">10</span>
+					</button>
+					<p class="book-facts">Ready, Fire, Aim, by <span class="book-facts__author">Michael Masterson</span>.</p>
+					<p class="book-facts book-facts__about">The four stages a business goes through on the way to $100 million, and what to do in each.</p>
+					<p class="book-facts"><a data-way="read" href="https://www.amazon.com/dp/0470182024?tag=patternsofmar-20" target="_blank" rel="sponsored noopener">Read Ready, Fire, Aim (opens in a new tab)</a> <a data-way="listen" href="https://www.amazon.com/dp/B0014WYZYA?tag=patternsofmar-20" target="_blank" rel="sponsored noopener">Listen to Ready, Fire, Aim (opens in a new tab)</a></p>
 				</li>
-				<li class="spine-slot">
-					<a class="spine spine--deep spine--audio" data-in="shelf" data-d="10" style="--w: 58; --h: 262; --f: 16" href="https://link.amazon/B07E9HR5t" target="_blank" rel="sponsored noopener" data-read="" data-listen="https://link.amazon/B07E9HR5t" data-author="Roberta H. Anding" data-about="A 36-lecture Great Courses class on what food does in your body, and how to spot health scams." data-cover="img/booklist/nutrition-made-clear.webp">
+				<li class="spine-slot" style="--w: 58; --h: 262; --f: 16">
+					<button class="spine spine--deep spine--audio" type="button" data-in="shelf" data-d="10" data-cover="img/booklist/nutrition-made-clear.webp">
 						<svg class="spine__audio" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 12.5V10a7 7 0 0 1 14 0v2.5"></path><path d="M3 11.5h3v5.5H4.5A1.5 1.5 0 0 1 3 15.5zM17 11.5h-3v5.5h1.5a1.5 1.5 0 0 0 1.5-1.5z" fill="currentColor"></path></svg><span class="spine__title">Nutrition Made Clear</span>
-						<span class="spine__number">11</span>
-					</a>
+						<span class="spine__number" aria-hidden="true">11</span>
+					</button>
+					<p class="book-facts">Nutrition Made Clear, by <span class="book-facts__author">Roberta H. Anding</span>.</p>
+					<p class="book-facts book-facts__about">A 36-lecture Great Courses class on what food does in your body, and how to spot health scams.</p>
+					<p class="book-facts"><a data-way="listen" href="https://link.amazon/B07E9HR5t" target="_blank" rel="sponsored noopener">Listen to Nutrition Made Clear (opens in a new tab)</a></p>
 				</li>
-				<li class="spine-slot">
-					<a class="spine spine--mist" data-in="shelf" data-d="11" style="--w: 84; --h: 348; --f: 14.5" href="https://www.amazon.com/dp/1451639619?tag=patternsofmar-20" target="_blank" rel="sponsored noopener" data-read="https://www.amazon.com/dp/1451639619?tag=patternsofmar-20" data-listen="https://www.amazon.com/dp/B086DD5KSJ?tag=patternsofmar-20" data-author="Stephen R. Covey" data-about="The classic on running your own life before you try to lead anybody else." data-cover="img/booklist/seven-habits.webp">
+				<li class="spine-slot" style="--w: 84; --h: 348; --f: 14.5">
+					<button class="spine spine--mist" type="button" data-in="shelf" data-d="11" data-cover="img/booklist/seven-habits.webp">
 						<span class="spine__title">The 7 Habits of Highly Effective People</span>
-						<span class="spine__number">12</span>
-					</a>
+						<span class="spine__number" aria-hidden="true">12</span>
+					</button>
+					<p class="book-facts">The 7 Habits of Highly Effective People, by <span class="book-facts__author">Stephen R. Covey</span>.</p>
+					<p class="book-facts book-facts__about">The classic on running your own life before you try to lead anybody else.</p>
+					<p class="book-facts"><a data-way="read" href="https://www.amazon.com/dp/1451639619?tag=patternsofmar-20" target="_blank" rel="sponsored noopener">Read The 7 Habits of Highly Effective People (opens in a new tab)</a> <a data-way="listen" href="https://www.amazon.com/dp/B086DD5KSJ?tag=patternsofmar-20" target="_blank" rel="sponsored noopener">Listen to The 7 Habits of Highly Effective People (opens in a new tab)</a></p>
+				</li>
+				<li class="spine-slot" style="--w: 64; --h: 296; --f: 32">
+					<button class="spine" type="button" data-in="shelf" data-d="12" data-cover="img/booklist/the-mom-test.webp">
+						<span class="spine__title">The Mom Test</span>
+						<span class="spine__number" aria-hidden="true">13</span>
+					</button>
+					<p class="book-facts">The Mom Test, by <span class="book-facts__author">Rob Fitzpatrick</span>.</p>
+					<p class="book-facts book-facts__about">How to ask about your idea so that even your mom can’t lie to you about it.</p>
+					<p class="book-facts"><a data-way="read" href="https://www.amazon.com/dp/1492180742?tag=patternsofmar-20" target="_blank" rel="sponsored noopener">Read The Mom Test (opens in a new tab)</a> <a data-way="listen" href="https://www.amazon.com/dp/B07RJZKZ7F?tag=patternsofmar-20" target="_blank" rel="sponsored noopener">Listen to The Mom Test (opens in a new tab)</a></p>
+				</li>
+				<li class="spine-slot" style="--w: 58; --h: 262; --f: 16.5">
+					<button class="spine spine--light spine--audio" type="button" data-in="shelf" data-d="13" data-cover="img/booklist/stress-and-your-body.webp">
+						<svg class="spine__audio" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 12.5V10a7 7 0 0 1 14 0v2.5"></path><path d="M3 11.5h3v5.5H4.5A1.5 1.5 0 0 1 3 15.5zM17 11.5h-3v5.5h1.5a1.5 1.5 0 0 0 1.5-1.5z" fill="currentColor"></path></svg><span class="spine__title">Stress and Your Body</span>
+						<span class="spine__number" aria-hidden="true">14</span>
+					</button>
+					<p class="book-facts">Stress and Your Body, by <span class="book-facts__author">Robert Sapolsky</span>.</p>
+					<p class="book-facts book-facts__about">A 24-lecture Great Courses class on what stress does to your body and your mind, and what helps.</p>
+					<p class="book-facts"><a data-way="listen" href="https://www.amazon.com/dp/B00DTO688C?tag=patternsofmar-20" target="_blank" rel="sponsored noopener">Listen to Stress and Your Body (opens in a new tab)</a></p>
+				</li>
+				<li class="spine-slot" style="--w: 74; --h: 322; --f: 34">
+					<button class="spine spine--deep" type="button" data-in="shelf" data-d="14" data-cover="img/booklist/all-about-love.webp">
+						<span class="spine__title">All About Love</span>
+						<span class="spine__number" aria-hidden="true">15</span>
+					</button>
+					<p class="book-facts">All About Love, by <span class="book-facts__author">bell hooks</span>.</p>
+					<p class="book-facts book-facts__about">Love is something you do, not something you fall into. What it asks of us, and why so few of us learned how.</p>
+					<p class="book-facts"><a data-way="read" href="https://www.amazon.com/dp/0060959479?tag=patternsofmar-20" target="_blank" rel="sponsored noopener">Read All About Love (opens in a new tab)</a> <a data-way="listen" href="https://www.amazon.com/dp/B0CL1GFHVV?tag=patternsofmar-20" target="_blank" rel="sponsored noopener">Listen to All About Love (opens in a new tab)</a></p>
+				</li>
+				<li class="spine-slot" style="--w: 54; --h: 280; --f: 30">
+					<button class="spine spine--mist" type="button" data-in="shelf" data-d="15" data-cover="img/booklist/tao-te-ching.webp">
+						<span class="spine__title">Tao Te Ching</span>
+						<span class="spine__number" aria-hidden="true">16</span>
+					</button>
+					<p class="book-facts">Tao Te Ching, by <span class="book-facts__author">Lao Tzu, translated by Stephen Mitchell</span>.</p>
+					<p class="book-facts book-facts__about">Eighty-one short chapters on living simply, leading quietly and not forcing things.</p>
+					<p class="book-facts"><a data-way="read" href="https://www.amazon.com/dp/0061142662?tag=patternsofmar-20" target="_blank" rel="sponsored noopener">Read Tao Te Ching (opens in a new tab)</a> <a data-way="listen" href="https://www.amazon.com/dp/B0028TY13S?tag=patternsofmar-20" target="_blank" rel="sponsored noopener">Listen to Tao Te Ching (opens in a new tab)</a></p>
 				</li>
 			</ol>
 		</section>
 
-		<footer class="site-footer" id="contact">
-			<p class="site-footer__ask" data-in="rise">If you’re hiring, or there’s something you want built, I’d like to hear about it.</p>
-			<div class="site-footer__actions" data-in="rise" data-d="1"><a class="btn btn--teal" href="Robert_Neal_Resume.pdf" target="_blank" rel="noopener">View my resume<span class="unseen"> (opens in a new tab)</span></a><a class="quiet-link" href="https://www.linkedin.com/in/robertneal3/" target="_blank" rel="noopener" data-email>Send me a message<span class="unseen"> (opens in a new tab)</span></a></div>
-			<p class="site-footer__signature" data-in="sign" data-d="2">Robert Neal</p>
+		<section class="closing" id="contact" aria-labelledby="closing-title">
+			<h2 class="closing__ask" id="closing-title" data-in="rise">If you’re hiring, or there’s something you want built, I’d like to hear about it.</h2>
+			<div class="closing__actions" data-in="rise" data-d="1"><a class="btn btn--teal" href="Robert_Neal_Resume.pdf" target="_blank" rel="noopener">View my resume<span class="unseen"> (opens in a new tab)</span></a><a class="quiet-link" href="mailto:robneal28@gmail.com" data-email>Send me a message</a></div>
+		</section>
+		</main>
+
+		<footer class="site-footer">
+			<p class="site-footer__signature" data-in="sign">Robert Neal</p>
 		</footer>
 	</div>
 </body>

@@ -1,12 +1,18 @@
 @use 'variables' as *;
 
 // The only rules that touch the document itself.
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: $header; -webkit-text-size-adjust: 100%; }
+@media (max-width: $phone) { html { scroll-padding-top: $header-phone; } }
+
+// Jumping to a part of the page stops near its title, not at the start of the space above it.
+.skills, .about, .books, .closing { scroll-margin-top: calc(72px - #{$space}); }
 body { margin: 0; background: $ink; }
 
-// Hide things that are about to move in. The class is only there when scripts run.
-@media (prefers-reduced-motion: no-preference) {
-	.will-move [data-in] { opacity: 0; }
+// Only the opening is hidden while the page loads, and only when scripts run.
+// Further down, something is hidden once you're scrolling and it's about to come
+// into view. Until then all of it can be seen, printed and read by anything.
+@media screen and (prefers-reduced-motion: no-preference) {
+	.will-move .hero [data-in], .is-waiting { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
