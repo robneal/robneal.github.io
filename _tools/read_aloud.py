@@ -92,23 +92,28 @@ SOUNDS = [
 
 
 class Sentences(html.parser.HTMLParser):
-	"""Every <span class="said"> on the page, with the name of its section."""
+	"""Everything with class="said" on the page: [name of its section, words, whether it opens a take]."""
 
 	def __init__(self):
 		super().__init__()
-		self.found, self.depth = [], 0
+		self.found, self.depth, self.tag, self.fresh = [], 0, None, False
 
 	def handle_starttag(self, tag, attrs):
-		if tag != 'span':
-			return
 		if self.depth:
-			self.depth += 1
-		elif dict(attrs).get('class') == 'said':
-			self.depth = 1
-			self.found.append([dict(attrs).get('data-part'), ''])
+			self.depth += tag == self.tag
+			if tag != 'span':
+				self.found[-1][1] += ' '  # a job's name and role are on two lines
+		elif tag == 'p':
+			# A new paragraph opens a take, unless it goes with the job named above it.
+			self.fresh = 'job__about' not in (dict(attrs).get('class') or '')
+		elif 'said' in (dict(attrs).get('class') or '').split():
+			part = dict(attrs).get('data-part')
+			self.depth, self.tag = 1, tag
+			self.found.append([part, '', bool(part) or self.fresh])
+			self.fresh = False
 
 	def handle_endtag(self, tag):
-		if tag == 'span' and self.depth:
+		if self.depth and tag == self.tag:
 			self.depth -= 1
 
 	def handle_data(self, data):
@@ -219,10 +224,7 @@ def main():
 		page = f.read()
 	reader = Sentences()
 	reader.feed(page)
-	# A sentence opens a take when it starts a section or a paragraph.
-	starts = [m.start() for m in re.finditer(r'<span class="said"', page)]
-	found = [(part, text, bool(part) or re.search(r'<p[^>]*>$', page[:at]) is not None and '<li' not in page[page.rfind('<span class="said"', 0, at):at] and 'job__about' not in page[at - 40:at])
-		for (part, text), at in zip(reader.found, starts)]
+	found = [(part, ' '.join(text.split()), opens) for part, text, opens in reader.found]
 
 	if '--script' in sys.argv:
 		for part, text, opens in found:

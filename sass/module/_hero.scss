@@ -19,7 +19,7 @@ $beside : calc(100% - #{$book} * 1.46);                 // what's left for the w
 		grid-template-columns: minmax(0, 1fr) $figure;
 		gap: 48px;
 		align-items: end;
-		padding: 36px $gutter 0;
+		padding: 16px $gutter 0;
 		@include tablet { grid-template-columns: minmax(0, 1fr) 38vw; gap: 24px; }
 		@include phone  { display: block; padding-top: 20px; }
 	}
@@ -28,10 +28,10 @@ $beside : calc(100% - #{$book} * 1.46);                 // what's left for the w
 		align-self: center;
 		display: flex;
 		flex-direction: column;
-		gap: 22px;
-		padding: 28px 0 64px;
-		@include tablet { padding-bottom: 268px; }
-		@include phone  { gap: 18px; padding: 16px 0 36px; }
+		gap: 24px;
+		padding: 20px 0 clamp(64px, 5.6vw, 88px);
+		@include tablet { padding-bottom: 316px; }
+		@include phone  { gap: 24px; padding: 28px 0 64px; }
 	}
 
 	&__greeting {
@@ -44,7 +44,7 @@ $beside : calc(100% - #{$book} * 1.46);                 // what's left for the w
 
 	&__title {
 		margin: 0;
-		font-size: clamp(50px, 6vw, 88px);
+		font-size: clamp(44px, 5.2vw, 78px);
 		line-height: .99;
 		letter-spacing: -.035em;
 		font-weight: 800;
@@ -61,7 +61,7 @@ $beside : calc(100% - #{$book} * 1.46);                 // what's left for the w
 		gap: 14px 30px;
 		padding-top: 8px;
 		@include books { max-width: $beside; }
-		@include phone { display: block; .btn { display: block; } }
+		@include phone { display: block; padding-top: 16px; .btn { display: block; } }
 	}
 
 	&__links {
@@ -80,9 +80,9 @@ $beside : calc(100% - #{$book} * 1.46);                 // what's left for the w
 
 		@include phone {
 			display: block;
-			margin-top: 22px;
+			margin-top: 32px;
 			border-bottom: 1px solid $rule;
-			a { gap: 9px; border-top: 1px solid $rule; line-height: 56px; }
+			a { gap: 9px; border-top: 1px solid $rule; line-height: 62px; }
 		}
 	}
 
@@ -114,7 +114,7 @@ $beside : calc(100% - #{$book} * 1.46);                 // what's left for the w
 
 		@include phone {
 			height: 104vw;
-			margin-bottom: 44px;
+			margin-bottom: 80px;
 			overflow: hidden;
 			border-radius: 8px;
 			background: $ink;

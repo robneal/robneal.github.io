@@ -4,20 +4,55 @@
 .about {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-	gap: 72px 96px;
+	gap: 112px 96px;
 	padding: $space $gutter 0;
 	background: $white;
-	@include tablet { grid-template-columns: 1fr; }
+	@include tablet { grid-template-columns: minmax(0, 1fr); }
 
-	&__words { display: flex; flex-direction: column; gap: 22px; font-family: $serif; font-size: 21px; line-height: 1.5; }
+	&__words { display: flex; flex-direction: column; gap: 28px; font-family: $serif; font-size: 21px; line-height: 1.5; }
 	&__title { @include heading; font-family: $sans; }
+
+	// Listen is right beside the title, so you find it before you start reading.
+	&__top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding-bottom: 8px; @include phone { column-gap: 14px; } @media (max-width: 340px) { column-gap: 10px; } }
+
+	&__listen {
+		display: inline-flex;
+		align-items: center;
+		gap: 12px;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: $ink;
+		font: 700 18px/1 $sans;
+		cursor: pointer;
+		&:hover .about__play { background: $mist; }
+		&:active .about__play { transform: scale(.94); }
+		@include phone { gap: 10px; font-size: 17px; }
+		@media (max-width: 340px) { gap: 7px; }
+	}
+	&__play {
+		display: grid;
+		place-items: center;
+		width: 52px;
+		height: 52px;
+		border-radius: 50%;
+		background: $teal;
+		transition: background-color .2s, transform .12s;
+		.listen-icon { width: 21px; height: 21px; }
+		@include phone { width: 44px; height: 44px; .listen-icon { width: 18px; height: 18px; } }
+	}
+	&__verb { min-width: 3.1em; text-align: left; }
+	&__length { margin-left: -4px; color: $muted; font-weight: 400; @media (max-width: 379px) { display: none; } }
+
 	&__lead { font-size: 26px; line-height: 1.42; text-wrap: pretty; }
-	&__jobs { display: flex; flex-direction: column; gap: 32px; padding-top: 10px; }
+	&__jobs { display: flex; flex-direction: column; gap: 56px; padding-top: 6px; }
 }
 
 .job {
-	&__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
-	&__title { margin: 0; font-size: 21px; line-height: 1.3; font-weight: 700; }
+	&__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+	// The company is big. What he did there is smaller, and a different color.
+	&__title { margin: 0; font-size: 28px; line-height: 1.2; letter-spacing: -.02em; font-weight: 800; }
+	&__role { padding-top: 3px; color: $deep-teal; font-weight: 600; line-height: 1.4; }
 	&__dates { color: $muted; font-weight: 400; white-space: nowrap; }
 	&__about { color: $muted; text-wrap: pretty; }
 
@@ -28,7 +63,6 @@
 		position: relative;
 		width: 36px;
 		height: 36px;
-		margin: -6px 0;
 		border: 0;
 		border-radius: 50%;
 		background: $gray;

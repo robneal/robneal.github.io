@@ -8,18 +8,19 @@
 	&__top {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-		gap: 48px 96px;
+		gap: 72px 96px;
 		padding: 0 $gutter;
-		@include tablet { gap: 48px; }
-		@include phone  { grid-template-columns: 1fr; gap: 40px; }
+		@include tablet { gap: 64px 48px; }
+		@include phone  { grid-template-columns: 1fr; gap: 80px; }
 	}
 
+	&__words { min-width: 0; }
 	&__title { @include heading; }
-	&__intro { max-width: 24em; padding: 16px 0 34px; font-family: $serif; font-size: 23px; line-height: 1.45; text-wrap: pretty; }
+	&__intro { max-width: 24em; padding: 24px 0 48px; font-family: $serif; font-size: 23px; line-height: 1.45; text-wrap: pretty; }
 
 	&__invite {
 		display: block;
-		padding: 18px 0 20px;
+		padding: 24px 0 28px;
 		border-top: 2px solid $ink;
 		text-decoration: none;
 		span { display: block; font-family: $serif; font-size: 21px; line-height: 1.35; }
@@ -36,7 +37,8 @@
 		display: flex;
 		align-items: flex-end;
 		gap: 4px;
-		padding: clamp(64px, 6.6vw, 96px) $gutter 0;
+		position: relative;
+		padding: clamp(104px, 9.6vw, 144px) $gutter 0;
 		overflow: auto hidden;
 		scrollbar-width: none;
 		&::-webkit-scrollbar { display: none; }
@@ -111,25 +113,42 @@
 
 // A book on the shelf ---------------------------------------------------- /
 // Each book takes a share of the shelf that matches how thick it is.
-.spine-slot { display: contents; }
+.spine-slot {
+	flex: var(--w) 1 calc(var(--w) * 1px);
+	min-width: 0;
+	@include phone { flex: none; width: calc(var(--w) * .8px); }
+}
+
+// Who wrote it, what it's about and both links, for screen readers and anything
+// else that reads the page. The same words show up beside the cover when a book is
+// picked. Without scripts, tabbing to a link brings them into view.
+.book-facts {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+
+	&:focus-within { position: fixed; z-index: 5; left: 20px; bottom: 20px; width: min(26em, 100vw - 40px); height: auto; padding: 20px 24px; clip-path: none; background: $white; outline: 3px solid var(--ring); }
+}
 
 .spine {
 	position: relative;
-	flex: var(--w) 1 calc(var(--w) * 1px);
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 	justify-content: space-between;
-	min-width: 0;
+	width: 100%;
 	height: calc(var(--h) * 1px);
 	padding: 18px 0 12px;
+	border: 0;
 	border-radius: 3px 3px 0 0;
 	background: $teal;
 	color: $ink;
+	font-family: inherit;
 	font-weight: 700;
-	text-decoration: none;
 	cursor: pointer;
-	transition: transform .32s $land, opacity .2s;
+	transition: transform .32s $land, background-color .2s;
 
 	&--light { background: $light; }
 	&--mist  { background: $mist; }
@@ -143,14 +162,12 @@
 
 	&:hover, &:focus-visible { transform: translateY(-14px); }
 
-	// The one you picked has left the shelf, so its place is empty.
-	&[aria-pressed='true'] { opacity: .16; transform: none; }
+	// The one you picked has left the shelf, so only its outline is there.
+	&[aria-pressed='true'] { background: none; box-shadow: inset 0 0 0 1.5px $rule; color: $muted; transform: none; }
 
 	@include tablet { &__title { font-size: calc(var(--f, 22) * .8px); } }
 
 	@include phone {
-		flex: none;
-		width: calc(var(--w) * .8px);
 		&__title { font-size: calc(var(--f, 22) * .9px); }
 	}
 }

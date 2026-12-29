@@ -8,10 +8,9 @@
 	color: $white;
 
 	&__top { display: flex; justify-content: space-between; gap: 24px 48px; }
-	&__words { flex: 1 1 0; min-width: 0; padding-top: clamp(80px, 8.6vw, 124px); }
+	&__words { flex: 1 1 0; min-width: 0; padding-top: clamp(136px, 12vw, 184px); }
 	&__title { @include heading; max-width: 10em; }
-	&__intro { max-width: 28em; padding-top: 18px; color: $muted-on-ink; font-size: 20px; text-wrap: pretty; }
-	&__hint { @include tablet { display: none; } }
+	&__intro { max-width: 28em; padding-top: 24px; color: $muted-on-ink; font-size: 20px; text-wrap: pretty; }
 
 	// Holds the space his legs hang into.
 	&__legs {
@@ -24,28 +23,31 @@
 	&__list {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 48px 32px;
-		padding-top: clamp(40px, 4vw, 56px);
-		@include tablet { grid-template-columns: 1fr; }
+		gap: 96px 32px;
+		padding-top: clamp(64px, 6vw, 88px);
+		@include tablet { grid-template-columns: minmax(0, 1fr); }
 	}
 }
 
 .project {
+	position: relative;
 	display: flex;
 	flex-direction: column;
-	gap: 20px;
-	text-decoration: none;
 
 	@include tablet {
 		display: grid;
-		grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-		gap: 32px;
-		align-items: center;
+		grid-template: 'window .' 1fr 'window name' auto 'window about' auto 'window .' 1fr / minmax(0, 1.25fr) minmax(0, 1fr);
+		column-gap: 32px;
 	}
 
-	@include phone { display: flex; align-items: stretch; gap: 18px; }
+	@include phone { display: flex; }
 
-	&__window { overflow: hidden; border-radius: 8px; background: $white; }
+	// The link is the project's name, stretched over the whole card. A screen
+	// reader says two or three words, and everybody else can press anywhere.
+	&__link { text-decoration: none; &::after { content: ''; position: absolute; inset: 0; border-radius: 8px; } }
+	&__link:focus-visible { outline: none; &::after { outline: 3px solid var(--ring); outline-offset: 6px; } }
+
+	&__window { grid-area: window; overflow: hidden; border-radius: 8px; background: $white; }
 
 	&__bar {
 		display: flex;
@@ -92,20 +94,20 @@
 	}
 
 	&__name {
-		display: flex;
-		align-items: center;
-		gap: 10px;
-		margin: 0;
+		grid-area: name;
+		margin: 28px 0 0;
+		@include tablet { margin: 0; }
+		@include phone { margin: 28px 0 0; }
 		font-size: 26px;
 		line-height: 1.2;
 		letter-spacing: -.015em;
 		font-weight: 700;
-		.arrow { width: 20px; height: 20px; color: $teal; }
+		.arrow { display: inline-block; width: 20px; height: 20px; margin-left: 6px; color: $teal; }
 	}
 
-	&__about { padding-top: 8px; color: $muted-on-ink; text-wrap: pretty; }
+	&__about { grid-area: about; padding-top: 12px; color: $muted-on-ink; text-wrap: pretty; }
 
-	&:hover, &:focus-visible {
+	&:hover, &:has(:focus-visible) {
 		.project__bar { background: $teal; }
 		.project__dots i { background: $deep-teal; }
 		.arrow { transform: translate(3px, -3px); }
@@ -118,5 +120,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.project:hover .project__view img, .project:focus-visible .project__view img { transform: none; }
+	.project:hover .project__view img, .project:has(:focus-visible) .project__view img { transform: none; }
 }

@@ -8,16 +8,18 @@
 	font-size: 18px;
 	line-height: 1.55;
 	-webkit-font-smoothing: antialiased;
+	--ring: #{$deep-teal}; // around whatever the keyboard is on. It turns teal on ink.
 
 	*, *::before, *::after { box-sizing: border-box; }
-	a:focus-visible, button:focus-visible { outline: 3px solid $teal; outline-offset: 3px; }
+	:where(a, button):focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
+	.projects, .closing, .site-footer, .listen__player, .console { --ring: #{$teal}; }
 	[hidden] { display: none; }
 }
 
 // :where() keeps these weak, so any class can override them.
 :where(.page) {
 	:where(a) { color: inherit; }
-	:where(p, ol, ul, dl, dd) { margin: 0; padding: 0; }
+	:where(p, ol, ul, dl, dd, figure) { margin: 0; padding: 0; }
 	:where(ol, ul) { list-style: none; }
 	:where(img) { display: block; max-width: none; }
 }
@@ -44,6 +46,8 @@ a:hover > .arrow, a:hover .arrow--follow, a:focus-visible > .arrow { transform: 
 	clip-path: inset(50%);
 	white-space: nowrap;
 }
+
+.page main:focus { outline: none; } // the skip link lands here
 
 .skip-link {
 	position: absolute;

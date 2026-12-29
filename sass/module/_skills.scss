@@ -5,7 +5,7 @@
 	padding-top: $space;
 	background: $white;
 
-	&__title { @include heading; padding: 0 $gutter clamp(36px, 4.2vw, 60px); }
+	&__title { @include heading; padding: 0 $gutter clamp(56px, 6vw, 88px); }
 
 	&__grid {
 		display: grid;
@@ -18,8 +18,8 @@
 .skill {
 	display: flex;
 	flex-direction: column;
-	gap: 18px;
-	padding: clamp(44px, 5.4vw, 76px) clamp(20px, 2.6vw, 40px) clamp(48px, 6vw, 84px);
+	gap: 24px;
+	padding: clamp(80px, 7.6vw, 112px) clamp(20px, 2.6vw, 40px);
 
 	&--engineering {
 		padding-left: $gutter;
@@ -50,8 +50,8 @@
 	&__stack {
 		display: grid;
 		grid-template-columns: 7.2em minmax(0, 1fr);
-		margin-top: 10px;
-		dt, dd { padding: 11px 0; border-top: 1px solid $rule-on-ink; }
+		margin-top: 20px;
+		dt, dd { padding: 14px 0; border-top: 1px solid $rule-on-ink; }
 		dt { color: $teal; font-weight: 700; }
 		dd { text-wrap: pretty; }
 		@include phone { grid-template-columns: 5.6em minmax(0, 1fr); }

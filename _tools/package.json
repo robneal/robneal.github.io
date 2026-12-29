@@ -1,0 +1,20 @@
+{
+	"name": "robneal.me-checks",
+	"private": true,
+	"description": "The checks in _design/system-checks.md. The site itself needs none of this.",
+	"scripts": {
+		"setup": "playwright install chromium",
+		"css": "sass ../sass/main.scss ../css/main.css",
+		"build": "python3 build.py",
+		"files": "python3 check.py",
+		"browser": "node check_in_browser.js",
+		"check": "npm run css && npm run build && npm run files && npm run browser"
+	},
+	"devDependencies": {
+		"@mozilla/readability": "0.6.0",
+		"axe-core": "4.14.1",
+		"jsdom": "31.3.0",
+		"playwright": "1.63.0",
+		"sass": "2.3.0"
+	}
+}

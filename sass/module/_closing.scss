@@ -1,0 +1,16 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+// The last words. It isn't called "contact" because reader views throw out anything with that name.
+.closing {
+	display: flex;
+	flex-direction: column;
+	gap: 48px;
+	padding: $space $gutter 0;
+	background: $ink;
+	color: $white;
+	font-family: $serif;
+
+	&__ask { margin: 0; max-width: 17em; font-size: clamp(34px, 4vw, 58px); font-weight: 400; line-height: 1.14; letter-spacing: -.025em; text-wrap: balance; }
+	&__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; font-size: 21px; .btn { font-family: $sans; } }
+}

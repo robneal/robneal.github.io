@@ -30,6 +30,9 @@
 		part.button = job && job.querySelector('[data-listen-from]');
 	});
 
+	// The button beside the title. It does the same as the one on the player.
+	var early = document.querySelector('.about__listen');
+
 	var started = false;   // pressed play at least once
 	var following = true;  // Read along: keep the sentence on screen
 	var away = false;      // the player's place on the page is off screen
@@ -108,6 +111,8 @@
 
 		player.classList.toggle('is-playing', playing);
 		one('.listen__play .unseen').textContent = playing ? 'Pause' : 'Play';
+		early.classList.toggle('is-playing', playing);
+		early.querySelector('.about__verb').textContent = playing ? 'Pause' : 'Listen';
 		seek.value = t;
 		seek.setAttribute('aria-valuetext', clock(t) + ' of ' + clock(length) + ', ' + part.part);
 		along.setAttribute('aria-pressed', String(following && started));
@@ -146,7 +151,7 @@
 
 	function keepInView(el) {
 		var box = el.getBoundingClientRect();
-		if (box.top > 90 && box.bottom < window.innerHeight - 240) return;
+		if (box.top > 110 && box.bottom < window.innerHeight - 240) return;
 		window.scrollTo({
 			top: window.scrollY + box.top - window.innerHeight * 0.32,
 			behavior: calm.matches ? 'auto' : 'smooth'
@@ -204,6 +209,8 @@
 	});
 
 	one('.listen__play').addEventListener('click', toggle);
+	early.addEventListener('click', toggle);
+	early.hidden = false;
 	player.querySelectorAll('[data-step]').forEach(function (button) {
 		button.addEventListener('click', function () { started = true; goTo(time() + Number(button.dataset.step)); });
 	});

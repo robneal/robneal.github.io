@@ -1,8 +1,8 @@
 /*
 	Four small things happen here, with no libraries:
-	sections move in the first time you reach them, picking a book takes it
-	off the shelf, the email links are filled in from one setting, and the
-	years of experience count themselves.
+	sections move in the first time you reach them, the header shows where you
+	are, picking a book takes it off the shelf, and the years of experience count
+	themselves. The page has all its words and links without any of it.
 */
 (function () {
 	'use strict';
@@ -20,9 +20,14 @@
 		sign: [[{ opacity: 1, clipPath: 'inset(0 100% 0 0)' }, { opacity: 1, clipPath: 'inset(0 0 0 0)' }], 900, 'cubic-bezier(.5,0,.2,1)', 120]
 	};
 
+	// The opening moves in as the page loads. Everything after it stays in plain
+	// sight until somebody scrolls, so reader views, crawlers, printers and anything
+	// that takes one picture of the page get all of it. Once you're scrolling, a
+	// thing is hidden just before it comes up, then moves in.
 	function moveIn(root) {
+		var doc = document.documentElement;
 		if (calm.matches || !('IntersectionObserver' in window)) {
-			document.documentElement.classList.remove('will-move');
+			doc.classList.remove('will-move');
 			return;
 		}
 
@@ -35,6 +40,7 @@
 				fill: 'backwards'
 			});
 			el.removeAttribute('data-in');
+			el.classList.remove('is-waiting');
 			return animation;
 		}
 
@@ -46,70 +52,147 @@
 			groups.get(group).push(el);
 		});
 
-		var observer = new IntersectionObserver(function (entries) {
-			entries.forEach(function (entry) {
-				if (!entry.isIntersecting) return;
-				observer.unobserve(entry.target);
-				groups.get(entry.target).forEach(play);
-			});
-		}, { rootMargin: '0px 0px -12% 0px' });
+		function inView(group) { return group.getBoundingClientRect().top < window.innerHeight; }
 
-		groups.forEach(function (els, group) { observer.observe(group); });
+		// Calls back once, when a group comes within reach of the bottom of the window.
+		function when(margin, then) {
+			var observer = new IntersectionObserver(function (entries) {
+				entries.forEach(function (entry) {
+					if (!entry.isIntersecting) return;
+					observer.unobserve(entry.target);
+					then(groups.get(entry.target));
+				});
+			}, { rootMargin: '0px 0px ' + margin + ' 0px' });
+			return observer;
+		}
+
+		groups.forEach(function (els, group) {
+			if (!inView(group)) return;
+			if (group.closest('.hero')) els.forEach(play);
+			groups.delete(group);
+		});
+		doc.classList.remove('will-move');
+
+		window.addEventListener('scroll', function () {
+			var near = when('60%', function (els) {
+				els.forEach(function (el) { if (el.dataset.in) el.classList.add('is-waiting'); });
+			});
+			var here = when('-12%', function (els) { els.forEach(play); });
+			// The last thing on the page can't get that far up the window.
+			var last = when('0px', function (els) { els.forEach(play); });
+			groups.forEach(function (els, group) {
+				if (inView(group)) return;
+				near.observe(group);
+				(group.closest('.site-footer') ? last : here).observe(group);
+			});
+		}, { once: true, passive: true });
+	}
+
+	// The header stays at the top. It underlines the part you're in, and its resume
+	// link turns into the button once the big one has scrolled away.
+	function markPlace(root) {
+		var header = root.querySelector('.site-header');
+		var button = root.querySelector('.hero .btn');
+		if (!header || !button || !('IntersectionObserver' in window)) return;
+
+		new IntersectionObserver(function (entries) {
+			var last = entries[entries.length - 1];
+			header.classList.toggle('is-past', !last.isIntersecting && last.boundingClientRect.top < 0);
+		}, { rootMargin: '-' + header.offsetHeight + 'px 0px 0px 0px' }).observe(button);
+
+		var links = Array.from(header.querySelectorAll('.site-nav a[href^="#"]'));
+		var parts = new IntersectionObserver(function (entries) {
+			entries.forEach(function (entry) {
+				links.forEach(function (link) {
+					if (link.hash !== '#' + entry.target.id) return;
+					if (entry.isIntersecting) link.setAttribute('aria-current', 'true');
+					else link.removeAttribute('aria-current');
+				});
+			});
+		}, { rootMargin: '-45% 0px -55% 0px' });
+		links.forEach(function (link) { parts.observe(root.querySelector(link.hash)); });
 	}
 
 	function openBooks(root) {
 		var shelf = root.querySelector('.books__shelf');
 		if (!shelf) return;
 
+		var panel = root.querySelector('.open-book');
 		var spines = Array.from(shelf.querySelectorAll('.spine'));
-		var object = root.querySelector('.open-book__object');
-		var part = function (name) { return root.querySelector('.open-book__' + name); };
+		var object = panel.querySelector('.open-book__object');
+		var part = function (name) { return panel.querySelector('.open-book__' + name); };
 		var picked = -1;
 		var wait;
 
-		function describe(index) {
-			var spine = spines[index];
-			part('number').textContent = index + 1;
-			part('title').textContent = spine.querySelector('.spine__title').textContent;
-			part('author').textContent = spine.dataset.author;
-			part('about').textContent = spine.dataset.about;
-			// Some only come one way: two have no audiobook, and one is an Audible course.
+		// Everything about a book is written next to its spine, for anyone who can't
+		// see the shelf. The panel gets its words from there.
+		var facts = spines.map(function (spine) {
+			var here = spine.parentNode;
+			var link = function (way) {
+				var a = here.querySelector('[data-way="' + way + '"]');
+				if (!a) return '';
+				a.tabIndex = -1; // the panel has the same links, where you can see them
+				return a.href;
+			};
+			var paint = getComputedStyle(spine);
+			return {
+				paper: [paint.backgroundColor, paint.color],
+				title: spine.querySelector('.spine__title').textContent,
+				author: here.querySelector('.book-facts__author').textContent,
+				about: here.querySelector('.book-facts__about').textContent,
+				read: link('read'),
+				listen: link('listen')
+			};
+		});
+
+		function describe(index, inside) {
+			var book = facts[index];
+			var one = function (name) { return inside.querySelector('.open-book__' + name); };
+			one('number').textContent = index + 1;
+			one('title').textContent = book.title;
+			one('author').textContent = book.author;
+			one('about').textContent = book.about;
+			// Some only come one way: two have no audiobook, and two are Audible courses.
 			['read', 'listen'].forEach(function (way) {
-				part(way).hidden = !spine.dataset[way];
-				if (spine.dataset[way]) part(way).href = spine.dataset[way];
+				one(way).hidden = !book[way];
+				if (book[way]) one(way).href = book[way];
 			});
 		}
 
 		// Leave room for the longest description, or the shelf would jump
-		// out from under the pointer.
+		// out from under the pointer. A copy is measured, so a screen reader
+		// doesn't hear every book go by.
 		function steady() {
 			var room = 0;
-			var panel = root.querySelector('.open-book');
-			panel.style.minHeight = '';
-			spines.forEach(function (spine, index) {
-				describe(index);
-				room = Math.max(room, panel.offsetHeight);
+			var copy = panel.cloneNode(true);
+			copy.style.cssText = 'position: absolute; visibility: hidden; min-height: 0; width: ' + panel.offsetWidth + 'px';
+			copy.setAttribute('aria-hidden', 'true');
+			copy.classList.remove('is-waiting');
+			panel.parentNode.append(copy);
+			facts.forEach(function (book, index) {
+				describe(index, copy);
+				room = Math.max(room, copy.offsetHeight);
 			});
+			copy.remove();
 			panel.style.minHeight = room + 'px';
-			describe(picked);
 		}
 
 		function pick(index) {
 			if (index === picked) return;
 			var first = picked === -1;
 			var spine = spines[index];
-			var title = spine.querySelector('.spine__title').textContent;
-			var paint = getComputedStyle(spine);
+			var title = facts[index].title;
+			var paper = facts[index].paper;
 			picked = index;
 			spines.forEach(function (el, i) { el.setAttribute('aria-pressed', String(i === index)); });
 
-			describe(index);
-			object.classList.toggle('open-book__object--square', !spine.dataset.read);
+			describe(index, panel);
+			object.classList.toggle('open-book__object--square', !facts[index].read);
 			part('cover').src = spine.dataset.cover;
 			part('cover').alt = 'Cover of ' + title;
 			part('spine').firstElementChild.textContent = title;
-			part('spine').style.background = paint.backgroundColor;
-			part('spine').style.color = paint.color;
+			part('spine').style.background = paper[0];
+			part('spine').style.color = paper[1];
 
 			// It comes off the shelf spine first, then turns to show you the cover.
 			if (!first && !calm.matches) {
@@ -121,17 +204,13 @@
 		}
 
 		spines.forEach(function (spine, index) {
-			spine.setAttribute('role', 'button');
-
-			spine.addEventListener('click', function (event) {
-				event.preventDefault();
+			spine.addEventListener('click', function () {
 				clearTimeout(wait);
 				pick(index);
 			});
 
 			spine.addEventListener('keydown', function (event) {
 				var step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
-				if (event.key === ' ') { event.preventDefault(); pick(index); }
 				if (step && spines[index + step]) { event.preventDefault(); spines[index + step].focus(); pick(index + step); }
 			});
 
@@ -146,28 +225,14 @@
 
 		pick(0);
 		steady();
+		// From here on, a screen reader hears about the book you pick.
+		part('words').setAttribute('aria-live', 'polite');
 		if (document.fonts) document.fonts.ready.then(steady);
 		var width = window.innerWidth;
 		window.addEventListener('resize', function () {
 			if (window.innerWidth === width) return;
 			width = window.innerWidth;
 			steady();
-		});
-	}
-
-	// One setting in the page head fills in every email link.
-	function fillContact(root) {
-		var setting = document.querySelector('meta[name="contact-address"]');
-		var address = setting && setting.content.trim();
-		if (!address) return;
-		root.querySelectorAll('[data-email]').forEach(function (link) {
-			link.href = 'mailto:' + address;
-			link.hidden = false;
-			link.removeAttribute('target');
-			var note = link.querySelector('.unseen');
-			if (note) note.remove();
-			var text = link.querySelector('[data-email-text]');
-			if (text) text.textContent = address;
 		});
 	}
 
@@ -183,8 +248,8 @@
 	}
 
 	window.siteReady = true;
+	markPlace(document);
 	countYears(document);
-	fillContact(document);
 	openBooks(document);
 	moveIn(document);
 }());

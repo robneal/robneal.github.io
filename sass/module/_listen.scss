@@ -8,7 +8,7 @@
 	--start: 40px;                   // room at each end so he never falls off
 	--end: 26px;
 	--track: calc(100% - var(--start) - var(--end));
-	padding-top: 76px;               // the part of him above the ledge
+	padding-top: 92px;               // the part of him above the ledge, and some room
 	font-family: $sans;
 
 	&__audio { width: 100%; }
@@ -35,7 +35,7 @@
 		&::-webkit-slider-thumb { width: 44px; height: 44px; }
 		&::-moz-range-thumb { width: 44px; height: 44px; }
 	}
-	&__rail:has(:focus-visible) { outline: 3px solid $teal; outline-offset: 3px; }
+	&__rail:has(:focus-visible) { outline: 3px solid $mid-teal; outline-offset: 3px; }
 
 	&__rider {
 		position: absolute;
@@ -164,7 +164,7 @@
 	}
 
 	@include phone {
-		&__row { padding: 14px 14px 18px; gap: 4px; }
+		&__row { display: flex; justify-content: space-between; padding: 14px 14px 18px; gap: 4px; }
 		&__top { padding: 0 16px; }
 		&__middle { gap: 6px; }
 		&__play { width: 62px; height: 62px; }
@@ -173,14 +173,21 @@
 		&__along { padding: 0 11px; font-size: 15px; }
 	}
 
-	// The narrowest phones.
-	@media (max-width: 384px) {
-		&__row { padding: 14px 10px 18px; gap: 2px; }
+	// Most phones, held upright.
+	@media (max-width: 440px) {
+		&__row { padding: 14px 14px 18px; gap: 2px; }
 		&__middle { gap: 0; }
 		&__play { width: 58px; height: 58px; }
 		&__step { width: 46px; }
 		&__speed { min-width: 44px; padding: 0 6px; }
 		&__along { padding: 0 8px; font-size: 14px; }
+	}
+	@media (max-width: 340px) {
+		&__row { padding: 14px 9px 18px; }
+		&__play { width: 52px; height: 52px; }
+		&__step { width: 38px; }
+		&__skip { width: 40px; height: 40px; }
+		&__along { padding: 0 6px; font-size: 13px; }
 	}
 
 	// Once you scroll past it, it waits at the bottom of the window ------------ /
@@ -216,7 +223,7 @@
 	-webkit-box-decoration-break: clone;
 	transition: background-color .25s, box-shadow .25s, color .25s;
 	&.is-now { background: $mist; box-shadow: 0 0 0 4px $mist; color: $ink; }
-	&.is-now .job__dates { color: $ink; }
+	&.is-now .job__role, &.is-now .job__dates { color: $ink; }
 }
 
 @media (prefers-reduced-motion: reduce) {
