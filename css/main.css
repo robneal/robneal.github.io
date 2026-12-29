@@ -1983,6 +1983,7 @@ a:hover .hero__label, a:focus-visible .hero__label {
 .site-footer {
   padding: clamp(96px, 9vw, 136px) max(clamp(20px, 5.6vw, 80px), (100vw - 1280px) / 2) clamp(80px, 7.6vw, 112px);
   background: #312D32;
+  box-shadow: 0 -1px #312D32;
 }
 .site-footer__signature {
   color: #7EB0AF;

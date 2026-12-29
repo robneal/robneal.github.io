@@ -3,6 +3,7 @@
 .site-footer {
 	padding: clamp(96px, 9vw, 136px) $gutter clamp(80px, 7.6vw, 112px);
 	background: $ink;
+	box-shadow: 0 -1px $ink; // no hairline above it when the page is zoomed
 
 	&__signature { color: $teal; font-family: 'Source Serif 4 Signature', $serif; font-size: 44px; font-style: italic; line-height: 1.2; }
 }

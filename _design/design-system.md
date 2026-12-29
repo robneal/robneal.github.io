@@ -99,7 +99,7 @@ Everything that moves uses one of these. If a new thing needs to move, pick one 
 - Things come up from a line. Only what sits comes down.
 - Each section moves once, the first time you reach it.
 - Nothing below the opening is hidden until somebody scrolls. A screen reader, reader view, a printer or an AI assistant may never scroll, and they get the whole page.
-- The reader drives. Nothing pins, snaps or takes over scrolling.
+- The reader drives. The header stays put. Nothing else pins, snaps or takes over scrolling.
 - Hover adds something. It never moves a line of text.
 - A hint moves three times at most, then stops. The blinking cursor after the signature is the one exception.
 - Two curves only: `$glide` to arrive, `$land` to land.
