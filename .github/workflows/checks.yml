@@ -1,0 +1,29 @@
+name: System checks
+
+# Runs _design/system-checks.md on every pull request. It only reads.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: _tools/package-lock.json
+      - run: npm --prefix _tools ci
+      - run: npx --prefix _tools playwright install --with-deps chromium
+      - name: The CSS matches the Sass
+        run: npm --prefix _tools run css && git diff --exit-code -- css/main.css
+      - name: The files
+        run: npm --prefix _tools run files
+      - name: In a browser
+        run: npm --prefix _tools run browser

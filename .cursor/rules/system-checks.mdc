@@ -1,0 +1,18 @@
+---
+description: What every change to robneal.me has to pass before it's done
+alwaysApply: true
+---
+
+Before you say any change is finished, whether it's words, design or code:
+
+1. Read `_design/system-checks.md`. It lists everything search engines, screen readers, AI assistants and link previews need from this site. Read `_design/design-system.md` too if anything will look or move differently.
+2. Edit the page, never what's written from it. `sitemap.xml`, `llms.txt`, the `<script id="facts">` block, the email links and `css/main.css` are all generated.
+3. Run `npm --prefix _tools run check`. It compiles, rebuilds the generated files and runs every automatic check. All of them have to pass.
+4. Go through the rows marked **you** in `_design/system-checks.md` that apply. In the pull request, say which ones you did and which ones Robert still has to do.
+
+Always:
+
+- Words, headings and links go in the HTML. Nothing that matters is added only by a script, or hidden until somebody scrolls.
+- `button` for actions, `a` for going somewhere. Never a clickable `div` or `span`.
+- Every new page has its own title (up to 60 characters), description (120 to 160), canonical link, Open Graph and Twitter tags, JSON-LD and one `h1`.
+- Don't weaken or skip a check to make it pass. If the check is wrong, fix it and say why.
